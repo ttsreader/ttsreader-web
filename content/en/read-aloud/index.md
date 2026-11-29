@@ -38,13 +38,13 @@ faq:
 
 ## Read PDFs, e-books and documents aloud
 
-The [full reader](/player/) opens **PDF, EPUB, DOCX, TXT, RTF, HTML, CSV and JSON** files. Upload a file and press play: TTSReader reads it from where you left off, highlights the words as it reads, and remembers your place for next time. It's made for long documents: course notes, reports, contracts, books.
+The [full reader](/player/) opens **PDF, EPUB, DOCX, TXT, RTF, HTML, CSV and JSON** files. Upload a file and press play: TTSReader highlights each sentence as it reads and scrolls to keep it in view, and it remembers your place so you can carry on next time. It's made for long documents: course notes, reports, contracts, books.
 
-## Natural AI voices, at the speed you like
+## Read aloud with natural AI voices, at any speed
 
-Choose from more than **600 natural AI voices** in dozens of languages and accents, male and female, and set the speed from slow and clear to fast for skimming. Mix several voices in one document to read dialogue, and add pauses where you want them, with [simple codes in the text](/blog/synthesis-control-codes/).
+Choose from more than **600 natural AI voices** in dozens of languages and accents, male and female, and set the speed from slow and clear to fast for skimming. Mix several voices in one document to read dialogue, and add pauses where you want them, with [simple codes in the text]({{< relref "/docs/guides/voiceover" >}}).
 
-## Download what you hear as MP3
+## Save what's read aloud as an MP3
 
 Turn your text into an **MP3 file** you can listen to offline, share, or use in videos, presentations and podcasts. With a premium plan, audio you create with premium voices can be published and used commercially, under our [commercial terms](/docs/legal/commercial/).
 
@@ -54,18 +54,34 @@ This page works in any phone browser. For the best experience on the go, get the
 
 ## Listen to classic books, read by people
 
-TTSReader holds the whole of Project Gutenberg and LibriVox. Hundreds of complete classics come with **human narration synced to the text**, so you can follow every word as it's read. [Read about human-narrated classics](/blog/human-narrated-classics-read-along/).
+TTSReader holds the whole of Project Gutenberg and LibriVox. Hundreds of complete classics come with **human narration synced to the text**, so you can follow every word as it's read. [Read about human-narrated classics]({{< relref "/blog/human-narrated-classics-read-along" >}}).
 
-## Who reads aloud with TTSReader
+## Read aloud for students
 
-- **Students and lifelong learners** listen to readings, notes and articles, and follow along to understand and remember more.
-- **People with dyslexia, ADHD or tired eyes** hear text instead of straining to read it.
-- **Writers and editors** proofread by ear: hearing your own text read aloud catches mistakes your eyes skip.
-- **Language learners** hear how words are pronounced, at a speed they can follow.
-- **Busy people** listen to long reads while they commute, cook or exercise. It also works with [Kindle books](/blog/listen-to-kindle-books/).
+Listening while you read helps you get through long readings and remember more of them. Paste a passage into the box above for a quick listen, or open your course notes, articles and textbooks (PDF, EPUB or DOCX) in the [full reader](/player/), which highlights each sentence as it's read so you can follow along. Slow the voice down for difficult material, or speed it up to review. With a premium voice, you can also export a reading as an MP3 and listen to it on the bus or at the gym.
 
-Looking for read-aloud stories for children? Browse our [stories](/stories/).
+## Read aloud for dyslexia, ADHD and tired eyes
+
+For many people, hearing text is easier than reading it, and hearing it while seeing it is easier still. TTSReader reads any text you give it, from emails and web pages to whole books. The full reader highlights the sentence being read and keeps it in view, so it's easy to keep your place, and you can make the text larger and choose the voice and speed that suit you. There's nothing to install: it works in the browser you already use, and in the apps on your phone.
+
+## Read aloud for kids
+
+Children love being read to. When you can't do it yourself, TTSReader can: paste a story or open a book, pick a voice, and slow it down to a pace that suits their age. For children learning to read, the full reader's sentence highlighting lets them follow the words as they hear them. Start with our [stories library](/stories/), or a [human-narrated classic]({{< relref "/blog/human-narrated-classics-read-along" >}}).
+
+## Read aloud to learn a language
+
+Hear how words and sentences are pronounced, at a speed you can follow. Paste text in the language you're learning, choose a voice for it, slow it down, and read along. The full reader has natural AI voices for dozens of languages, often with several accents of the same language, so you can hear how it sounds in different places.
+
+## Proofread by reading aloud and listening
+
+Hearing your own writing read aloud is one of the best ways to catch mistakes. Your ears notice the missing word, the repeated phrase and the sentence that runs on, which your eyes skim past because they know what you meant. Paste your draft above and listen before you send it. In the full reader you can edit the text while it plays.
+
+## Listen on the go
+
+Turn long reads into listening time while you commute, cook or exercise. Save articles and documents in the full reader and pick up where you left off on any device, or listen to [Kindle books]({{< relref "/blog/listen-to-kindle-books" >}}).
 
 ## Free, with more when you need it
 
 Reading aloud with the free voices is unlimited, with no account. Premium AI voices include 5,000 free characters to try, and plans or credits cover more. See [plans and pricing](/docs/support/pricing/).
+
+Want to know everything TTSReader can do? Visit the [TTSReader text to speech home page](/).
