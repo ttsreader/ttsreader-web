@@ -1,4 +1,5 @@
 {{ define "main" }}
+<main id="main-content">
 
 <section class="section container-fluid mt-n3 pb-3">
   <h1 class="mt-0 text-center">{{ .Title }}</h1>
@@ -6,17 +7,17 @@
   <div class="row justify-content-center">
     <div class="text-center">
       <h2 class="lead" style="font-size: 1.3em;">{{ .Params.lead | safeHTML }}</h2>
-      <h4>World's best AI voices from Google, OpenAI, SpaceX, Microsoft & propietary TTSReader's - all in a single place! Best pricing, extra functionalities, combine between suppliers & more.
-        <!--<br/><a style="margin-top: 10px;display: inline-block;" href="/player/?modal=voiceGallery">&rarr; Explore & test the full voices gallery here</a>--></h4>
+      <p class="h4">World's best AI voices from Google, OpenAI, SpaceX, Microsoft & propietary TTSReader's - all in a single place! Best pricing, extra functionalities, combine between suppliers & more.
+        <!--<br/><a style="margin-top: 10px;display: inline-block;" href="/player/?modal=voiceGallery">&rarr; Explore & test the full voices gallery here</a>--></p>
       <p style="text-align: center;margin-top: 40px;margin-bottom: 30px;">
-        <a target="_blank" href="https://ttsreader.com/mobile/" style="color: #ffce00;padding: 5px 20px;border-radius: 20px;background-color: #2b3140;position: relative; box-decoration-break: clone; -webkit-box-decoration-break: clone;">
-          NEW iOS & Android apps!! Listen to ANY text on the go (CarPlay & AndroidAuto too 🚗!!!)<span style="content: '';border: 1px solid orangered;background-color: white;position: absolute;top: -3px;left: -35px;color: orangered;font-size: 12px;font-weight: bold;padding: 5px 10px;transform: rotate(-25deg);transform-origin: 0 0;">NEW 📱🚗</span>
+        <a target="_blank" href="https://ttsreader.com/mobile/" style="text-decoration: none;color: #ffce00;padding: 5px 20px;border-radius: 20px;background-color: #2b3140;position: relative; box-decoration-break: clone; -webkit-box-decoration-break: clone;">
+          NEW iOS & Android apps!! Listen to ANY text on the go (CarPlay & AndroidAuto too 🚗!!!)<span style="content: '';border: 1px solid #c23a00;background-color: white;position: absolute;top: -3px;left: -35px;color: #c23a00;font-size: 12px;font-weight: bold;padding: 5px 10px;transform: rotate(-25deg);transform-origin: 0 0;">NEW 📱🚗</span>
         </a>
       </p>
 
       <a id="portfolio"></a>
       <div class="row justify-content-center text-center" style="margin-top: 20px;">
-      <div class="col-md-7 col-lg-6 card" role="button" onclick="window.location='/player/';gtag('event', 'ttsreader_click_player_main', {'value': 'home_page_body'});" style="cursor: pointer;box-shadow: 0 0 10px antiquewhite;">
+      <div class="col-md-7 col-lg-6 card" onclick="window.location='/player/';gtag('event', 'ttsreader_click_player_main', {'value': 'home_page_body'});" style="cursor: pointer;box-shadow: 0 0 10px antiquewhite;">
         <div class="text-center" style="margin-top: 30px;margin-bottom: -20px;"><svg class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium css-1wmkh38" focusable="false" aria-hidden="true" viewBox="0 0 24 24" data-testid="HeadphonesOutlinedIcon" fill="currentColor" stroke-width="0.25px">
           <!-- Original Headphones -->
           <path d="M12 3c-4.97 0-9 4.03-9 9v7c0 1.1.9 2 2 2h4v-8H5v-1c0-3.87 3.13-7 7-7s7 3.13 7 7v1h-4v8h4c1.1 0 2-.9 2-2v-7c0-4.97-4.03-9-9-9M7 15v4H5v-4zm12 4h-2v-4h2z"></path>
@@ -35,7 +36,7 @@
           <p class="meta" style="text-align: justify">Reads out loud plain text, files, PDFs, e-books and websites. Remembers text, caret position & prefs, so you can come back to listening later. Supports export to mp3 as well. Free voices alongside premium AI voices. NEW: Human-narrated classic books (Moby Dick, Pride & Prejudice & thousands more).</p>
       </div>
       <div class="col-md-1"></div>
-        <div class="col-md-7 col-lg-6 card" href="https://ttsreader.com/player?scope=studio" role="button" onclick="window.location='/player/?scope=studio';gtag('event', 'ttsreader_click_export_main', {'value': 'home_page_body'});" style="cursor: pointer; box-shadow: 0 0 10px antiquewhite;">
+        <div class="col-md-7 col-lg-6 card" onclick="window.location='/player/?scope=studio';gtag('event', 'ttsreader_click_export_main', {'value': 'home_page_body'});" style="cursor: pointer; box-shadow: 0 0 10px antiquewhite;">
           <div class="text-center" style="margin-top: 30px;margin-bottom: -20px;"><svg xmlns="http://www.w3.org/2000/svg" class="MuiSvgIcon-root MuiSvgIcon-fontSizeMedium MuiBox-root css-1om0hkc" focusable="false" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="4"></circle><path d="M9 15c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm7.76-9.64-1.68 1.69c.84 1.18.84 2.71 0 3.89l1.68 1.69c2.02-2.02 2.02-5.07 0-7.27zM20.07 2l-1.63 1.63c2.77 3.02 2.77 7.56 0 10.74L20.07 16c3.9-3.89 3.91-9.95 0-14z"></path></svg></div>
           <h3 class="h4">Studio Grade Narrations</h3>
           <a style="color: #ffce00 !important; background-color: #2b3140; border-color: #2b3140" class="btn btn-lg px-4 mb-2"  href="https://ttsreader.com/player?scope=studio" role="button" onclick="gtag('event', 'ttsreader_click_export_main', {'value': 'home_page_body'});">Export Text to Audio Files</a>
@@ -253,11 +254,11 @@
     <div style="text-align: center">
       <div class="news-ticker">
         <div class="news-content">
-          <a href="/blog/" style="color: orangered">All news&nbsp;➤</a>
+          <a href="/blog/" style="color: #c23a00">All news&nbsp;➤</a>
           {{ range first 5 .Site.RegularPages.ByDate.Reverse }}
-          <a href="{{ .Permalink }}">{{ .Title }}&nbsp;<span style="color: orangered">➤</span></a>
+          <a href="{{ .Permalink }}">{{ .Title }}&nbsp;<span style="color: #c23a00" aria-hidden="true">➤</span></a>
           {{ end }}
-          <a href="/blog/" style="color: orangered">All news&nbsp;➤</a>
+          <a href="/blog/" style="color: #c23a00">All news&nbsp;➤</a>
         </div>
       </div>
     </div>
@@ -275,7 +276,7 @@
         <br/>
         <a target="_blank" style="color: white;background-color: black" class="btn btn-lg px-4 mb-2" href="/wiki/" role="button" onclick="gtag('event', 'ttsreader_click_wiki_body', {'value': 'home_page_body'});">WikiTTS</a>
         <br/>
-        <a target="_blank" href="/wiki/" onclick="gtag('event', 'ttsreader_click_wiki_body', {'value': 'home_page_body'});"><div class="Preview-img" style="background-image: url('/images/screenshots/home/wikitts.jpg');"></div></a>
+        <a target="_blank" href="/wiki/" aria-label="WikiTTS: listen to Wikipedia articles read aloud" onclick="gtag('event', 'ttsreader_click_wiki_body', {'value': 'home_page_body'});"><div class="Preview-img" style="background-image: url('/images/screenshots/home/wikitts.jpg');"></div></a>
         <br/>
         <p class="meta">Listen to Wikipedia articles with premium AI voices for free. Over 100,000 articles already pre-synthesized to speech. Downloadable audio MP3.</p>
       </div>
@@ -284,16 +285,16 @@
         <br/>
         <a target="_blank" style="color: white;background-color: #5d2f86" class="btn btn-lg px-4 mb-2" href="{{ .Site.Params.links.speechninja }}" role="button" onclick="gtag('event', 'ttsreader_click_speechninja_body', {'value': 'home_page_body'});">Type to Speak&nbsp;&rarr;{{ i18n "start-transcribing" }}</a>
         <br/>
-        <a target="_blank" href="{{ .Site.Params.links.speechninja }}" onclick="gtag('event', 'ttsreader_click_speechninja_body', {'value': 'home_page_body'});"><div class="Preview-img" style="background-image: url('/images/screenshots/home/speechninja.webp');"></div></a>
+        <a target="_blank" href="{{ .Site.Params.links.speechninja }}" aria-label="SpeechNinja: type to speak" onclick="gtag('event', 'ttsreader_click_speechninja_body', {'value': 'home_page_body'});"><div class="Preview-img" style="background-image: url('/images/screenshots/home/speechninja.webp');"></div></a>
         <br/>
         <p class="meta">SpeechNinja says what you type in real time. It enables people with speech difficulties to speak out loud using synthesized voice (AAC) and more.</p>
       </div>
       &nbsp;&nbsp;
       <div class="col-md-5 col-sm-8 card">
         <br/>
-        <a style="color: white;background-color: #39a7bb" class="btn btn-lg px-4 mb-2" href="{{ .Site.Params.links.legacy }}" role="button" onclick="gtag('event', 'ttsreader_click_retro_body', {'value': 'home_page_body'});">Legacy Player&nbsp;&rarr;{{ i18n "start-transcribing" }}</a>
+        <a style="color: white;background-color: #237382" class="btn btn-lg px-4 mb-2" href="{{ .Site.Params.links.legacy }}" role="button" onclick="gtag('event', 'ttsreader_click_retro_body', {'value': 'home_page_body'});">Legacy Player&nbsp;&rarr;{{ i18n "start-transcribing" }}</a>
         <br/>
-        <a href="{{ .Site.Params.links.legacy }}" onclick="gtag('event', 'ttsreader_click_retro_body', {'value': 'home_page_body'});"><div class="Player-preview-img-legacy" style=""></div></a>
+        <a href="{{ .Site.Params.links.legacy }}" aria-label="Legacy Player" onclick="gtag('event', 'ttsreader_click_retro_body', {'value': 'home_page_body'});"><div class="Player-preview-img-legacy" style=""></div></a>
         <br/>
         <p class="meta">Battle tested for years, serving millions of users, especially good for very long texts.</p>
       </div>
@@ -304,7 +305,7 @@
       <br/><br/>
       <p>Need to read a webpage? Simply paste its URL here & click play. Leave empty to read about the Beatles 🎸</p>
       <div style="display: flex; max-width: 800px;" >
-        <input id="url_input_box" style="padding: 5px;display: inline-block;flex: 1;border-radius: 20px 0 0 20px;padding-left: 10px;" type="text" placeholder="https://en.wikipedia.org/wiki/The_Beatles" /><button style="border-radius: 0 20px 20px 0;" onclick="playUrl()">PLAY ▷</button>
+        <input id="url_input_box" aria-label="Web page address to read aloud" style="padding: 5px;display: inline-block;flex: 1;border-radius: 20px 0 0 20px;padding-left: 10px;" type="text" placeholder="https://en.wikipedia.org/wiki/The_Beatles" /><button style="border-radius: 0 20px 20px 0;" onclick="playUrl()">PLAY ▷</button>
       </div>
     </div>
 
@@ -412,7 +413,7 @@
       </div>
 
       <h2 style="text-align: center">Instructions & More</h2>
-      <h4>Instructions</h4>
+      <h3 class="h4">Instructions</h3>
       <P>Paste in the app's text box any text you want to be read out for you.
         <br>Click "play" or "export". That's it. TTSReader will take care of the rest, so you can enjoy listening or download the rendered speech for listening offline or publishing.
         <br>
@@ -421,7 +422,7 @@
       </p>
       <br>
 
-      <h4>Compatibility</h4>
+      <h3 class="h4">Compatibility</h3>
       <p>TTSReader is really cross-platform. It works great on any desktop, mac, laptop, Chromebooks and mobile.
       </p>
       <br>
@@ -446,7 +447,7 @@
       </div>
       <div class="col-lg-5">
         <h3 class="h4">Listen to web pages</h3>
-        <p style="text-align: justify;">TTSReader can be used to read out loud webpages in two different ways. 1. Using the <a href="/player/">regular player</a> - paste the URL and click play. The website's content will be imported into the player. (2) Using our <a href="" target="_blank">Chrome extension to listen to pages without leaving the page</a>.<br/>Listening to web pages with TTSReader can provide a more accessible, convenient, and efficient way of consuming online content.</p>
+        <p style="text-align: justify;">TTSReader can be used to read out loud webpages in two different ways. 1. Using the <a href="/player/">regular player</a> - paste the URL and click play. The website's content will be imported into the player. (2) Using our <a href="{{ .Site.Params.links.chromeExtension }}" target="_blank">Chrome extension to listen to pages without leaving the page</a>.<br/>Listening to web pages with TTSReader can provide a more accessible, convenient, and efficient way of consuming online content.</p>
       </div>
     </div>
     <br/>
@@ -642,6 +643,7 @@
 </section>
 
   <br/><br/><br/><br/>
+</main>
 
 {{ end }}
 {{ define "sidebar-footer" }}

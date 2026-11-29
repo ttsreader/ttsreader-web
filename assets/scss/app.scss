@@ -52,6 +52,25 @@ footer {
   color: white !important;
 }
 
+/* Lighter orange for links on the dark footer: 6.1:1 contrast on #222 (WCAG AA). */
+footer a {
+  color: #ff7a40;
+}
+
+/* Links inside running text are underlined, so they can be told apart without relying on colour
+   (WCAG 1.4.1, axe "link-in-text-block"). Buttons keep their own style. */
+main p a:not(.btn),
+main li a:not(.btn),
+footer p a:not(.btn) {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+footer a:hover,
+footer a:focus {
+  color: #ffa07a;
+}
+
 .dropdown > .dropdown-menu {
   padding: 15px;
   border-radius: 20px;
@@ -491,4 +510,4 @@ audio {
 #languageLinks {
   text-align: center;
 }
-#languageLinks a{display:inline-block;padding:10px 10px;margin:0 2px;border-radius:20px;font-weight:normal;color:green}
+#languageLinks a{display:inline-block;padding:10px 10px;margin:0 2px;border-radius:20px;font-weight:normal;color:#4caf50} /* 5.7:1 on the dark footer (WCAG AA) */

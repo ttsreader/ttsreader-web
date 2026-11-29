@@ -41,6 +41,7 @@
   .ra-faq details p { margin: 8px 0 0; }
 </style>
 
+<main id="main-content">
 <div class="ra-hero">
   <h1>{{ .Title }}</h1>
   <p class="lead">{{ .Params.lead | safeHTML }}</p>
@@ -91,6 +92,7 @@
   {{ end }}
   <br/><br/>
 </article>
+</main>
 
 <script type="application/ld+json">
 {

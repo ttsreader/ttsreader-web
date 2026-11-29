@@ -12,7 +12,7 @@
   <nav class="container-{{ if .Site.Params.options.fullWidth }}fluid{{ else }}xxl{{ end }} flex-wrap flex-lg-nowrap" aria-label="Main navigation">
 
     <a class="navbar-brand order-0" href="{{ .Site.BaseURL | relLangURL }}" aria-label="{{ .Site.Params.Name }}">
-      <img src="/favicon2.svg"/><span style="color: #a51b14">TTS</span>Reader
+      <img src="/favicon2.svg" alt=""/><span style="color: #a51b14">TTS</span>Reader
     </a>
 
     {{ if (in .Site.Params.sections.sectionNav .Section) -}}
