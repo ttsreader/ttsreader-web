@@ -1,0 +1,227 @@
+{{ define "main" }}
+{{/*
+  "Read aloud" landing page (content/en/read-aloud/index.md).
+  The reader at the top runs entirely in this page, with the browser's own voices (Web Speech API):
+  it does not embed the player, so it loads fast, cannot shift the layout, and does not trigger the
+  player's app-offer screen. Everything else links to the full reader (/player/), the web-page reader
+  (/webplayer/?url=) and the extensions/apps.
+  Every box below has a fixed height before the voices load, so the page does not move (CLS).
+*/}}
+<style>
+  .ra-hero { text-align: center; max-width: 860px; margin: 1.5rem auto 1rem; }
+  .ra-hero h1 { font-size: clamp(1.9rem, 4vw, 2.6rem); margin-bottom: .5rem; }
+  .ra-hero .lead { margin: 0 auto; max-width: 680px; }
+  .ra-tool { max-width: 860px; margin: 0 auto 2.5rem; border: 1px solid rgba(127,127,127,.35); border-radius: 12px; padding: 16px; background: var(--bs-body-bg, #fff); }
+  .ra-tool textarea { width: 100%; height: 220px; resize: vertical; border-radius: 8px; padding: 12px; font-size: 1.05rem; line-height: 1.5; border: 1px solid rgba(127,127,127,.45); background: transparent; color: inherit; }
+  .ra-row { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; margin-top: 12px; min-height: 48px; }
+  .ra-row .btn { min-width: 96px; }
+  #ra-play { min-width: 170px; }
+  .ra-row label { display: inline-flex; align-items: center; gap: 8px; margin: 0; white-space: nowrap; }
+  #ra-voice { width: 260px; max-width: 100%; height: 38px; }
+  #ra-rate { width: 120px; }
+  #ra-rate-out { display: inline-block; width: 3.2em; text-align: right; font-variant-numeric: tabular-nums; }
+  .ra-status { height: 1.6em; margin: 8px 0 0; font-size: .95rem; opacity: .85; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .ra-more { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(127,127,127,.25); }
+  .ra-more form { display: flex; gap: 8px; }
+  .ra-more input[type=url] { flex: 1; min-width: 0; height: 38px; border-radius: 6px; padding: 0 10px; border: 1px solid rgba(127,127,127,.45); background: transparent; color: inherit; }
+  .ra-more .ra-hint { font-size: .85rem; opacity: .75; margin: 4px 0 0; }
+  @media (max-width: 640px) {
+    .ra-tool { padding: 12px; border-radius: 10px; }
+    .ra-tool textarea { height: 180px; }
+    .ra-more { grid-template-columns: 1fr; }
+    #ra-voice { width: 100%; }
+    .ra-row label.ra-voice-label { width: 100%; }
+    #ra-play { flex: 1 1 100%; }
+    #ra-pause, #ra-stop { flex: 1 1 0; min-width: 0; }
+  }
+  .ra-body { max-width: 860px; margin: 0 auto; }
+  .ra-body h2 { margin-top: 2.2rem; }
+  .ra-faq details { border-bottom: 1px solid rgba(127,127,127,.25); padding: 12px 0; }
+  .ra-faq summary { font-weight: 600; cursor: pointer; }
+  .ra-faq details p { margin: 8px 0 0; }
+</style>
+
+<main id="main-content">
+<div class="ra-hero">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Params.lead | safeHTML }}</p>
+</div>
+
+<section class="ra-tool" aria-label="Read text aloud">
+  <label for="ra-text" class="visually-hidden">Text to read aloud</label>
+  <textarea id="ra-text" placeholder="Paste or type any text here, then press Read aloud."></textarea>
+
+  <div class="ra-row">
+    <button id="ra-play" class="btn btn-primary btn-lg" type="button">&#9654;&#xFE0E; Read aloud</button>
+    <button id="ra-pause" class="btn btn-outline-secondary" type="button" disabled>Pause</button>
+    <button id="ra-stop" class="btn btn-outline-secondary" type="button" disabled>Stop</button>
+    <label class="ra-voice-label">Voice <select id="ra-voice" aria-label="Voice"></select></label>
+    <label>Speed <input id="ra-rate" type="range" min="0.5" max="2" step="0.1" value="1" aria-label="Speed"> <output id="ra-rate-out" for="ra-rate">1.0&times;</output></label>
+  </div>
+  <p id="ra-status" class="ra-status" aria-live="polite">Free voices from your device. No account needed.</p>
+
+  <div class="ra-more">
+    <div>
+      <a id="ra-open" class="btn btn-outline-primary w-100" href="/player/" onclick="window.gtag && gtag('event','read_aloud_open_player',{value:'read_aloud_page'});">Natural AI voices, PDFs &amp; MP3 &rarr; open the full reader</a>
+      <p class="ra-hint" id="ra-open-hint">Your text is copied when you click, so you can paste it there.</p>
+    </div>
+    <div>
+      <form action="/webplayer/" method="get" onsubmit="window.gtag && gtag('event','read_aloud_webpage',{value:'read_aloud_page'});">
+        <label for="ra-url" class="visually-hidden">Web page address</label>
+        <input id="ra-url" name="url" type="url" required placeholder="Or paste a web page link (https://…)">
+        <button class="btn btn-outline-primary" type="submit">Read page</button>
+      </form>
+      <p class="ra-hint">Reads the article on that page aloud.</p>
+    </div>
+  </div>
+</section>
+
+<article class="ra-body">
+  {{ .Content }}
+
+  {{ with .Params.faq }}
+  <section class="ra-faq" aria-labelledby="ra-faq-title">
+    <h2 id="ra-faq-title">Questions about reading aloud</h2>
+    {{ range . }}
+    <details>
+      <summary>{{ .q }}</summary>
+      <p>{{ .a | markdownify }}</p>
+    </details>
+    {{ end }}
+  </section>
+  {{ end }}
+  <br/><br/>
+</article>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "@id": {{ print .Permalink "#/schema/webapp/1" }},
+      "name": "TTSReader – Read Aloud",
+      "url": {{ .Permalink }},
+      "description": {{ .Description }},
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any (web browser)",
+      "browserRequirements": "Requires a browser with built-in speech (Web Speech API) for the free voices",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    }{{ with .Params.faq }},
+    {
+      "@type": "FAQPage",
+      "@id": {{ print $.Permalink "#/schema/faq/1" }},
+      "mainEntity": [{{ range $i, $f := . }}{{ if $i }},{{ end }}
+        { "@type": "Question", "name": {{ $f.q }}, "acceptedAnswer": { "@type": "Answer", "text": {{ $f.a | markdownify | plainify }} } }{{ end }}
+      ]
+    }{{ end }}
+  ]
+}
+</script>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var text = $('ra-text'), play = $('ra-play'), pause = $('ra-pause'), stop = $('ra-stop');
+  var voiceSel = $('ra-voice'), rate = $('ra-rate'), rateOut = $('ra-rate-out'), status = $('ra-status');
+  var synth = window.speechSynthesis;
+
+  // "Open the full reader": copy the text first, so it can be pasted there (the player has no supported way to receive it).
+  $('ra-open').addEventListener('click', function (e) {
+    var s = text.value.trim();
+    if (!s || !navigator.clipboard || !navigator.clipboard.writeText) return;
+    e.preventDefault();
+    var go = function () { window.location.href = '/player/'; };
+    navigator.clipboard.writeText(s).then(go, go);
+  });
+
+  if (!synth || typeof window.SpeechSynthesisUtterance === 'undefined') {
+    status.textContent = 'This browser has no built-in voices. Use the full reader below: its AI voices work everywhere.';
+    play.disabled = true;
+    return;
+  }
+
+  var voices = [], queue = [], idx = 0, playing = false, paused = false, run = 0;
+
+  function loadVoices() {
+    voices = synth.getVoices() || [];
+    if (!voices.length) return;
+    var prev = voiceSel.value, lang = (navigator.language || 'en').toLowerCase().slice(0, 2);
+    var sorted = voices.slice().sort(function (a, b) {
+      var al = a.lang.toLowerCase().indexOf(lang) === 0 ? 0 : 1, bl = b.lang.toLowerCase().indexOf(lang) === 0 ? 0 : 1;
+      return al - bl || a.lang.localeCompare(b.lang) || a.name.localeCompare(b.name);
+    });
+    voiceSel.innerHTML = '';
+    var pick = null;
+    sorted.forEach(function (v) {
+      var o = document.createElement('option');
+      o.value = v.voiceURI; o.textContent = v.name + ' (' + v.lang + ')';
+      voiceSel.appendChild(o);
+      if (!pick && v.default && v.lang.toLowerCase().indexOf(lang) === 0) pick = v.voiceURI;
+    });
+    voiceSel.value = prev || pick || (sorted[0] && sorted[0].voiceURI) || '';
+  }
+  loadVoices();
+  if ('onvoiceschanged' in synth) synth.onvoiceschanged = loadVoices;
+
+  // Speak sentence by sentence: some browsers stop long single utterances after ~15 seconds.
+  function chunks(s) {
+    var parts = s.replace(/\s+/g, ' ').trim().match(/[^.!?…。！？]+[.!?…。！？]*["'”’)\]]*\s*/g) || [s];
+    var out = [];
+    parts.forEach(function (p) {
+      p = p.trim();
+      while (p.length > 220) { var cut = p.lastIndexOf(' ', 220); if (cut < 80) cut = 220; out.push(p.slice(0, cut)); p = p.slice(cut).trim(); }
+      if (p) out.push(p);
+    });
+    return out;
+  }
+
+  function setUi() {
+    play.innerHTML = playing && !paused ? '&#9654;&#xFE0E; Reading&hellip;' : '&#9654;&#xFE0E; Read aloud';
+    pause.disabled = !playing; stop.disabled = !playing;
+    pause.textContent = paused ? 'Resume' : 'Pause';
+  }
+
+  function finish(msg) {
+    playing = false; paused = false; run++;
+    synth.cancel(); setUi();
+    if (msg) status.textContent = msg;
+  }
+
+  function speakNext(token) {
+    if (token !== run || !playing) return;
+    if (idx >= queue.length) { finish('Finished. Want natural AI voices or an MP3? Open the full reader below.'); return; }
+    var u = new SpeechSynthesisUtterance(queue[idx]);
+    var v = voices.filter(function (x) { return x.voiceURI === voiceSel.value; })[0];
+    if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = +rate.value;
+    u.onend = function () { if (token !== run) return; idx++; speakNext(token); };
+    u.onerror = function (e) {
+      if (token !== run || e.error === 'interrupted' || e.error === 'canceled') return;
+      finish('Playback stopped (' + e.error + '). Try another voice, or the full reader below.');
+    };
+    status.textContent = 'Reading ' + (idx + 1) + ' of ' + queue.length + '…';
+    synth.speak(u);
+  }
+
+  play.addEventListener('click', function () {
+    var s = text.value.trim();
+    if (!s) { status.textContent = 'Paste or type some text first.'; text.focus(); return; }
+    synth.cancel();
+    run++; queue = chunks(s); idx = 0; playing = true; paused = false; setUi();
+    speakNext(run);
+    if (window.gtag) gtag('event', 'read_aloud_play', { value: 'read_aloud_page' });
+  });
+  pause.addEventListener('click', function () {
+    if (!playing) return;
+    if (paused) { synth.resume(); paused = false; status.textContent = 'Reading ' + (idx + 1) + ' of ' + queue.length + '…'; }
+    else { synth.pause(); paused = true; status.textContent = 'Paused.'; }
+    setUi();
+  });
+  stop.addEventListener('click', function () { finish('Stopped.'); });
+  rate.addEventListener('input', function () { rateOut.textContent = (+rate.value).toFixed(1) + '×'; });
+  window.addEventListener('pagehide', function () { synth.cancel(); });
+})();
+</script>
+{{ end }}

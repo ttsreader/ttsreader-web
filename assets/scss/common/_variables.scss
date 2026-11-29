@@ -75,7 +75,8 @@ $body-color:                $black;
 //
 // Style anchor elements.
 
-$link-color:                              $orange;
+// Darker than $orange so links meet WCAG AA contrast (4.5:1) on white and light grey.
+$link-color:                              #c23a00;
 $link-decoration:                         none;
 
 // Grid containers
