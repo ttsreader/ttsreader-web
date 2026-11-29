@@ -32,3 +32,5 @@ Cancelling stops the renewal. Premium (AI features, cloud sync and the monthly c
 Any credits you bought stay too. Credits never expire and can be used without a subscription.
 
 After that date the subscription isn't renewed. If you still have credits, you continue on Pay-As-You-Go; otherwise your account returns to the free plan.
+
+A cancelled subscription can't be resumed: to keep Premium after that date, subscribe again in "Manage Premium".
