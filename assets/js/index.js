@@ -110,8 +110,8 @@ Source:
 
   {{ $len := (len $list) -}}
 
+  var docs = [
   {{ range $index, $element := $list -}}
-    index.add(
       {
         id: {{ $index }},
         href: "{{ .RelPermalink }}",
@@ -121,12 +121,35 @@ Source:
         {{ else -}}
           description: {{ .Summary | plainify | jsonify }},
         {{ end -}}
+        {{/* Stories are whole books (Moby Dick alone was 1.1 MB of a 1.5 MB script), so only their opening
+             text is searchable. Every other page is indexed in full. */}}
+        {{ if eq .Section "stories" -}}
+        content: {{ .Plain | truncate 5000 | jsonify }}
+        {{- else -}}
         content: {{ .Plain | jsonify }}
-      }
-    );
+        {{- end }}
+      },
   {{ end -}}
+  ];
 
-  search.addEventListener('input', show_results, true);
+  // Build the index a few pages at a time, giving the browser back control after each ~8 ms slice,
+  // so building it never blocks taps or scrolling (no "long task" for Total Blocking Time / INP).
+  var next = 0;
+  function buildSlice() {
+    var stop = performance.now() + 8;
+    while (next < docs.length && performance.now() < stop) {
+      index.add(docs[next++]);
+    }
+    if (next < docs.length) {
+      setTimeout(buildSlice, 0);
+      return;
+    }
+    docs = null;
+    search.addEventListener('input', show_results, true);
+    // Show results for anything typed while the index was being built.
+    if (search.value) show_results.call(search);
+  }
+  buildSlice();
 
   function show_results(){
     const maxResult = 5;

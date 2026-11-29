@@ -89,7 +89,34 @@
     <script src="{{ $mermaid.RelPermalink }}" defer></script>
   {{ end -}}
   {{ if $showFlexSearch -}}
-    <script src="{{ $index.RelPermalink }}" defer></script>
+    {{/* The search index holds the text of the whole site. Loading and building it straight away
+         blocked the page for ~300 ms on every load (Lighthouse "Total Blocking Time"). Now it is
+         fetched in the background once the page has loaded and the browser is idle, and index.js
+         builds it in small slices, so search is ready within seconds without blocking the page.
+         Using the search box before then starts it at once. */}}
+    <script>
+    (function () {
+      var box = document.getElementById("search");
+      if (!box) return;
+      var loading = false;
+      function loadSearch() {
+        if (loading) return;
+        loading = true;
+        var s = document.createElement("script");
+        s.src = "{{ $index.RelPermalink }}";
+        document.body.appendChild(s);
+      }
+      ["focus", "pointerenter", "touchstart"].forEach(function (e) { box.addEventListener(e, loadSearch, { once: true, passive: true }); });
+      function whenIdle() {
+        if ("requestIdleCallback" in window) requestIdleCallback(loadSearch, { timeout: 3000 });
+        else setTimeout(loadSearch, 1500);
+      }
+      if (document.readyState === "complete") whenIdle();
+      else window.addEventListener("load", whenIdle, { once: true });
+      // Keep the Ctrl+/ shortcut working before the index has loaded.
+      document.addEventListener("keydown", function (e) { if (e.ctrlKey && e.key === "/" && !loading) { e.preventDefault(); box.focus(); } });
+    })();
+    </script>
   {{ end -}}
 {{ else -}}
   {{ $js := $js | minify | fingerprint "sha512" -}}
@@ -114,7 +141,36 @@
     <script src="{{ $mermaid.RelPermalink }}" integrity="{{ $mermaid.Data.Integrity }}" crossorigin="anonymous" defer></script>
   {{ end -}}
   {{ if $showFlexSearch -}}
-    <script src="{{ $index.Permalink }}" integrity="{{ $index.Data.Integrity }}" crossorigin="anonymous" defer></script>
+    {{/* The search index holds the text of the whole site. Loading and building it straight away
+         blocked the page for ~300 ms on every load (Lighthouse "Total Blocking Time"). Now it is
+         fetched in the background once the page has loaded and the browser is idle, and index.js
+         builds it in small slices, so search is ready within seconds without blocking the page.
+         Using the search box before then starts it at once. */}}
+    <script>
+    (function () {
+      var box = document.getElementById("search");
+      if (!box) return;
+      var loading = false;
+      function loadSearch() {
+        if (loading) return;
+        loading = true;
+        var s = document.createElement("script");
+        s.src = "{{ $index.Permalink }}";
+        s.integrity = "{{ $index.Data.Integrity }}";
+        s.crossOrigin = "anonymous";
+        document.body.appendChild(s);
+      }
+      ["focus", "pointerenter", "touchstart"].forEach(function (e) { box.addEventListener(e, loadSearch, { once: true, passive: true }); });
+      function whenIdle() {
+        if ("requestIdleCallback" in window) requestIdleCallback(loadSearch, { timeout: 3000 });
+        else setTimeout(loadSearch, 1500);
+      }
+      if (document.readyState === "complete") whenIdle();
+      else window.addEventListener("load", whenIdle, { once: true });
+      // Keep the Ctrl+/ shortcut working before the index has loaded.
+      document.addEventListener("keydown", function (e) { if (e.ctrlKey && e.key === "/" && !loading) { e.preventDefault(); box.focus(); } });
+    })();
+    </script>
   {{ end -}}
 {{ end -}}
 
