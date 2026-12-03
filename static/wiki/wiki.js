@@ -17,7 +17,7 @@
   const WIKI_REST = "https://en.wikipedia.org/api/rest_v1/page/";
   const WIKI_SEARCH = "https://en.wikipedia.org/w/api.php?action=opensearch&format=json&origin=*&limit=8&namespace=0&search=";
   const DATA = "/wiki/data/";
-  const ENGAGE_MS = 2000;
+  const ENGAGE_MS = 1000;
   const SCROLL_PAUSE_MS = 5000;
   const VOICES = {
     MaleJohn: { label: "John", description: "male voice" },
@@ -118,7 +118,7 @@
   }
 
   // The hand-picked articles on the landing page are the only article views offered to search engines.
-  const indexed = new Set([...document.querySelectorAll("#collections a[data-article]")].map((a) => a.dataset.article.toLowerCase()));
+  const indexed = new Set([...document.querySelectorAll("#collections a[data-indexed]")].map((a) => a.dataset.article.toLowerCase()));
 
   // ---------------------------------------------------------------- engagement gate (keeps one-second bot visits cheap)
   let engaged = false;
