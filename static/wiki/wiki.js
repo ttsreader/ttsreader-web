@@ -955,16 +955,25 @@
   input.closest("form").addEventListener("submit", (e) => { e.preventDefault(); choose(input.value); });
 
   // ---------------------------------------------------------------- link previews (mouse hover or keyboard focus)
-  // A card with the lead image and summary; for narrated articles, optionally the narration's first sentence
-  // (opt-in switch, off by default). Nothing is fetched unless a person points at a link, so bots cost nothing here.
+  // A card with the lead image and summary. It stays open while the pointer is over the link or the card, so the
+  // visitor can press "Play summary" (the article's narrated summary, 0002.mp3) or open the article from it.
+  // With the "Speak link previews" switch on, the summary plays automatically. Nothing is fetched unless a person
+  // points at a link, so bots cost nothing here.
   const PREVIEW_DELAY_MS = 350;
-  const PREVIEW_SPEAK_MS = 20000;
+  const PREVIEW_HIDE_MS = 250; // grace period to move the pointer from the link into the card
   const card = Object.assign(document.createElement("div"), { className: "link-preview", hidden: true });
-  card.setAttribute("aria-hidden", "true");
-  card.innerHTML = '<img class="lp-img" alt=""><div class="lp-text"><p class="lp-title"></p><p class="lp-extract"></p><p class="lp-badge"></p></div>';
+  card.setAttribute("aria-hidden", "true"); // a mouse convenience: the link itself is the accessible way in
+  card.innerHTML = '<a class="lp-open" tabindex="-1"><img class="lp-img" alt=""><span class="lp-title"></span></a>'
+    + '<div class="lp-text"><p class="lp-extract"></p><div class="lp-actions">'
+    + '<div class="lp-player"><span class="lp-player-label">Listen to the summary</span>'
+    + '<audio class="lp-audio" controls preload="none" tabindex="-1"></audio></div>'
+    + '<span class="lp-badge"></span></div></div>';
   document.body.append(card);
   const lpImg = card.querySelector(".lp-img");
-  let previewFor = null, previewTimer = 0, previewToken = 0;
+  const lpOpen = card.querySelector(".lp-open");
+  const lpPlayer = card.querySelector(".lp-player");
+  const lpBadge = card.querySelector(".lp-badge");
+  let previewFor = null, previewHit = null, previewTimer = 0, hideTimer = 0, previewToken = 0;
 
   function previewTitle(a) {
     if (a.dataset.article) return a.dataset.article;
@@ -977,6 +986,7 @@
     return a && (a.closest("#collections") || a.closest("#article-body")) && previewTitle(a) ? a : null;
   };
   function schedulePreview(a) {
+    clearTimeout(hideTimer);
     if (previewFor === a) return;
     hidePreview();
     previewFor = a;
@@ -991,9 +1001,12 @@
       a.dataset.article ? findNarrated(title).catch(() => null) : null,
     ]);
     if (token !== previewToken || previewFor !== a || !info?.extract) return;
-    const thumb = info.thumbnail;
+    previewHit = hit;
+    // Curated links carry a self-hosted image; other links use Wikipedia's preview image.
+    const own = a.querySelector("img.thumb[data-large]");
+    const thumb = own ? { source: own.dataset.large, width: own.dataset.w, height: own.dataset.h } : info.thumbnail;
     if (thumb?.source) {
-      lpImg.src = thumb.source.split("?")[0]; // Wikipedia's 330 px preview size
+      lpImg.src = thumb.source.split("?")[0];
       lpImg.width = thumb.width;
       lpImg.height = thumb.height;
       lpImg.hidden = false;
@@ -1001,41 +1014,50 @@
       lpImg.removeAttribute("src");
       lpImg.hidden = true;
     }
+    lpOpen.href = a.href;
+    lpOpen.target = a.target || "";
     card.querySelector(".lp-title").textContent = info.titles?.normalized || toName(title);
     card.querySelector(".lp-extract").textContent = info.extract;
-    const badge = card.querySelector(".lp-badge");
-    badge.textContent = hit ? "Narrated: click to listen" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "";
+    lpPlayer.hidden = !hit;
+    if (hit) prepareSummary(hit, token);
+    lpBadge.textContent = hit ? "" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "Not narrated yet";
     card.hidden = false;
     positionCard(a);
-    if (hit && speakOn() && audio.paused) {
-      badge.textContent = "Narrated: playing a preview";
-      speakPreview(hit, token);
-    }
+    if (hit && speakOn() && audio.paused) previewAudio.play().catch(() => { /* sound blocked until a click */ });
   }
   function positionCard(a) {
     const r = a.getBoundingClientRect(), m = 8;
     const bar = root.classList.contains("has-audio") ? $("player-bar").offsetHeight : 0;
     const w = card.offsetWidth, h = card.offsetHeight, bottom = innerHeight - bar - m;
-    let top = r.bottom + m;
-    if (top + h > bottom && r.top - m - h >= m) top = r.top - m - h;
+    // Touch the link (2 px overlap) so the pointer can travel into the card without leaving both.
+    let top = r.bottom - 2;
+    if (top + h > bottom && r.top + 2 - h >= m) top = r.top + 2 - h;
     card.style.top = `${Math.max(m, Math.min(top, bottom - h))}px`;
     card.style.left = `${Math.max(m, Math.min(r.left, innerWidth - w - m))}px`;
   }
   function hidePreview() {
     clearTimeout(previewTimer);
+    clearTimeout(hideTimer);
     previewToken++;
     previewFor = null;
+    previewHit = null;
     card.hidden = true;
     stopPreviewAudio();
   }
+  const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hidePreview, PREVIEW_HIDE_MS); };
+  const inPreview = (el) => !!el && (card.contains(el) || (previewFor && previewFor.contains(el)));
+
   lpImg.addEventListener("load", () => { if (previewFor && !card.hidden) positionCard(previewFor); });
   document.addEventListener("pointerover", (e) => {
     if (e.pointerType !== "mouse") return;
+    if (card.contains(e.target)) { clearTimeout(hideTimer); return; }
     const a = previewLink(e.target);
     if (a) schedulePreview(a);
   });
   document.addEventListener("pointerout", (e) => {
-    if (e.pointerType === "mouse" && previewFor && !previewFor.contains(e.relatedTarget)) hidePreview();
+    if (e.pointerType === "mouse" && previewFor && inPreview(e.target) && !inPreview(e.relatedTarget)) {
+      if (card.hidden) hidePreview(); else scheduleHide();
+    }
   });
   document.addEventListener("focusin", (e) => {
     const a = previewLink(e.target);
@@ -1043,13 +1065,24 @@
   });
   document.addEventListener("focusout", (e) => { if (previewFor && e.target === previewFor) hidePreview(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && previewFor) hidePreview(); });
-  document.addEventListener("click", () => { if (previewFor) hidePreview(); }, true);
+  // Clicking anywhere else closes the card; clicks inside it are handled below.
+  document.addEventListener("click", (e) => { if (previewFor && !card.contains(e.target)) hidePreview(); }, true);
   window.addEventListener("scroll", () => { if (previewFor && !card.hidden) positionCard(previewFor); }, { passive: true });
 
-  // Spoken previews: the article's own narration, from its first sentence (after the title and credit).
-  const previewAudio = new Audio();
-  previewAudio.preload = "none";
-  let previewStopTimer = 0;
+  lpOpen.addEventListener("click", (e) => {
+    const a = previewFor;
+    if (!a?.dataset.article || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { hidePreview(); return; }
+    e.preventDefault();
+    hidePreview();
+    engaged = true;
+    openArticle(a.dataset.article, "push");
+    window.scrollTo(0, 0);
+    $("main").focus({ preventScroll: true });
+  });
+
+  // The narrated summary: 0002.mp3 next to each narration (about 30–60 s, 200–400 KB, same voice), in a small
+  // player like the main one. preload="none": nothing downloads until play is pressed.
+  const previewAudio = card.querySelector(".lp-audio");
   const speakToggles = [...document.querySelectorAll(".speak-toggle")];
   const speakOn = () => localStorage.getItem("wikiSpeakPreviews") === "1";
   speakToggles.forEach((t) => {
@@ -1057,56 +1090,39 @@
     t.addEventListener("change", () => {
       localStorage.setItem("wikiSpeakPreviews", t.checked ? "1" : "0");
       speakToggles.forEach((o) => { o.checked = t.checked; });
-      if (!t.checked) stopPreviewAudio();
+      if (!t.checked) previewAudio.pause();
       track("wiki_preview_speak_toggle", { on: t.checked });
     });
   });
-  const previewSources = new Map();
-  function previewSource(hit) {
+  let summaryCandidates = [], summaryTitle = "";
+  function prepareSummary(hit, token) {
     const saved = localStorage.getItem("wikiVoice");
     const voice = hit.voices[saved] ? saved : VOICE_ORDER.find((v) => hit.voices[v]) || Object.keys(hit.voices)[0];
-    const key = `${hit.title}|${voice}`;
-    if (!previewSources.has(key)) {
-      const p = (async () => {
-        const id = hit.voices[voice];
-        for (const folder of folderCandidates(hit.title)) {
-          let text;
-          try {
-            // The first 2 KB of the timings are enough to find where the article itself starts.
-            const res = await fetch(`${blobBase(folder, id)}0001.sentence.json`, { headers: { Range: "bytes=0-2047" } });
-            if (!res.ok) continue;
-            text = await res.text();
-          } catch (e) { continue; }
-          const entries = [...text.matchAll(/"Text":\s*"((?:[^"\\]|\\.)*)",\s*"AudioOffset":\s*(\d+)/g)].map((m) => ({ text: m[1], at: Number(m[2]) }));
-          const credit = entries.findIndex((e) => /^Produced by/i.test(e.text));
-          const first = entries[credit >= 0 ? credit + 1 : 4] || entries[0];
-          return { url: `${blobBase(folder, id)}0001.mp3`, start: first ? first.at / 1000 : 0 };
-        }
-        throw new Error("narration not found");
-      })();
-      p.catch(() => previewSources.delete(key));
-      previewSources.set(key, p);
-    }
-    return previewSources.get(key);
+    const id = hit.voices[voice];
+    // Titles with special characters have inconsistent folder names: if one fails, the next variant is tried.
+    summaryCandidates = folderCandidates(hit.title).map((folder) => `${blobBase(folder, id)}0002.mp3`);
+    summaryTitle = hit.title;
+    previewAudio.src = summaryCandidates.shift();
+    previewAudio.playbackRate = previewAudio.defaultPlaybackRate = Number($("speed").value) || 1;
   }
-  async function speakPreview(hit, token) {
-    let src;
-    try { src = await previewSource(hit); } catch (e) { return; }
-    if (token !== previewToken || !audio.paused) return;
-    previewAudio.src = `${src.url}#t=${src.start.toFixed(2)}`;
-    previewAudio.play()
-      .then(() => { if (token !== previewToken) stopPreviewAudio(); else track("wiki_preview_speak", { article: hit.title }); })
-      .catch(() => { if (token === previewToken) card.querySelector(".lp-badge").textContent = "Narrated: click to listen"; });
-    previewStopTimer = setTimeout(stopPreviewAudio, PREVIEW_SPEAK_MS);
-  }
+  previewAudio.addEventListener("error", () => {
+    const next = summaryCandidates.shift();
+    if (!next || card.hidden) return;
+    previewAudio.src = next;
+    previewAudio.play().catch(() => {});
+  });
+  previewAudio.addEventListener("play", () => {
+    if (!audio.paused) audio.pause(); // one voice at a time
+    track("wiki_preview_speak", { article: summaryTitle });
+  });
   function stopPreviewAudio() {
-    clearTimeout(previewStopTimer);
+    summaryCandidates = [];
     if (!previewAudio.getAttribute("src")) return;
     previewAudio.pause();
     previewAudio.removeAttribute("src");
     previewAudio.load(); // stops the download too
   }
-  audio.addEventListener("play", stopPreviewAudio);
+  audio.addEventListener("play", () => { if (!previewAudio.paused) stopPreviewAudio(); });
 
   // ---------------------------------------------------------------- landing links, history, start-up
   $("collections")?.addEventListener("click", (e) => {

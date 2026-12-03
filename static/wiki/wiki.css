@@ -135,17 +135,25 @@ h1, h2, h3 { line-height: 1.25; font-weight: 700; }
 .speak-switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--brand); }
 @media (hover: none) { .preview-hint { display: none; } }
 .link-preview {
-  position: fixed; z-index: 50; width: min(22rem, calc(100vw - 16px)); pointer-events: none;
+  position: fixed; z-index: 50; width: min(22rem, calc(100vw - 16px));
   background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
   box-shadow: 0 12px 32px rgba(0, 0, 0, .22); overflow: hidden; animation: lp-in .12s ease-out;
 }
 .link-preview[hidden] { display: none; }
 .lp-img[hidden] { display: none; }
 .lp-img { display: block; width: 100%; height: auto; max-height: 18rem; object-fit: contain; background: var(--bg); }
-.lp-text { padding: .75rem 1rem .9rem; }
-.lp-title { margin: 0 0 .3rem; font-weight: 700; font-size: 1.05rem; }
+.lp-open { display: block; color: inherit; text-decoration: none; }
+.lp-open:hover .lp-title { text-decoration: underline; }
+.lp-text { padding: 0 1rem .9rem; }
+.lp-actions { display: flex; align-items: center; gap: .75rem; margin-top: .65rem; }
+.lp-actions .btn { min-height: 40px; padding: .35rem 1rem; }
+.lp-actions { flex-direction: column; align-items: stretch; gap: .4rem; }
+.lp-player[hidden] { display: none; }
+.lp-player-label { display: block; font-size: .8rem; font-weight: 500; color: var(--muted); margin-bottom: .2rem; }
+.lp-audio { display: block; width: 100%; height: 40px; }
+.lp-title { display: block; padding: .75rem 1rem .3rem; font-weight: 700; font-size: 1.05rem; color: var(--brand); }
 .lp-extract { margin: 0; font-size: .92rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
-.lp-badge { margin: .55rem 0 0; font-size: .85rem; font-weight: 500; color: var(--brand); }
+.lp-badge { font-size: .85rem; font-weight: 500; color: var(--muted); }
 .lp-badge:empty { display: none; }
 @keyframes lp-in { from { opacity: 0; transform: translateY(4px); } }
 @media (prefers-reduced-motion: reduce) { .link-preview { animation: none; } }
