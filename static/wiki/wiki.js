@@ -77,6 +77,24 @@
   }
   const setStatus = (el, text) => { el.textContent = text || ""; };
 
+  // ---------------------------------------------------------------- Wikipedia summaries (text + lead image), cached
+  const summaryCache = new Map();
+  function getSummary(title) {
+    const key = toKey(title);
+    if (!summaryCache.has(key)) {
+      const p = fetchOk(`${WIKI_REST}summary/${encodeURIComponent(key)}`, "json");
+      p.catch(() => summaryCache.delete(key));
+      summaryCache.set(key, p);
+    }
+    return summaryCache.get(key);
+  }
+  /** The image's description page (author and licence) from its upload URL. */
+  function imagePage(src) {
+    const m = /\/wikipedia\/(commons|en)\/(?:thumb\/)?[0-9a-f]\/[0-9a-f]{2}\/([^/?]+)/.exec(src || "");
+    if (!m) return null;
+    return m[1] === "commons" ? `https://commons.wikimedia.org/wiki/File:${m[2]}` : `https://en.wikipedia.org/wiki/File:${m[2]}`;
+  }
+
   // ---------------------------------------------------------------- index lookups
   const shardCache = new Map();
   function loadShard(lower) {
@@ -434,7 +452,7 @@
     if (!hit && !indexFailed) {
       // Maybe a redirect or a different capitalisation: ask Wikipedia for the canonical title.
       try {
-        const summary = await fetchOk(`${WIKI_REST}summary/${encodeURIComponent(key)}`, "json");
+        const summary = await getSummary(key);
         const canonical = toKey(summary.title || "");
         if (canonical && canonical.toLowerCase() !== key.toLowerCase()) hit = await findNarrated(canonical);
         if (!hit && canonical) return showPlain(canonical, token, how, summary);
@@ -463,6 +481,7 @@
     $("audio-ui").hidden = false;
     root.classList.add("has-audio");
     setStatus(listenStatus, "Press play to listen. Nothing is downloaded until you do.");
+    const restSummary = getSummary(hit.title).catch(() => null); // lead image (Wikipedia, not Azure)
 
     await whenEngaged();
     if (token !== current.loadToken) return;
@@ -482,8 +501,11 @@
       // Show the summary and the text in the same frame when we can, so the text doesn't jump down later.
       let summaryShown = false;
       const summary = fetchOk(`${blobBase(folder, hit.voices[voice])}${folder}_summary.txt`, "text")
-        .catch(() => fetchOk(`${WIKI_REST}summary/${encodeURIComponent(toKey(hit.title))}`, "json").then((d) => d.extract || ""))
-        .then((text) => { if (token === current.loadToken && !summaryShown) { summaryShown = true; showSummary(text); } })
+        .catch(() => restSummary.then((d) => d?.extract || ""))
+        .then(async (text) => {
+          const info = await restSummary;
+          if (token === current.loadToken && !summaryShown) { summaryShown = true; showSummary(text, info); }
+        })
         .catch(() => {});
       await Promise.race([summary, new Promise((r) => setTimeout(r, 1200))]);
       if (token !== current.loadToken) return;
@@ -519,8 +541,8 @@
     feedback.href = "https://docs.google.com/forms/d/e/1FAIpQLSfA2V9zQwxoWua2KflFRjWdOiunROELhnpcnhvVPFzbm7-ZxA/viewform?usp=header";
     feedback.textContent = "Ask us to narrate this article";
     if (indexFailed) setStatus(listenStatus, "We couldn't check whether this article has narration. Please reload to try again.");
-    if (summary) showSummary(summary.extract || "");
-    else fetchOk(`${WIKI_REST}summary/${encodeURIComponent(title)}`, "json").then((d) => { if (token === current.loadToken) showSummary(d.extract || ""); }).catch(() => {});
+    if (summary) showSummary(summary.extract || "", summary);
+    else getSummary(title).then((d) => { if (token === current.loadToken) showSummary(d.extract || "", d); }).catch(() => {});
     try {
       const html = await fetchOk(`${WIKI_REST}html/${encodeURIComponent(title)}`, "text");
       if (token !== current.loadToken) return;
@@ -544,10 +566,23 @@
     }
   }
 
-  function showSummary(text) {
+  function showSummary(text, info) {
     const el = $("summary");
     el.textContent = "";
     if (!text) return;
+    const thumb = info?.thumbnail;
+    if (thumb?.source) {
+      // width/height reserve the space before the image arrives, so nothing shifts.
+      const figure = Object.assign(document.createElement("figure"), { className: "summary-figure" });
+      figure.append(Object.assign(document.createElement("img"), { src: thumb.source.split("?")[0], width: thumb.width, height: thumb.height, alt: "", decoding: "async" }));
+      const page = imagePage(thumb.source);
+      if (page) {
+        const caption = document.createElement("figcaption");
+        caption.append(Object.assign(document.createElement("a"), { href: page, textContent: "Image: Wikimedia", target: "_blank", rel: "noopener" }));
+        figure.append(caption);
+      }
+      el.append(figure);
+    }
     el.append(Object.assign(document.createElement("span"), { className: "summary-label", textContent: "In short" }), document.createTextNode(text));
   }
 
@@ -918,6 +953,160 @@
   list.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) choose(li.textContent); });
   input.addEventListener("blur", () => setTimeout(closeList, 150));
   input.closest("form").addEventListener("submit", (e) => { e.preventDefault(); choose(input.value); });
+
+  // ---------------------------------------------------------------- link previews (mouse hover or keyboard focus)
+  // A card with the lead image and summary; for narrated articles, optionally the narration's first sentence
+  // (opt-in switch, off by default). Nothing is fetched unless a person points at a link, so bots cost nothing here.
+  const PREVIEW_DELAY_MS = 350;
+  const PREVIEW_SPEAK_MS = 20000;
+  const card = Object.assign(document.createElement("div"), { className: "link-preview", hidden: true });
+  card.setAttribute("aria-hidden", "true");
+  card.innerHTML = '<img class="lp-img" alt=""><div class="lp-text"><p class="lp-title"></p><p class="lp-extract"></p><p class="lp-badge"></p></div>';
+  document.body.append(card);
+  const lpImg = card.querySelector(".lp-img");
+  let previewFor = null, previewTimer = 0, previewToken = 0;
+
+  function previewTitle(a) {
+    if (a.dataset.article) return a.dataset.article;
+    const m = /^https:\/\/en\.wikipedia\.org\/wiki\/([^#?]+)$/.exec(a.href);
+    if (!m) return null;
+    try { return decodeURIComponent(m[1]); } catch (e) { return m[1]; }
+  }
+  const previewLink = (el) => {
+    const a = el?.closest?.("a[href]");
+    return a && (a.closest("#collections") || a.closest("#article-body")) && previewTitle(a) ? a : null;
+  };
+  function schedulePreview(a) {
+    if (previewFor === a) return;
+    hidePreview();
+    previewFor = a;
+    const title = previewTitle(a);
+    getSummary(title).catch(() => {}); // start fetching while the pointer rests
+    previewTimer = setTimeout(() => showPreview(a, title), PREVIEW_DELAY_MS);
+  }
+  async function showPreview(a, title) {
+    const token = ++previewToken;
+    const [info, hit] = await Promise.all([
+      getSummary(title).catch(() => null),
+      a.dataset.article ? findNarrated(title).catch(() => null) : null,
+    ]);
+    if (token !== previewToken || previewFor !== a || !info?.extract) return;
+    const thumb = info.thumbnail;
+    if (thumb?.source) {
+      lpImg.src = thumb.source.split("?")[0]; // Wikipedia's 330 px preview size
+      lpImg.width = thumb.width;
+      lpImg.height = thumb.height;
+      lpImg.hidden = false;
+    } else {
+      lpImg.removeAttribute("src");
+      lpImg.hidden = true;
+    }
+    card.querySelector(".lp-title").textContent = info.titles?.normalized || toName(title);
+    card.querySelector(".lp-extract").textContent = info.extract;
+    const badge = card.querySelector(".lp-badge");
+    badge.textContent = hit ? "Narrated: click to listen" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "";
+    card.hidden = false;
+    positionCard(a);
+    if (hit && speakOn() && audio.paused) {
+      badge.textContent = "Narrated: playing a preview";
+      speakPreview(hit, token);
+    }
+  }
+  function positionCard(a) {
+    const r = a.getBoundingClientRect(), m = 8;
+    const bar = root.classList.contains("has-audio") ? $("player-bar").offsetHeight : 0;
+    const w = card.offsetWidth, h = card.offsetHeight, bottom = innerHeight - bar - m;
+    let top = r.bottom + m;
+    if (top + h > bottom && r.top - m - h >= m) top = r.top - m - h;
+    card.style.top = `${Math.max(m, Math.min(top, bottom - h))}px`;
+    card.style.left = `${Math.max(m, Math.min(r.left, innerWidth - w - m))}px`;
+  }
+  function hidePreview() {
+    clearTimeout(previewTimer);
+    previewToken++;
+    previewFor = null;
+    card.hidden = true;
+    stopPreviewAudio();
+  }
+  lpImg.addEventListener("load", () => { if (previewFor && !card.hidden) positionCard(previewFor); });
+  document.addEventListener("pointerover", (e) => {
+    if (e.pointerType !== "mouse") return;
+    const a = previewLink(e.target);
+    if (a) schedulePreview(a);
+  });
+  document.addEventListener("pointerout", (e) => {
+    if (e.pointerType === "mouse" && previewFor && !previewFor.contains(e.relatedTarget)) hidePreview();
+  });
+  document.addEventListener("focusin", (e) => {
+    const a = previewLink(e.target);
+    if (a && a.matches(":focus-visible")) schedulePreview(a);
+  });
+  document.addEventListener("focusout", (e) => { if (previewFor && e.target === previewFor) hidePreview(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && previewFor) hidePreview(); });
+  document.addEventListener("click", () => { if (previewFor) hidePreview(); }, true);
+  window.addEventListener("scroll", () => { if (previewFor && !card.hidden) positionCard(previewFor); }, { passive: true });
+
+  // Spoken previews: the article's own narration, from its first sentence (after the title and credit).
+  const previewAudio = new Audio();
+  previewAudio.preload = "none";
+  let previewStopTimer = 0;
+  const speakToggles = [...document.querySelectorAll(".speak-toggle")];
+  const speakOn = () => localStorage.getItem("wikiSpeakPreviews") === "1";
+  speakToggles.forEach((t) => {
+    t.checked = speakOn();
+    t.addEventListener("change", () => {
+      localStorage.setItem("wikiSpeakPreviews", t.checked ? "1" : "0");
+      speakToggles.forEach((o) => { o.checked = t.checked; });
+      if (!t.checked) stopPreviewAudio();
+      track("wiki_preview_speak_toggle", { on: t.checked });
+    });
+  });
+  const previewSources = new Map();
+  function previewSource(hit) {
+    const saved = localStorage.getItem("wikiVoice");
+    const voice = hit.voices[saved] ? saved : VOICE_ORDER.find((v) => hit.voices[v]) || Object.keys(hit.voices)[0];
+    const key = `${hit.title}|${voice}`;
+    if (!previewSources.has(key)) {
+      const p = (async () => {
+        const id = hit.voices[voice];
+        for (const folder of folderCandidates(hit.title)) {
+          let text;
+          try {
+            // The first 2 KB of the timings are enough to find where the article itself starts.
+            const res = await fetch(`${blobBase(folder, id)}0001.sentence.json`, { headers: { Range: "bytes=0-2047" } });
+            if (!res.ok) continue;
+            text = await res.text();
+          } catch (e) { continue; }
+          const entries = [...text.matchAll(/"Text":\s*"((?:[^"\\]|\\.)*)",\s*"AudioOffset":\s*(\d+)/g)].map((m) => ({ text: m[1], at: Number(m[2]) }));
+          const credit = entries.findIndex((e) => /^Produced by/i.test(e.text));
+          const first = entries[credit >= 0 ? credit + 1 : 4] || entries[0];
+          return { url: `${blobBase(folder, id)}0001.mp3`, start: first ? first.at / 1000 : 0 };
+        }
+        throw new Error("narration not found");
+      })();
+      p.catch(() => previewSources.delete(key));
+      previewSources.set(key, p);
+    }
+    return previewSources.get(key);
+  }
+  async function speakPreview(hit, token) {
+    let src;
+    try { src = await previewSource(hit); } catch (e) { return; }
+    if (token !== previewToken || !audio.paused) return;
+    previewAudio.src = `${src.url}#t=${src.start.toFixed(2)}`;
+    previewAudio.play()
+      .then(() => { if (token !== previewToken) stopPreviewAudio(); else track("wiki_preview_speak", { article: hit.title }); })
+      .catch(() => { if (token === previewToken) card.querySelector(".lp-badge").textContent = "Narrated: click to listen"; });
+    previewStopTimer = setTimeout(stopPreviewAudio, PREVIEW_SPEAK_MS);
+  }
+  function stopPreviewAudio() {
+    clearTimeout(previewStopTimer);
+    if (!previewAudio.getAttribute("src")) return;
+    previewAudio.pause();
+    previewAudio.removeAttribute("src");
+    previewAudio.load(); // stops the download too
+  }
+  audio.addEventListener("play", stopPreviewAudio);
 
   // ---------------------------------------------------------------- landing links, history, start-up
   $("collections")?.addEventListener("click", (e) => {

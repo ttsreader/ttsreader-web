@@ -123,7 +123,32 @@ h1, h2, h3 { line-height: 1.25; font-weight: 700; }
 .collection { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; }
 .collection h3 { margin: 0 0 .5rem; font-size: 1.05rem; color: var(--brand); }
 .collection ul { margin: 0; padding: 0; list-style: none; font-size: .98rem; }
-.collection li { break-inside: avoid; padding: .15rem 0; }
+.collection li { break-inside: avoid; padding: .2rem 0; }
+.collection li a { display: flex; align-items: center; gap: .65rem; min-height: 48px; }
+.thumb { flex: none; width: 48px; height: 48px; border-radius: 8px; object-fit: cover; background: var(--border); }
+.thumb-letter { display: grid; place-items: center; font-weight: 700; color: var(--brand); text-decoration: none; }
+
+/* Link previews: shown on mouse hover or keyboard focus; decorative (the link text already names the article). */
+.preview-hint { text-align: center; color: var(--muted); font-size: .92rem; margin: -.5rem 0 1.25rem; }
+.more .preview-hint { text-align: left; margin: 0; }
+.speak-switch { display: inline-flex; align-items: center; gap: .4rem; margin-left: .5rem; color: var(--text); cursor: pointer; }
+.speak-switch input { width: 1.1rem; height: 1.1rem; accent-color: var(--brand); }
+@media (hover: none) { .preview-hint { display: none; } }
+.link-preview {
+  position: fixed; z-index: 50; width: min(22rem, calc(100vw - 16px)); pointer-events: none;
+  background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, .22); overflow: hidden; animation: lp-in .12s ease-out;
+}
+.link-preview[hidden] { display: none; }
+.lp-img[hidden] { display: none; }
+.lp-img { display: block; width: 100%; height: auto; max-height: 18rem; object-fit: contain; background: var(--bg); }
+.lp-text { padding: .75rem 1rem .9rem; }
+.lp-title { margin: 0 0 .3rem; font-weight: 700; font-size: 1.05rem; }
+.lp-extract { margin: 0; font-size: .92rem; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 5; -webkit-box-orient: vertical; overflow: hidden; }
+.lp-badge { margin: .55rem 0 0; font-size: .85rem; font-weight: 500; color: var(--brand); }
+.lp-badge:empty { display: none; }
+@keyframes lp-in { from { opacity: 0; transform: translateY(4px); } }
+@media (prefers-reduced-motion: reduce) { .link-preview { animation: none; } }
 .about { max-width: 44rem; margin: 2.5rem auto 0; color: var(--muted); font-size: .95rem; text-align: center; }
 
 /* Article view: hidden until the head script marks the page as an article view (no layout shift). */
@@ -138,7 +163,7 @@ html.is-article .article-view { display: grid; }
 }
 .panel { grid-area: panel; display: grid; gap: 1rem; }
 /* Reserve the player's height before we know whether the article is narrated (avoids layout shift). */
-#listen-card { min-height: var(--listen-min, 26rem); }
+#listen-card { min-height: var(--listen-min, 19.5rem); }
 .more { grid-area: more; align-self: start; }
 .article { grid-area: article; }
 .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
@@ -177,6 +202,11 @@ html.is-article.has-audio { --bar-h: 4.5rem; }
 .article-credit { font-size: .9rem; color: var(--muted); border-left: 3px solid var(--brand); padding: .25rem 0 .25rem .75rem; margin: 0 0 1rem; }
 .summary { font-size: 1.05rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
 .summary:empty { display: none; }
+.summary { display: flow-root; }
+.summary-figure { float: right; width: 10rem; margin: 0 0 .5rem 1rem; }
+.summary-figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.summary-figure figcaption { font-size: .75rem; margin-top: .25rem; text-align: right; }
+.summary-figure figcaption a { color: var(--muted); }
 .summary-label { display: block; font-weight: 700; font-size: .85rem; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin-bottom: .25rem; }
 .article-body { font-size: 1.125rem; line-height: 1.75; overflow-wrap: break-word; }
 .article-body h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); margin: 0 0 1rem; }
@@ -193,6 +223,9 @@ html.is-article.has-audio { --bar-h: 4.5rem; }
 .loading { color: var(--muted); }
 /* While loading, only the placeholder shows; the body appears once, filled, so nothing above it moves it. */
 .article[aria-busy="true"] .article-body, .article[aria-busy="false"] .loading { display: none; }
+/* Keep the footer below the fold until the text arrives, and reserve the narration-length line. */
+.article[aria-busy="true"] { min-height: 100vh; }
+#player-meta { min-height: 1.5em; }
 
 /* Dialog */
 dialog { max-width: min(36rem, calc(100vw - 2rem)); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); color: var(--text); padding: 1.5rem; }
@@ -210,7 +243,7 @@ dialog pre { white-space: pre-wrap; background: var(--bg); border: 1px solid var
   .search { order: 2; max-width: none; }
   html.is-article .article-view { display: block; padding-top: 1rem; }
   .panel { margin-bottom: 1.5rem; }
-  #listen-card { --listen-min: 19rem; }
+  .summary-figure { width: 7rem; }
   .more { margin-top: 2rem; }
   .player-bar { flex-wrap: wrap; gap: .4rem; }
   .player-bar audio { flex-basis: 100%; max-width: none; }
