@@ -257,8 +257,8 @@
   function cleanWikipedia(body) {
     body.querySelectorAll([
       "sup", ".reference", ".mw-cite-backlink", ".mw-editsection", ".metadata", ".noprint", ".mwe-math-element",
-      ".hatnote", ".ambox", "table", ".infobox", ".navbox", ".reflist", ".sidebar", "figure", "figcaption", ".thumb",
-      ".gallery", ".tright", ".tleft", '[role="note"]', '[aria-hidden="true"]', ".interlanguage-link", ".spoken-wikipedia",
+      ".hatnote", ".ambox", "table", ".infobox", ".navbox", ".reflist", ".sidebar", ".gallery", "video", "audio",
+      'figure:not(:has(img))', '[role="note"]', '[aria-hidden="true"]', ".interlanguage-link", ".spoken-wikipedia",
     ].join(",")).forEach((el) => el.remove());
     const cutoff = new Set(["see also", "references", "notes", "external links", "citations", "further reading",
       "bibliography", "other sources", "primary source materials", "sources", "footnotes"]);
@@ -269,8 +269,12 @@
     body.querySelectorAll("img").forEach((img) => {
       img.loading = "lazy";
       img.decoding = "async";
+      img.alt = img.getAttribute("alt") || "";
       if (img.getAttribute("src")?.startsWith("//")) img.src = `https:${img.getAttribute("src")}`;
+      const srcset = img.getAttribute("srcset");
+      if (srcset) img.setAttribute("srcset", srcset.replace(/(^|,\s*)\/\//g, "$1https://"));
     });
+    body.querySelectorAll("figure").forEach((fig) => { fig.className = "article-figure"; });
   }
 
   // ---------------------------------------------------------------- links inside articles
@@ -283,29 +287,29 @@
   }
   /** Internal links first point to our page (it handles narrated and plain articles); once the Bloom filter is in,
    *  links to articles we certainly don't have go to Wikipedia instead. */
+  /** Every link to a Wikipedia article opens here (narrated or not: not-narrated articles show Wikipedia's text and
+   *  can be narrated on request). Links to image pages go to Wikipedia; other external links open in a new tab. */
   function prepareLinks(container) {
     container.querySelectorAll("a[href]").forEach((a) => {
+      const raw = a.getAttribute("href");
       const title = linkTitle(a);
       if (title) {
         a.href = articleUrl(title);
         a.dataset.article = toKey(title);
         a.removeAttribute("title");
-      } else if (!a.getAttribute("href").startsWith("#")) {
+      } else if (/^\.\/File:/.test(raw)) {
+        a.href = `https://en.wikipedia.org/wiki/${raw.slice(2)}`;
+        a.target = "_blank";
+        a.rel = "noopener";
+      } else if (!raw.startsWith("#")) {
         a.target = "_blank";
         a.rel = "noopener";
       }
     });
+    // Mark the links that have narration, so readers can tell before clicking.
     loadBloom().then((mightHave) => {
-      container.querySelectorAll("a[data-article]").forEach((a) => {
-        if (!mightHave(a.dataset.article)) {
-          a.href = wikipediaUrl(a.dataset.article);
-          a.target = "_blank";
-          a.rel = "noopener";
-          a.title = "Opens Wikipedia in a new tab";
-          delete a.dataset.article;
-        }
-      });
-    }).catch(() => { /* links keep pointing to our page, which still works */ });
+      container.querySelectorAll("a[data-article]").forEach((a) => { if (mightHave(a.dataset.article)) a.classList.add("is-narrated"); });
+    }).catch(() => {});
   }
 
   // ---------------------------------------------------------------- sentence alignment
@@ -570,12 +574,13 @@
     const el = $("summary");
     el.textContent = "";
     if (!text) return;
-    const thumb = info?.thumbnail;
+    const own = document.querySelector(`#collections a[data-article="${CSS.escape(toKey(current.title || ""))}"] img[data-large]`);
+    const thumb = own ? { source: own.dataset.large, width: own.dataset.w, height: own.dataset.h, own: true } : info?.thumbnail;
     if (thumb?.source) {
       // width/height reserve the space before the image arrives, so nothing shifts.
       const figure = Object.assign(document.createElement("figure"), { className: "summary-figure" });
       figure.append(Object.assign(document.createElement("img"), { src: thumb.source.split("?")[0], width: thumb.width, height: thumb.height, alt: "", decoding: "async" }));
-      const page = imagePage(thumb.source);
+      const page = thumb.own ? imagePage(info?.thumbnail?.source) : imagePage(thumb.source);
       if (page) {
         const caption = document.createElement("figcaption");
         caption.append(Object.assign(document.createElement("a"), { href: page, textContent: "Image: Wikimedia", target: "_blank", rel: "noopener" }));
@@ -963,7 +968,7 @@
   const PREVIEW_HIDE_MS = 250; // grace period to move the pointer from the link into the card
   const card = Object.assign(document.createElement("div"), { className: "link-preview", hidden: true });
   card.setAttribute("aria-hidden", "true"); // a mouse convenience: the link itself is the accessible way in
-  card.innerHTML = '<a class="lp-open" tabindex="-1"><img class="lp-img" alt=""><span class="lp-title"></span></a>'
+  card.innerHTML = '<a class="lp-open" href="/wiki/" tabindex="-1"><img class="lp-img" alt=""><span class="lp-title"></span></a>'
     + '<div class="lp-text"><p class="lp-extract"></p><div class="lp-actions">'
     + '<div class="lp-player"><span class="lp-player-label">Listen to the summary</span>'
     + '<audio class="lp-audio" controls preload="none" tabindex="-1"></audio></div>'
@@ -1020,7 +1025,7 @@
     card.querySelector(".lp-extract").textContent = info.extract;
     lpPlayer.hidden = !hit;
     if (hit) prepareSummary(hit, token);
-    lpBadge.textContent = hit ? "" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "Not narrated yet";
+    lpBadge.textContent = hit ? "" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "Not narrated yet: you can ask for narration";
     card.hidden = false;
     positionCard(a);
     if (hit && speakOn() && audio.paused) previewAudio.play().catch(() => { /* sound blocked until a click */ });

@@ -211,6 +211,13 @@ html.is-article.has-audio { --bar-h: 4.5rem; }
 .summary { font-size: 1.05rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
 .summary:empty { display: none; }
 .summary { display: flow-root; }
+/* Images inside not-narrated articles (from Wikipedia) */
+.article-figure { float: right; clear: right; width: min(16rem, 45%); margin: .25rem 0 1rem 1.25rem; }
+.article-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
+.article-figure figcaption { font-size: .82rem; color: var(--muted); margin-top: .35rem; line-height: 1.4; }
+.article-body h2, .article-body h3 { clear: both; }
+.article-body a.is-narrated::after { content: " ♪"; font-size: .8em; text-decoration: none; display: inline-block; }
+@media (max-width: 560px) { .article-figure { float: none; width: 100%; margin: 1rem 0; } }
 .summary-figure { float: right; width: 10rem; margin: 0 0 .5rem 1rem; }
 .summary-figure img { display: block; width: 100%; height: auto; border-radius: 8px; }
 .summary-figure figcaption { font-size: .75rem; margin-top: .25rem; text-align: right; }
