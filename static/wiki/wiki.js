@@ -285,11 +285,28 @@
     if (!path || /^(File|Special|Help|Category|Template|Wikipedia|Portal|Talk):/i.test(path)) return null;
     try { return decodeURIComponent(path); } catch (e) { return path; }
   }
-  /** Internal links first point to our page (it handles narrated and plain articles); once the Bloom filter is in,
-   *  links to articles we certainly don't have go to Wikipedia instead. */
-  /** Every link to a Wikipedia article opens here (narrated or not: not-narrated articles show Wikipedia's text and
-   *  can be narrated on request). Links to image pages go to Wikipedia; other external links open in a new tab. */
-  function prepareLinks(container) {
+  /** Headings never skip a level (h1 → h3 confuses screen readers): each is at most one deeper than the one before.
+   *  Only the tag changes; the text (and so sentence highlighting) stays the same. */
+  function fixHeadings(container) {
+    let prev = 1; // the article title is the page's h1
+    container.querySelectorAll("h2, h3, h4, h5, h6").forEach((h) => {
+      const level = Number(h.tagName[1]);
+      const want = Math.min(level, prev + 1);
+      if (want !== level) {
+        const n = document.createElement(`h${want}`);
+        for (const attr of h.attributes) n.setAttribute(attr.name, attr.value);
+        n.append(...h.childNodes);
+        h.replaceWith(n);
+      }
+      prev = want;
+    });
+  }
+
+  /** Every link to a Wikipedia article opens here (narrated or not: not-narrated articles show Wikipedia's text).
+   *  Links to image pages go to Wikipedia; other external links open in a new tab. Narrated links get a mark, added
+   *  before the text is shown (a mark added later would widen lines and move the text); if the title list takes
+   *  longer than a second, the marks are skipped for this view. */
+  async function prepareLinks(container) {
     container.querySelectorAll("a[href]").forEach((a) => {
       const raw = a.getAttribute("href");
       const title = linkTitle(a);
@@ -306,10 +323,12 @@
         a.rel = "noopener";
       }
     });
-    // Mark the links that have narration, so readers can tell before clicking.
-    loadBloom().then((mightHave) => {
-      container.querySelectorAll("a[data-article]").forEach((a) => { if (mightHave(a.dataset.article)) a.classList.add("is-narrated"); });
-    }).catch(() => {});
+    try {
+      const mightHave = await Promise.race([loadBloom(), new Promise((r) => setTimeout(() => r(null), 1000))]);
+      if (mightHave) {
+        container.querySelectorAll("a[data-article]").forEach((a) => { if (mightHave(a.dataset.article)) a.classList.add("is-narrated"); });
+      }
+    } catch (e) { /* no marks */ }
   }
 
   // ---------------------------------------------------------------- sentence alignment
@@ -485,10 +504,15 @@
     $("audio-ui").hidden = false;
     root.classList.add("has-audio");
     setStatus(listenStatus, "Press play to listen. Nothing is downloaded until you do.");
-    const restSummary = getSummary(hit.title).catch(() => null); // lead image (Wikipedia, not Azure)
+    // "In short" and the lead image come from Wikipedia, not Azure: shown as soon as they arrive, without waiting for
+    // engagement. The box is above the article text, so showing it first moves nothing (and it is the first content).
+    const summaryShown = getSummary(hit.title)
+      .then((d) => { if (token === current.loadToken && d?.extract) showSummary(d.extract, d); })
+      .catch(() => {});
 
     await whenEngaged();
     if (token !== current.loadToken) return;
+    loadBloom().catch(() => {}); // for the link marks; in parallel with the narration files
     const voice = current.voice;
     try {
       await resolveVoice(voice);
@@ -500,22 +524,15 @@
       setStatus(listenStatus, "This narration couldn't be found. Please try again later.");
     }
     try {
-      const { html, folder } = await fetchArticleText(voice);
-      if (token !== current.loadToken) return;
-      // Show the summary and the text in the same frame when we can, so the text doesn't jump down later.
-      let summaryShown = false;
-      const summary = fetchOk(`${blobBase(folder, hit.voices[voice])}${folder}_summary.txt`, "text")
-        .catch(() => restSummary.then((d) => d?.extract || ""))
-        .then(async (text) => {
-          const info = await restSummary;
-          if (token === current.loadToken && !summaryShown) { summaryShown = true; showSummary(text, info); }
-        })
-        .catch(() => {});
-      await Promise.race([summary, new Promise((r) => setTimeout(r, 1200))]);
+      const { html } = await fetchArticleText(voice);
+      // If the text beat the summary, give the summary a moment, so it doesn't land above the text and push it down.
+      await Promise.race([summaryShown, new Promise((r) => setTimeout(r, 800))]);
       if (token !== current.loadToken) return;
       const clean = parseClean(html);
+      fixHeadings(clean);
+      await prepareLinks(clean);
+      if (token !== current.loadToken) return;
       body.replaceChildren(...clean.childNodes);
-      prepareLinks(body);
       const timings = current.rawTimings.get(voice) || [];
       const { fullText, nodes } = buildTextIndex(body);
       const located = locateSentences(fullText, timings);
@@ -552,8 +569,10 @@
       if (token !== current.loadToken) return;
       const clean = parseClean(html);
       cleanWikipedia(clean);
+      fixHeadings(clean);
+      await prepareLinks(clean);
+      if (token !== current.loadToken) return;
       body.replaceChildren(Object.assign(document.createElement("h1"), { textContent: toName(title) }), ...clean.childNodes);
-      prepareLinks(body);
     } catch (e) {
       if (token !== current.loadToken) return;
       body.innerHTML = "";

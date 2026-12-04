@@ -2,7 +2,7 @@
 @font-face { font-family: Jost; font-style: normal; font-weight: 400; font-display: swap; src: url("/fonts/vendor/jost/jost-v4-latin-regular.woff2") format("woff2"); }
 @font-face { font-family: Jost; font-style: normal; font-weight: 500; font-display: swap; src: url("/fonts/vendor/jost/jost-v4-latin-500.woff2") format("woff2"); }
 @font-face { font-family: Jost; font-style: normal; font-weight: 700; font-display: swap; src: url("/fonts/vendor/jost/jost-v4-latin-700.woff2") format("woff2"); }
-@font-face { font-family: Jost; font-style: italic; font-weight: 400; font-display: swap; src: url("/fonts/vendor/jost/jost-v4-latin-italic.woff2") format("woff2"); }
+/* No italic face: the browser slants the regular one. A separate italic file arrived late and moved the text (layout shift). */
 
 :root {
   --brand: #a51b14;
@@ -211,6 +211,8 @@ html.is-article.has-audio { --bar-h: 4.5rem; }
 .summary { font-size: 1.05rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem 1.25rem; margin: 0 0 1.5rem; }
 .summary:empty { display: none; }
 .summary { display: flow-root; }
+/* The summary takes the loading line's place instead of pushing it down (no layout shift). */
+.summary:not(:empty) ~ .loading { display: none; }
 /* Images inside not-narrated articles (from Wikipedia) */
 .article-figure { float: right; clear: right; width: min(16rem, 45%); margin: .25rem 0 1rem 1.25rem; }
 .article-figure img { display: block; width: 100%; height: auto; border-radius: 6px; }
