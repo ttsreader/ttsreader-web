@@ -999,7 +999,19 @@
   const lpOpen = card.querySelector(".lp-open");
   const lpPlayer = card.querySelector(".lp-player");
   const lpBadge = card.querySelector(".lp-badge");
-  let previewFor = null, previewHit = null, previewTimer = 0, hideTimer = 0, previewToken = 0;
+  let previewFor = null, previewHit = null, previewTimer = 0, hideTimer = 0, previewToken = 0, pendingFor = null;
+  // On article pages with the two-column layout, previews of links in the article sit in the side panel instead of
+  // floating over the text. The last preview stays until another link is previewed, so the pointer can travel to it.
+  const dock = $("preview-dock");
+  const wide = matchMedia("(min-width: 761px)");
+  const DOCK_DELAY_MS = 450; // the pointer must rest on a link, so crossing links on the way to the panel changes nothing
+  const docked = (a) => !!dock && wide.matches && root.classList.contains("is-article") && !!a?.closest("#article-body");
+  function placeCard(isDocked) {
+    const home = isDocked ? dock : document.body;
+    if (card.parentElement !== home) home.append(card);
+    card.classList.toggle("is-docked", isDocked);
+    if (isDocked) card.style.top = card.style.left = "";
+  }
 
   function previewTitle(a) {
     if (a.dataset.article) return a.dataset.article;
@@ -1014,6 +1026,16 @@
   function schedulePreview(a) {
     clearTimeout(hideTimer);
     if (previewFor === a) return;
+    if (docked(a)) {
+      if (pendingFor === a) return;
+      clearTimeout(previewTimer);
+      pendingFor = a;
+      const title = previewTitle(a);
+      getSummary(title).catch(() => {});
+      previewTimer = setTimeout(() => showPreview(a, title), DOCK_DELAY_MS);
+      return;
+    }
+    if (previewFor && card.classList.contains("is-docked")) hidePreview();
     hidePreview();
     previewFor = a;
     const title = previewTitle(a);
@@ -1026,7 +1048,9 @@
       getSummary(title).catch(() => null),
       a.dataset.article ? findNarrated(title).catch(() => null) : null,
     ]);
-    if (token !== previewToken || previewFor !== a || !info?.extract) return;
+    const isDocked = docked(a);
+    if (token !== previewToken || (isDocked ? pendingFor : previewFor) !== a || !info?.extract) return;
+    if (isDocked) { stopPreviewAudio(); previewFor = a; pendingFor = null; }
     previewHit = hit;
     // Curated links carry a self-hosted image; other links use Wikipedia's preview image.
     const own = a.querySelector("img.thumb[data-large]");
@@ -1047,8 +1071,9 @@
     lpPlayer.hidden = !hit;
     if (hit) prepareSummary(hit, token);
     lpBadge.textContent = hit ? "" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "Not narrated yet";
+    placeCard(isDocked);
     card.hidden = false;
-    positionCard(a);
+    if (!isDocked) positionCard(a);
     if (hit && speakOn() && audio.paused) previewAudio.play().catch(() => { /* sound blocked until a click */ });
   }
   function positionCard(a) {
@@ -1066,6 +1091,7 @@
     clearTimeout(hideTimer);
     previewToken++;
     previewFor = null;
+    pendingFor = null;
     previewHit = null;
     card.hidden = true;
     stopPreviewAudio();
@@ -1073,7 +1099,8 @@
   const scheduleHide = () => { clearTimeout(hideTimer); hideTimer = setTimeout(hidePreview, PREVIEW_HIDE_MS); };
   const inPreview = (el) => !!el && (card.contains(el) || (previewFor && previewFor.contains(el)));
 
-  lpImg.addEventListener("load", () => { if (previewFor && !card.hidden) positionCard(previewFor); });
+  const floating = () => previewFor && !card.hidden && !card.classList.contains("is-docked");
+  lpImg.addEventListener("load", () => { if (floating()) positionCard(previewFor); });
   document.addEventListener("pointerover", (e) => {
     if (e.pointerType !== "mouse") return;
     if (card.contains(e.target)) { clearTimeout(hideTimer); return; }
@@ -1081,7 +1108,11 @@
     if (a) schedulePreview(a);
   });
   document.addEventListener("pointerout", (e) => {
-    if (e.pointerType === "mouse" && previewFor && inPreview(e.target) && !inPreview(e.relatedTarget)) {
+    if (e.pointerType !== "mouse") return;
+    // Docked: leaving a link before its preview shows cancels it; a shown preview stays.
+    if (pendingFor && pendingFor.contains(e.target) && !pendingFor.contains(e.relatedTarget)) { clearTimeout(previewTimer); pendingFor = null; }
+    if (card.classList.contains("is-docked") && !card.hidden) return;
+    if (previewFor && inPreview(e.target) && !inPreview(e.relatedTarget)) {
       if (card.hidden) hidePreview(); else scheduleHide();
     }
   });
@@ -1089,11 +1120,17 @@
     const a = previewLink(e.target);
     if (a && a.matches(":focus-visible")) schedulePreview(a);
   });
-  document.addEventListener("focusout", (e) => { if (previewFor && e.target === previewFor) hidePreview(); });
+  document.addEventListener("focusout", (e) => { if (previewFor && e.target === previewFor && !card.classList.contains("is-docked")) hidePreview(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && previewFor) hidePreview(); });
   // Clicking anywhere else closes the card; clicks inside it are handled below.
-  document.addEventListener("click", (e) => { if (previewFor && !card.contains(e.target)) hidePreview(); }, true);
-  window.addEventListener("scroll", () => { if (previewFor && !card.hidden) positionCard(previewFor); }, { passive: true });
+  // Docked previews close only when a link is followed (a new article) or on Escape.
+  document.addEventListener("click", (e) => {
+    if (!previewFor || card.contains(e.target)) return;
+    if (!card.classList.contains("is-docked") || e.target.closest?.("a[href]")) hidePreview();
+  }, true);
+  window.addEventListener("popstate", () => { if (previewFor || pendingFor) hidePreview(); });
+  wide.addEventListener("change", () => { if (previewFor || pendingFor) hidePreview(); });
+  window.addEventListener("scroll", () => { if (floating()) positionCard(previewFor); }, { passive: true });
 
   lpOpen.addEventListener("click", (e) => {
     const a = previewFor;

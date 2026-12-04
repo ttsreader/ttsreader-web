@@ -140,6 +140,13 @@ h1, h2, h3 { line-height: 1.25; font-weight: 700; }
   box-shadow: 0 12px 32px rgba(0, 0, 0, .22); overflow: hidden; animation: lp-in .12s ease-out;
 }
 .link-preview[hidden] { display: none; }
+/* Article pages (two columns): previews dock in the side panel, which follows the reader down the page. */
+.preview-slot { grid-area: preview; min-height: 0; }
+.preview-sticky { position: sticky; top: 1rem; max-height: calc(100vh - var(--bar-h, 0px) - 2rem); overflow: auto; border-radius: var(--radius); }
+.preview-empty { margin: 0; padding: 1rem; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--muted); font-size: .9rem; text-align: center; }
+.preview-sticky:has(.link-preview:not([hidden])) .preview-empty { display: none; }
+.link-preview.is-docked { position: static; width: auto; box-shadow: var(--shadow); }
+@media (hover: none) { .preview-slot { display: none; } }
 .lp-img[hidden] { display: none; }
 .lp-img { display: block; width: 100%; height: auto; max-height: 18rem; object-fit: contain; background: var(--bg); }
 .lp-open { display: block; color: inherit; text-decoration: none; }
@@ -165,8 +172,8 @@ html.is-article .landing { display: none; }
 html.is-article .article-view { display: grid; }
 .article-view {
   grid-template-columns: minmax(16rem, 20rem) minmax(0, 46rem);
-  grid-template-areas: "panel article" "more article";
-  grid-template-rows: auto 1fr;
+  grid-template-areas: "panel article" "more article" "preview article";
+  grid-template-rows: auto auto 1fr;
   justify-content: center; gap: 1rem 2rem; padding: 1.5rem clamp(1rem, 3vw, 2rem) 3rem;
 }
 .panel { grid-area: panel; display: grid; gap: 1rem; }
@@ -266,9 +273,11 @@ dialog pre { white-space: pre-wrap; background: var(--bg); border: 1px solid var
   html.is-article .article-view { display: block; padding-top: 1rem; }
   .panel { margin-bottom: 1.5rem; }
   .summary-figure { width: 7rem; }
-  .more { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
-  .more .preview-hint { flex-basis: 100%; }
-  .more .btn { flex: 1 1 auto; min-height: 40px; padding-block: .35em; font-size: .92rem; }
+  /* Two fixed columns, so the rows don't change when the web font arrives (no layout shift). */
+  .more { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-bottom: 1.5rem; }
+  .more .preview-hint { grid-column: 1 / -1; }
+  .more .btn { min-height: 40px; padding: .35em .5em; font-size: .88rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .preview-slot { display: none; }
   .player-bar { flex-wrap: wrap; gap: .4rem; }
   .player-bar audio { flex-basis: 100%; max-width: none; }
   .bar-title { display: none; }
