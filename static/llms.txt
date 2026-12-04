@@ -25,7 +25,7 @@ TTSReader offering includes:
 - [Mobile](https://ttsreader.com/mobile/): Mobile apps for Android
 - [Affiliate Program](https://ttsreader.com/affiliate/): Partner with TTSReader
 - [Contact](https://ttsreader.com/contact/): Get in touch
-- [WikiTTS](https://ttsreader.com/wiki/): Pre-rendered. Listen to Wikipedia articles read by expressive AI voices. More than 100,000 articles available.
+- [TTSReader Wiki](https://ttsreader.com/wiki/): Pre-rendered. Wikipedia articles read aloud by natural-sounding AI voices, with sentence highlighting. More than 44,000 articles available.
 Powered by TTSReader's Text To Speech.
 
 ## Docs & Guides
