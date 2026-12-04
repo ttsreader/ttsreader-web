@@ -1044,7 +1044,7 @@
     card.querySelector(".lp-extract").textContent = info.extract;
     lpPlayer.hidden = !hit;
     if (hit) prepareSummary(hit, token);
-    lpBadge.textContent = hit ? "" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "Not narrated yet: you can ask for narration";
+    lpBadge.textContent = hit ? "" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "Not narrated yet";
     card.hidden = false;
     positionCard(a);
     if (hit && speakOn() && audio.paused) previewAudio.play().catch(() => { /* sound blocked until a click */ });
