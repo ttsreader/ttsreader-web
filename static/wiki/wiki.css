@@ -197,7 +197,12 @@ html.is-article .article-view { display: grid; }
   background: var(--surface); border-top: 1px solid var(--border); box-shadow: 0 -4px 16px rgba(0, 0, 0, .12);
 }
 .player-bar audio { flex: 1 1 auto; max-width: 40rem; height: 44px; }
-.bar-title { flex: 0 1 14rem; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Now playing: the TTSReader mark with the title, set right beside the controls. */
+.bar-title { flex: 0 1 17rem; min-width: 0; display: flex; align-items: center; gap: .6rem; }
+.bar-title img { flex: none; border-radius: 8px; }
+.bar-text { display: grid; min-width: 0; line-height: 1.25; }
+.bar-kicker { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--brand); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bar-name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 html.is-article.has-audio { --bar-h: 4.5rem; }
 .player-tools { display: flex; align-items: center; gap: .4rem; flex-wrap: wrap; }
 .player-tools select { min-height: 44px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); padding: 0 .75rem; }
@@ -261,7 +266,9 @@ dialog pre { white-space: pre-wrap; background: var(--bg); border: 1px solid var
   html.is-article .article-view { display: block; padding-top: 1rem; }
   .panel { margin-bottom: 1.5rem; }
   .summary-figure { width: 7rem; }
-  .more { margin-top: 2rem; }
+  .more { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1.5rem; }
+  .more .preview-hint { flex-basis: 100%; }
+  .more .btn { flex: 1 1 auto; min-height: 40px; padding-block: .35em; font-size: .92rem; }
   .player-bar { flex-wrap: wrap; gap: .4rem; }
   .player-bar audio { flex-basis: 100%; max-width: none; }
   .bar-title { display: none; }

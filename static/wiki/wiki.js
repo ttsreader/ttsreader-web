@@ -501,6 +501,7 @@
     audio.playbackRate = audio.defaultPlaybackRate = Number($("speed").value) || 1;
     setMediaSession(hit.title);
     $("bar-title").textContent = toName(hit.title);
+    $("bar-voice").textContent = ` · ${(VOICES[current.voice] || { label: current.voice }).label}`;
     $("audio-ui").hidden = false;
     root.classList.add("has-audio");
     setStatus(listenStatus, "Press play to have it read aloud. Nothing is downloaded until you do.");
@@ -657,6 +658,7 @@
     }
     titleSentences();
     setStatus(listenStatus, `Voice: ${(VOICES[voice] || { label: voice }).label}.`);
+    $("bar-voice").textContent = ` · ${(VOICES[voice] || { label: voice }).label}`;
   }
 
   // ---------------------------------------------------------------- highlighting and following

@@ -27,7 +27,7 @@
   <meta property="og:image" content="https://ttsreader.com/images/screenshots/home/wikitts.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="/fonts/vendor/jost/jost-v4-latin-regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/wiki/wiki.css?v=20261204l">
+  <link rel="stylesheet" href="/wiki/wiki.css?v=20261204m">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -41,7 +41,7 @@
     "license": "https://creativecommons.org/licenses/by-sa/4.0/"
   }
   </script>
-  <script defer src="/wiki/wiki.js?v=20261204l"></script>
+  <script defer src="/wiki/wiki.js?v=20261204m"></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -265,7 +265,7 @@
             <legend>Voice</legend>
           </fieldset>
           <div class="player-bar" id="player-bar" role="region" aria-label="Player">
-            <span class="bar-title" id="bar-title" aria-hidden="true"></span>
+            <span class="bar-title" aria-hidden="true"><img src="/wiki/favicon2.svg" width="36" height="36" alt=""><span class="bar-text"><span class="bar-kicker">Read aloud<span id="bar-voice"></span></span><span class="bar-name" id="bar-title"></span></span></span>
             <audio id="audio" controls preload="none" aria-label="Article narration"></audio>
             <div class="player-tools">
               <button class="btn btn-icon" type="button" id="back15" aria-label="Back 15 seconds">−15</button>
@@ -293,12 +293,6 @@
         <p class="status" id="listen-status" role="status" aria-live="polite"></p>
       </section>
     </aside>
-    <article class="article" id="article" aria-busy="true">
-      <p class="article-credit" id="article-credit">Text from <a id="credit-link" href="https://en.wikipedia.org/" rel="noopener">Wikipedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Narration by TTSReader Text to Speech.</p>
-      <div class="summary" id="summary"></div>
-      <p class="loading" id="article-loading">Loading article…</p>
-      <div class="article-body" id="article-body"></div>
-    </article>
     <aside class="more card stack" aria-label="Share and more">
       <p class="preview-hint"><label class="speak-switch"><input type="checkbox" class="speak-toggle"> Play link summaries automatically</label></p>
       <button class="btn" type="button" id="share-btn">Copy link to share</button>
@@ -306,6 +300,12 @@
       <button class="btn" type="button" id="license-btn">License and reuse</button>
       <a class="btn" id="feedback-link" href="https://forms.gle/AsCTP6tDif6CQovG7" rel="noopener">Send feedback</a>
     </aside>
+    <article class="article" id="article" aria-busy="true">
+      <p class="article-credit" id="article-credit">Text from <a id="credit-link" href="https://en.wikipedia.org/" rel="noopener">Wikipedia</a>, licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license">CC BY-SA 4.0</a>. Narration by TTSReader Text to Speech.</p>
+      <div class="summary" id="summary"></div>
+      <p class="loading" id="article-loading">Loading article…</p>
+      <div class="article-body" id="article-body"></div>
+    </article>
   </div>
 </main>
 
