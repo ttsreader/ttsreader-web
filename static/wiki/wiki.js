@@ -503,7 +503,7 @@
     $("bar-title").textContent = toName(hit.title);
     $("audio-ui").hidden = false;
     root.classList.add("has-audio");
-    setStatus(listenStatus, "Press play to listen. Nothing is downloaded until you do.");
+    setStatus(listenStatus, "Press play to have it read aloud. Nothing is downloaded until you do.");
     // "In short" and the lead image come from Wikipedia, not Azure: shown as soon as they arrive, without waiting for
     // engagement. The box is above the article text, so showing it first moves nothing (and it is the first content).
     const summaryShown = getSummary(hit.title)
@@ -989,7 +989,7 @@
   card.setAttribute("aria-hidden", "true"); // a mouse convenience: the link itself is the accessible way in
   card.innerHTML = '<a class="lp-open" href="/wiki/" tabindex="-1"><img class="lp-img" alt=""><span class="lp-title"></span></a>'
     + '<div class="lp-text"><p class="lp-extract"></p><div class="lp-actions">'
-    + '<div class="lp-player"><span class="lp-player-label">Listen to the summary</span>'
+    + '<div class="lp-player"><span class="lp-player-label">Summary read aloud</span>'
     + '<audio class="lp-audio" controls preload="none" tabindex="-1"></audio></div>'
     + '<span class="lp-badge"></span></div></div>';
   document.body.append(card);
