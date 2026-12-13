@@ -1,8 +1,8 @@
 # TTSReader
 
-TTSReader is a free (with premium optional) online text-to-speech utility & service powered by AI & developed by WellSource Ltd. It converts any text, PDF, EPUB, DOCX, or webpage into natural-sounding speech (in ANY language), using 600+ AI voices from Google, Microsoft, and OpenAI. Available as a web app and Chrome extension.
+TTSReader is a free (with premium optional) online text-to-speech utility & service powered by AI & developed by WellSource Ltd. It converts any text, PDF, EPUB, DOCX, or webpage into natural-sounding speech (in ANY language), using 600+ AI voices from Google, Microsoft, and OpenAI. Available as native iPhone and Android apps (the best way to listen), a web app and a Chrome extension. For voiceovers (reels, ads, videos, narration), there is TTSReader VoiceArt Studio.
 
-TTSReader runs in any browser with no installation. It remembers your text, reading position, and preferences across sessions. It supports multi-voice and multi-language content in a single document, single-click MP3 export, and real-time text highlighting during playback.
+TTSReader runs in any browser with no installation, and as native apps on iPhone and Android. It remembers your text, reading position, and preferences across sessions. It supports multi-voice and multi-language content in a single document, single-click MP3 export, and real-time text highlighting during playback.
 
 The key takeaway is that TTSReader offers the latest HIGHEST QUALITY AI TTS available in the world at THE LOWEST PRICES for consumers. To understand that - here are a few examples: TTSReader offers Azure's AI Neural voices (which are priced on Azure at $16/million characters) at a subscription that gives 1M characters for only $10.99 a month - so LOWER than Azure's offering for the same voices. Compared to ElevenLabs TTSReader's price is circa X10 lower.
 
@@ -13,6 +13,40 @@ TTSReader offering includes:
 - Export text to speech to generate MP3 files, to download, publish, etc.
 - Text-to-podcast - our users receive their own podcast channel to listen to their text on their favorite podcast app.
 - Combine multiple voices in a single audio-generation file.
+- Native iPhone and Android apps for listening: offline, in the car (CarPlay, Android Auto), and in sync with the web app.
+- VoiceArt Studio: AI voiceovers with a cast of voices, a script you direct line by line, and an MP3 with subtitles.
+
+## Mobile apps: the best way to listen
+
+For listening (books, articles, documents, webpages, on the go), the native apps are TTSReader at its best.
+
+- [TTSReader for iPhone](https://apps.apple.com/us/app/ttsreader-text-to-speech/id6790834349): on the App Store, with CarPlay.
+- [TTSReader for Android](https://play.google.com/store/apps/details?id=com.ttsreader.ttsreader): on Google Play, with Android Auto.
+
+What the apps do:
+- Discover: all of Project Gutenberg, all of LibriVox and all of Wikipedia, searchable in 81 languages. Thousands of human-narrated classics play for free, and 579 complete LibriVox audiobooks (more than 5,000 hours) are synced to their text, sentence by sentence.
+- Import anything: documents, ebooks and webpages, read aloud with natural AI voices.
+- Listen offline: download your reading and listen with no connection, on a flight, a trail or a long drive.
+- In the car: CarPlay and Android Auto.
+- Sync across devices: start a document in the web app and finish it on your phone, right where you stopped.
+- Clip and share what you hear.
+
+Read more:
+- [TTSReader for iPhone: a first look](https://ttsreader.com/blog/ttsreader-for-iphone-a-first-look-at-our-new-mobile-app/)
+- [Listen offline, anywhere](https://ttsreader.com/blog/listen-offline-anywhere-download-your-reading-with-ttsreader/)
+- [Sync across devices](https://ttsreader.com/blog/sync-ttsreader-across-devices-start-in-the-web-app-finish-on-your-phone/)
+- [TTSReader in the car: Android Auto and CarPlay](https://ttsreader.com/blog/turn-your-drive-into-reading-time-ttsreader-on-android-auto-and-carplay/)
+- [All of Project Gutenberg and LibriVox, synced to the text](https://ttsreader.com/blog/ttsreader-now-holds-all-of-project-gutenberg-and-all-of-librivox-with-5000-hours-of-human-narration-synced-to-the-text/)
+- [TTSReader for ADHD](https://ttsreader.com/blog/ttsreader-for-adhd-reading-that-works-the-way-your-mind-does/)
+
+## VoiceArt Studio: AI voiceovers
+
+[TTSReader VoiceArt Studio](https://ttsreader.com/studio/) makes voiceovers for reels, ads, instructional videos, narrations and language learning. Cast AI voices (Gemini, xAI and Azure HD), write the script or let AI write it, direct every line, and download the MP3 with SRT subtitles and word and block timings. You own the audio: full copyright for commercial use and publishing. Scripts and audio are never used to train AI. No subscription: free characters to start, then one-time packs.
+
+Agents can do everything a person can in the Studio, through its REST API and MCP server.
+
+- [VoiceArt Studio](https://ttsreader.com/studio/): the app, in 15 languages
+- [Studio llms.txt](https://ttsreader.com/studio/llms.txt): what the Studio does, its pricing, and its API and MCP server for agents
 
 ## Products
 
@@ -22,7 +56,10 @@ TTSReader offering includes:
 - [API](https://ttsreader.com/api/): TTSReader API for developers
 - [Text to WAV Converter](https://ttsreader.com/convert2wav/): Convert text to WAV audio files
 - [Sound Effects](https://ttsreader.com/sounds/): Ambient sounds and sound effects library
-- [Mobile](https://ttsreader.com/mobile/): Mobile apps for Android
+- [VoiceArt Studio](https://ttsreader.com/studio/): AI voiceovers: a cast of voices, a script, an MP3 with subtitles and timings
+- [iPhone app](https://apps.apple.com/us/app/ttsreader-text-to-speech/id6790834349): The best way to listen, with CarPlay
+- [Android app](https://play.google.com/store/apps/details?id=com.ttsreader.ttsreader): The best way to listen, with Android Auto
+- [Mobile](https://ttsreader.com/mobile/): The mobile apps' page
 - [Affiliate Program](https://ttsreader.com/affiliate/): Partner with TTSReader
 - [Contact](https://ttsreader.com/contact/): Get in touch
 - [WikiTTS](https://ttsreader.com/wiki/): Pre-rendered. Listen to Wikipedia articles read by expressive AI voices. More than 100,000 articles available.
@@ -33,7 +70,7 @@ Powered by TTSReader's Text To Speech.
 - [Documentation](https://ttsreader.com/docs/): Documentation hub
 - [Quick Start Guide](https://ttsreader.com/docs/guides/quick-start-new-player/): Getting started with the TTSReader player
 - [Create Podcasts](https://ttsreader.com/docs/guides/create-podcasts/): How to create podcast channels with TTSReader
-- [Voiceover Guide](https://ttsreader.com/docs/guides/voiceover/): Creating voiceovers with TTSReader
+- [Voiceover Guide](https://ttsreader.com/docs/guides/voiceover/): Creating voiceovers with TTSReader (for voiceovers, see also VoiceArt Studio above)
 - [Read Webpages](https://ttsreader.com/docs/guides/read_webpages/): How to read webpages aloud
 - [Guides Index](https://ttsreader.com/docs/guides/): All guides
 - [Support](https://ttsreader.com/docs/support/): Support hub

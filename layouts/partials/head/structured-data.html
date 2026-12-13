@@ -40,6 +40,12 @@
         {{ with .Site.Params.schemaGitHub -}}
         , {{ . }}
         {{ end -}}
+        {{ with .Site.Params.schemaAppStore -}}
+        , {{ . }}
+        {{ end -}}
+        {{ with .Site.Params.schemaGooglePlay -}}
+        , {{ . }}
+        {{ end -}}
       ],
       {{ if eq .Site.Params.schemaType "Organization" -}}
         "logo": {

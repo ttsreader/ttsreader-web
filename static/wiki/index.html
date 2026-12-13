@@ -8,6 +8,17 @@
   <title>WikiTTS - Wiki Articles Read by Expressive AI Voices</title>
   <meta name="description" content="Listen to Wikipedia articles read by expressive AI voices. More than 100,000 articles available. Powered by TTSReader's Text To Speech.">
 
+<script>
+      // Article views (/wiki/?article=…) are copies of Wikipedia articles: keep them out of Google's index,
+      // but let Google follow their links. /wiki/ itself stays indexed. (2026-11-28)
+      if (new URLSearchParams(location.search).has("article")) {
+        var robots = document.createElement("meta");
+        robots.name = "robots";
+        robots.content = "noindex, follow";
+        document.head.appendChild(robots);
+      }
+    </script>
+
   <!-- Google Analytics: -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=UA-47292499-3"></script>
   <script>

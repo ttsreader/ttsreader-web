@@ -38,6 +38,9 @@ schemaImageHeight = 512
 schemaTwitter = "https://twitter.com/speechlogger"
 schemaLinkedIn = ""
 schemaGitHub = "https://github.com/ttsreader/"
+# The apps' store listings, in the Organization's sameAs, so Google ties both apps to ttsreader.com (2026-11-30).
+schemaAppStore = "https://apps.apple.com/app/id6790834349"
+schemaGooglePlay = "https://play.google.com/store/apps/details?id=com.ttsreader.ttsreader"
 schemaSection = "blog"
 
 ## Sitelinks Search Box

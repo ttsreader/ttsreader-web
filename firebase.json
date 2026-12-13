@@ -33,7 +33,22 @@
           "functionId": "functionTtsLong",
           "region": "us-central1"
         }
-      }
+      },
+{ "source": "/studio/**", "destination": "/studio/index.html" },
+{ "source": "/ar/studio/**", "destination": "/ar/studio/index.html" },
+{ "source": "/de/studio/**", "destination": "/de/studio/index.html" },
+{ "source": "/es/studio/**", "destination": "/es/studio/index.html" },
+{ "source": "/fr/studio/**", "destination": "/fr/studio/index.html" },
+{ "source": "/he/studio/**", "destination": "/he/studio/index.html" },
+{ "source": "/hi/studio/**", "destination": "/hi/studio/index.html" },
+{ "source": "/it/studio/**", "destination": "/it/studio/index.html" },
+{ "source": "/ja/studio/**", "destination": "/ja/studio/index.html" },
+{ "source": "/ko/studio/**", "destination": "/ko/studio/index.html" },
+{ "source": "/nl/studio/**", "destination": "/nl/studio/index.html" },
+{ "source": "/pt/studio/**", "destination": "/pt/studio/index.html" },
+{ "source": "/ro/studio/**", "destination": "/ro/studio/index.html" },
+{ "source": "/ru/studio/**", "destination": "/ru/studio/index.html" },
+{ "source": "/zh/studio/**", "destination": "/zh/studio/index.html" }
     ],
     "redirects": [
       {
@@ -104,11 +119,6 @@
       {
         "source": "/gopremium/",
         "destination": "/upgrade/",
-        "type": 301
-      },
-      {
-        "source": "/studio/",
-        "destination": "/docs/guides/voiceover/",
         "type": 301
       },
       {
