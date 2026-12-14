@@ -3,7 +3,7 @@ title: "Creating Multi-Voice & Multi-Languages in TTSReader"
 description: "A step-by-step technical guide on how to create dialogues with multiple voices in TTSReader using the `{{set}}` control code."
 excerpt: "Learn to produce dynamic, multi-character dialogues from a single text file. This guide walks you through the practical application of the `{{set}}` code for creating conversations."
 date: 2026-01-08T12:10:00+02:00
-lastmod: 2026-01-08T12:10:00+02:00
+lastmod: 2026-12-14T01:00:00+02:00
 draft: false
 weight: 50
 images: []
@@ -14,6 +14,16 @@ pinned: false
 homepage: false
 ---
 
+> **Update: 2026-12-14:** For dialogues with several voices, you can now use **TTSReader VoiceArt Studio** at
+> [ttsreader.com/studio/](https://ttsreader.com/studio/), with no control codes. You add a voice actor for each character
+> (a name, a language, a voice and a style), then write each line as a block said by one of them. Click **let AI pick
+> it** to have AI suggest a cast, or **let AI write it** for a first script. Each line can be played and regenerated on
+> its own, and **Generate MP3** makes the whole dialogue as one MP3 with subtitles. Your own AI agent can build or edit
+> the same dialogue through MCP: ask it for a draft, then fine-tune any line by hand in the Studio, or the other way
+> round.
+> Step-by-step guide: [How to Make an AI Voiceover with Multiple Voices and Download the MP3](/blog/how-to-make-an-ai-voiceover-with-multiple-voices-and-download-the-mp3/).
+
+## Previous to this update we recommended this technique, which still works on our player
 
 ![Voice Setters Copy Button](img.webp)![Setter Copy Confirmation](img_1.webp)
 

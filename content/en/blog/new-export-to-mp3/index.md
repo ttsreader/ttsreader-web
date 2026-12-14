@@ -3,7 +3,7 @@ title: "New Single-Click Export Text-to-Audio Feature"
 description: "Today, we launched a single-click export to MP3 / WAV file feature."
 excerpt: "Today, we launched a single-click export to MP3 / WAV file feature."
 date: 2025-05-08T09:19:42+01:00
-lastmod: 2026-01-15T09:19:42+01:00
+lastmod: 2026-12-14T01:00:00+02:00
 draft: false
 weight: 50
 images: []
@@ -13,6 +13,15 @@ contributors: ["Ronen Rabinovici"]
 pinned: true
 homepage: true
 ---
+
+> **Update: 2026-12-14:** For voiceovers, you can now export from **TTSReader VoiceArt Studio** at
+> [ttsreader.com/studio/](https://ttsreader.com/studio/). Click **Generate MP3**, then **Download MP3**. Next to it you
+> get **Subtitles .srt** for your video editor and **Block timings** (the start and end of each line), and you can
+> download any single line as its own MP3. Each version is kept for 30 days. Your own AI agent can also make the MP3 of a
+> project through MCP, and the result shows in the Studio, where you can fine-tune any line and generate it again.
+> Step-by-step guide: [How to Make an AI Voiceover with Multiple Voices and Download the MP3](/blog/how-to-make-an-ai-voiceover-with-multiple-voices-and-download-the-mp3/).
+
+## Previous to this update we recommended this technique, which still works on our player
 
 The launch of our audio export feature. Generate MP3 / WAV files from text - super fast with a single click. Available on [TTSReader's new text-to-speech reader](https://ttsreader.com/player/).
 

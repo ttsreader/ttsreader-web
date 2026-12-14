@@ -2,7 +2,7 @@
 title: "Generating Mp3 Files Voice Overs"
 description: "How to generate mp3 audio files, voiceovers, and mix multiple voices with TTSReader"
 date: 2023-08-21T13:59:39+01:00
-lastmod: 2025-08-05T08:59:39+01:00
+lastmod: 2026-12-14T01:00:00+02:00
 tags: ["guide", "user-manual", "text to speech", "tts", "voice over", "mp3", "wav", "voiceovers", "audio", "export", "record"]
 categories: ["guides"]
 contributors: ["Company"]
@@ -17,6 +17,16 @@ sitemap:
 toc: true
 keywords: ["text-to-speech", "mp3", "wav", "export text to mp3",  "export text to audio", "export text to wav", "download audio", "audio", "voiceover", "voice over", "mix voices", "combine voices", "combine languages", "combine speeds"]
 ---
+
+> **Update: 2026-12-14:** To make an MP3 voiceover, with one voice or several, you can now use **TTSReader VoiceArt
+> Studio** at [ttsreader.com/studio/](https://ttsreader.com/studio/). You add a voice actor for each voice, write the
+> script (or let AI write it), listen to each line and regenerate only the ones you want to change, then click
+> **Generate MP3** and download the MP3 with SRT subtitles. Your own AI agent (Claude, Cursor and others) can work on the
+> same project through MCP: ask it for a first draft, then fine-tune any line by hand in the Studio, or start by hand and
+> let the agent continue. New accounts get 3,000 free characters, with no subscription.
+> Step-by-step guide: [How to Make an AI Voiceover with Multiple Voices and Download the MP3](/blog/how-to-make-an-ai-voiceover-with-multiple-voices-and-download-the-mp3/).
+
+## Previous to this update we recommended this technique, which still works on our player
 
 <br/>
 
