@@ -1,0 +1,46 @@
+{
+  "reel": [
+    {
+      "who": "ronen",
+      "text": "Three small things that changed my morning coffee."
+    },
+    {
+      "who": "ronen",
+      "text": "Grind your beans right before you brew, and use water just off the boil."
+    },
+    {
+      "who": "ava",
+      "text": "And weigh your beans. Yes, every single morning. [giggle] It’s worth it."
+    }
+  ],
+  "ad": [
+    {
+      "who": "ava",
+      "text": "<soft>This spring, give your skin a little light.</soft>",
+      "style": "soft"
+    },
+    {
+      "who": "ronen",
+      "text": "Lumière Glow. Rose water, vitamin C, and nothing you can’t pronounce."
+    },
+    {
+      "who": "ava",
+      "text": "Out now, in every shade of you."
+    }
+  ],
+  "lesson": [
+    {
+      "who": "ava",
+      "text": "In this lesson, you’ll set up your first project. It takes about a minute."
+    },
+    {
+      "who": "ronen",
+      "text": "Open the menu, and choose <emphasis>New project</emphasis>.",
+      "style": "emphasis"
+    },
+    {
+      "who": "ava",
+      "text": "Give it a name, and press Create. That’s it, you’re ready."
+    }
+  ]
+}
