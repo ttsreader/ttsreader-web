@@ -27,7 +27,7 @@ subtitles. And it is built for AI agents from day one: everything you do on scre
 <br/>
 
 <div class="videowrapper" style="margin:auto;text-align: center;">
-  <iframe style="display: block" src="https://www.youtube.com/embed/VIDEO_ID?rel=0" title="YouTube video player - A first look at TTSReader VoiceArt Studio" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
+  <iframe style="display: block" src="https://www.youtube.com/embed/CyYlZ22klDk?rel=0" title="YouTube video player - A first look at TTSReader VoiceArt Studio" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen=""></iframe>
 </div>
 
 <br/>
