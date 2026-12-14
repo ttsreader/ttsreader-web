@@ -32,9 +32,15 @@ subtitles. And it is built for AI agents from day one: everything you do on scre
 
 <br/>
 
-It starts with a radio ad. This one was written and voiced by an AI agent through the Studio, then translated with the
-Studio's Translate into 14 more languages, with the same two voices. Press play at [ttsreader.com/studio/](https://ttsreader.com/studio/) and
-pick a language.
+The narration of this video was made in VoiceArt Studio: an AI agent built the project through the Studio's MCP, with
+one voice (Nova, an Azure HD voice) and one line per sentence, and the Studio made the MP3 and its word timings.
+
+Here are two lines from a radio ad made in the Studio, with two voices:
+
+<audio controls preload="none" src="bakery-croissants.mp3" style="width:100%;max-width:560px;display:block;margin:10px auto 20px"></audio>
+
+The whole ad, in 15 languages, plays on the Studio's home page: press **Listen to demo** at
+[ttsreader.com/studio/](https://ttsreader.com/studio/).
 
 ![The VoiceArt Studio home page with the Corner Crumb bakery radio ad, its lines lit as they are spoken.](01-studio.jpg)
 
