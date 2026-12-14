@@ -1,6 +1,8 @@
 User-agent: *
 {{ if eq (hugo.Environment) "production" -}}
 Allow: /
+# The Studio's demo samples (their audio and the words they say): not the pages' text (Ronen, 2026-12-13)
+Disallow: /studio/demo/
 {{ else -}}
 Disallow: /
 {{ end }}

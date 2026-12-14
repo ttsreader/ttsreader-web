@@ -238,6 +238,7 @@
 
 <div id="top_pane">
 	<div id="top_menu">
+		<a href="/es/studio/" target="_self" style="font-weight:bold">Novedad: VoiceArt Studio</a>
 		<a href="#about" target="_self">Acerca de</a>
 		<a href="https://speechnotes.co/" target="_blank" title="Voz a Texto">Voz a Texto & Transcripción</a>
 		<a href="https://speechlogger.com/" target="_blank" title="Instant Translation">Traductor-instantáneo</a>
@@ -256,6 +257,40 @@
 	<div id="header">
 		<a id="phonograph_img" href="https://commons.wikimedia.org/wiki/File:VictorVPhonograph.jpg#/media/File:VictorVPhonograph.jpg" title="Imagen de un fonógrafo Victor, por Norman Bruderhofer - Colección de John Lampert-Hopkins. Bajo licencia de CC BY-SA 2.5 via Wikimedia Commons"></a><a id="phonograph_credit" href="https://commons.wikimedia.org/wiki/File:VictorVPhonograph.jpg#/media/File:VictorVPhonograph.jpg" title="Imagen de un fonógrafo Victor, por Norman Bruderhofer - Colección de John Lampert-Hopkins. Bajo licencia de CC BY-SA 2.5 via Wikimedia Commons"></a><h1>Lector de textos con voz<br>Online. Preciso. Gratis.</h1>
 	</div>
+
+	<!-- The new Studio, announced (Ronen, 2026-12-13). The sample is fetched only on Play. -->
+	<div class="studio-news">
+		<style>
+			#header{height:auto;min-height:175px} #header h1{top:0;margin-top:0;padding-top:70px} /* the title's 70 px drop as padding: a long title on a phone grows the header instead of spilling over what follows */
+			.studio-news{max-width:760px;margin:30px auto 70px;padding:18px 24px 22px;border:2px solid #7d0303;border-radius:20px;background:#fff8ea;box-shadow:0 3px 3px rgba(0,0,0,.25)}
+			.studio-news h2{margin:0 0 6px;color:#7d0303;opacity:1}
+			#content .studio-news p{text-align:center;margin:0 0 14px}
+			#content .studio-news p.studio-news-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0}
+			.studio-news-listen,.studio-news-go{display:inline-block;font:inherit;font-weight:bold;padding:7px 20px;border-radius:20px;box-shadow:0 3px 3px rgba(0,0,0,.5);cursor:pointer}
+			.studio-news-listen{border:1px solid gray;background:rgba(151,209,253,.4);color:black}
+			.studio-news-listen:hover{background:rgba(151,209,253,1)}
+			#content .studio-news a.studio-news-go{border:1px solid #7d0303;background:#7d0303;color:#ffecc7;text-decoration:none}
+			#content .studio-news a.studio-news-go:hover{background:#ffecc7;color:black}
+		</style>
+		<h2>Novedad: VoiceArt Studio</h2>
+		<p>Ahora puedes crear narraciones con calidad de estudio y voces naturales, exportarlas a MP3 y publicarlas, con nuestro nuevo VoiceArt Studio.</p>
+		<p class="studio-news-actions">
+			<button type="button" id="studio-news-play" data-listen="&#9654;&#xFE0E; Escuchar la demo" data-stop="&#9632; Detener" class="studio-news-listen">&#9654;&#xFE0E; Escuchar la demo</button>
+			<a href="/es/studio/" class="studio-news-go">Crea tu propia locución ahora</a>
+		</p>
+	</div>
+	<script>
+	(function () {
+		var b = document.getElementById('studio-news-play'), a = null;
+		var show = function (on) { b.innerHTML = b.getAttribute(on ? 'data-stop' : 'data-listen'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+		b.addEventListener('click', function () {
+			if (a && !a.paused) { a.pause(); show(false); return; }
+			if (!a) { a = new Audio('/studio/demo/ad/es.mp3'); a.onended = a.onerror = function () { show(false); }; }
+			show(true);
+			a.play().catch(function () { show(false); });
+		});
+	})();
+	</script>
 
 	<h2>Lee al instante en voz alta cualquier texto con voces que suenan de forma natural</h2>
 

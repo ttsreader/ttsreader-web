@@ -1,0 +1,73 @@
+<!-- The home page's two cards (Ronen, 2026-12-13):
+     - "Listen to demo" plays a sample in the page: the Studio card the bakery ad, the player card Alice in Wonderland.
+       The file is fetched only on the click.
+     - The Studio card links to /studio/ (a plain href, for search engines). A first visit goes there. A returning visitor
+       is asked: the new VoiceArt Studio or the classic one (/player/?scope=studio), every time, unless they ticked
+       "Don't ask me again" (then their choice is kept in this browser and used directly).
+     A returning visitor: this browser already holds something of ttsreader.com (the player's settings, a closed alert, the
+     home page's own mark), other than the theme, which the site's dark-mode script writes on the very first page. -->
+<dialog id="studio-choice" aria-labelledby="studio-choice-title" style="border:none;border-radius:16px;padding:28px;max-width:420px;width:calc(100% - 32px);box-shadow:0 20px 60px rgba(0,0,0,.35)">
+  <h3 id="studio-choice-title" class="h4" style="margin-top:0">Which Studio would you like to open?</h3>
+  <p style="margin-bottom:18px">Our new VoiceArt Studio is here. The classic Studio is still one click away.</p>
+  <div style="display:flex;flex-direction:column;gap:10px">
+    <a class="btn btn-lg" href="/studio/" data-choice="new" style="color:#ffce00 !important;background-color:#2b3140;border-color:#2b3140">The new VoiceArt Studio</a>
+    <a class="btn btn-lg btn-outline-secondary" href="/player/?scope=studio" data-choice="classic">The classic Studio</a>
+  </div>
+  <label style="display:flex;align-items:center;gap:8px;margin-top:16px;font-size:15px;cursor:pointer"><input type="checkbox" id="studio-choice-keep"> Don't ask me again</label>
+  <button type="button" aria-label="Close" data-close style="position:absolute;top:10px;right:14px;border:none;background:none;font-size:24px;line-height:1;cursor:pointer;color:inherit">&times;</button>
+</dialog>
+<style>
+  #studio-choice::backdrop { background: rgba(0,0,0,.5); }
+  .home-demo { color: #2b3140 !important; background: transparent; border: 1px solid currentColor; }
+  [data-dark-mode] .home-demo { color: #f1f1f1 !important; }
+  [data-dark-mode] #studio-choice { background: #1e2129; color: #f1f1f1; }
+</style>
+<script>
+(function () {
+  var NEW = '/studio/', CLASSIC = '/player/?scope=studio', KEEP = 'ttsr_studio_choice', SEEN = 'ttsr_home_seen';
+  var returning = false;
+  try {
+    for (var i = 0; i < localStorage.length; i++) { if (localStorage.key(i) !== 'theme') { returning = true; break; } }
+    localStorage.setItem(SEEN, '1');
+  } catch (e) {}
+  var dlg = document.getElementById('studio-choice');
+
+  window.ttsrStudio = function (e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return; // a new tab: the link as it is
+    e.preventDefault();
+    e.stopPropagation();
+    var kept = null;
+    try { kept = localStorage.getItem(KEEP); } catch (err) {}
+    if (kept === 'classic') { location.href = CLASSIC; return; }
+    if (kept === 'new' || !returning || !dlg || !dlg.showModal) { location.href = NEW; return; }
+    document.getElementById('studio-choice-keep').checked = false;
+    dlg.showModal();
+  };
+  if (dlg) {
+    dlg.addEventListener('click', function (e) {
+      var r = dlg.getBoundingClientRect();
+      var outside = e.target === dlg && (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom);
+      if (outside || e.target.closest('[data-close]')) { dlg.close(); return; } // the backdrop or the ×
+      var a = e.target.closest('[data-choice]');
+      if (!a) return;
+      try { if (document.getElementById('studio-choice-keep').checked) localStorage.setItem(KEEP, a.dataset.choice); } catch (err) {}
+    });
+  }
+
+  // One sample at a time; the file is loaded on the click.
+  var playing = null, audio = null;
+  var label = function (btn, on) { btn.innerHTML = on ? '&#9632; Stop' : '&#9654;&#xFE0E; Listen to demo'; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+  window.ttsrDemo = function (e, btn) {
+    e.preventDefault();
+    e.stopPropagation(); // the card around it opens its app on a click
+    if (audio) { audio.pause(); label(playing, false); }
+    if (playing === btn) { playing = null; audio = null; return; }
+    playing = btn;
+    audio = new Audio(btn.getAttribute('data-demo'));
+    var mine = audio;
+    audio.onended = audio.onerror = function () { if (audio === mine) { label(btn, false); playing = null; audio = null; } };
+    label(btn, true);
+    audio.play().catch(function () { if (audio === mine) { label(btn, false); playing = null; audio = null; } });
+  };
+})();
+</script>

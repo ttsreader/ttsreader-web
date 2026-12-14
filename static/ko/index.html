@@ -1,30 +1,399 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-    <title>TTSReader의 텍스트 음성 변환 플레이어</title>
-    <meta name="description" content="TTSReader의 텍스트 음성 변환 플레이어">
 
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-        html, body {
-            margin: 0;
-            padding: 0;
-            height: 100%;
-            width: 100%;
-            overflow: hidden;
-        }
-        iframe {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            border: none;
-        }
-    </style>
+<html class="no-js consumer" lang="ko" style="scroll-behavior: smooth;"> <!-- Page Specific -->
+<head>
+	<title>TTSReader | 텍스트 음성 변환(TTS) 리더. 온라인으로. 정확하게. 무료로.</title>
+	<meta content="Text To Speech Reader - 무료 온라인 텍스트 음성 변환(TTS) 리더. 자연스러운 음성으로 정확하게 읽어 주며 여러 언어를 지원합니다. 실시간으로 변환하며, 지금도 앞으로도 무료입니다." name="description"/>
+	<meta property="og:title" content="텍스트를 음성으로 읽어 주는 온라인 TTS 리더. 정확하고 무료입니다." />
+	<meta property="og:description" content="Text To Speech Reader - 무료 온라인 텍스트 음성 변환(TTS) 리더. 자연스러운 음성으로 정확하게 읽어 주며 여러 언어를 지원합니다. 실시간으로 변환하며, 지금도 앞으로도 무료입니다." />
+
+
+	<!-- Global site tag (gtag.js) - Google Analytics -->
+	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-47292499-3"></script>
+	<script>
+		window.dataLayer = window.dataLayer || [];
+		function gtag(){dataLayer.push(arguments);}
+		gtag('js', new Date());
+
+		gtag('config', 'UA-47292499-3'); // Specific for ttsreader.
+	</script>
+	<!-- End: Global site tag (gtag.js) - Google Analytics -->
+
+
+	<meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+	<meta charset="UTF-8"/>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+	<link rel=icon href=https://ttsreader.com/favicon2.ico sizes=16x16><link rel=icon type=image/svg+xml href=https://ttsreader.com/favicon2.svg sizes=any><link rel=apple-touch-icon sizes=180x180 href=https://ttsreader.com/apple-touch-icon.png>
+
+	<style>
+		@font-face{font-family:'Arizonia';font-style:normal;font-weight:400;src:local('Arizonia'),local('Arizonia-Regular'),url(https://fonts.gstatic.com/s/arizonia/v6/2LCopz-tiFTquWPI_IJCyBTbgVql8nDJpwnrE27mub0.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Arizonia';font-style:normal;font-weight:400;src:local('Arizonia'),local('Arizonia-Regular'),url(https://fonts.gstatic.com/s/arizonia/v6/PwrsyFTYH2Wmsvpn0dx4s_esZW2xOQ-xsNqO47m55DA.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215,U+E0FF,U+EFFD,U+F000}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/K88pR3goAWT7BTt32Z01mxJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0460-052F,U+20B4,U+2DE0-2DFF,U+A640-A69F}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/RjgO7rYTmqiVp7vzi-Q5URJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/LWCjsQkB6EMdfHrEVqA1KRJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+1F00-1FFF}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/xozscpT2726on7jbcb_pAhJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0370-03FF}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/59ZRklaO5bWGqF5A9baEERJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0102-0103,U+1EA0-1EF1,U+20AB}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/u-WUoqrET9fUeobQW7jkRRJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/cJZKeOuBrn4kERxqtaUH3VtXRa8TVwTICgirnJhmVJw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215,U+E0FF,U+EFFD,U+F000}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/K88pR3goAWT7BTt32Z01mxJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0460-052F,U+20B4,U+2DE0-2DFF,U+A640-A69F}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/RjgO7rYTmqiVp7vzi-Q5URJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/LWCjsQkB6EMdfHrEVqA1KRJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+1F00-1FFF}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/xozscpT2726on7jbcb_pAhJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0370-03FF}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/59ZRklaO5bWGqF5A9baEERJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0102-0103,U+1EA0-1EF1,U+20AB}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/u-WUoqrET9fUeobQW7jkRRJtnKITppOI_IvcXXDNrsc.woff2) format('woff2');unicode-range:U+0100-024F,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;src:local('Open Sans'),local('OpenSans'),url(https://fonts.gstatic.com/s/opensans/v13/cJZKeOuBrn4kERxqtaUH3VtXRa8TVwTICgirnJhmVJw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215,U+E0FF,U+EFFD,U+F000}@font-face{font-family:'Droid Sans Mono';font-style:normal;font-weight:400;src:local('Droid Sans Mono'),local('DroidSansMono'),url(https://fonts.gstatic.com/s/droidsansmono/v7/ns-m2xQYezAtqh7ai59hJYdJ2JT0J65PSe7wdxAnx_I.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2212,U+2215,U+E0FF,U+EFFD,U+F000}body{overflow-x:hidden;margin:0;font-family:"Century Gothic","Apple Gothic",sans-serif}select{font-family:cursive;font-weight:bold;border-radius:6px;background-color:#fac660;box-shadow:3px 3px black;margin-left:20px}select:focus{outline:0;background-color:white}#content{max-width:95%;line-height:160%;margin:auto auto}#header{position:relative;height:175px}#phonograph_img{width:140px;height:175px;background:url('../assets/images/phonograph_small_crayon.png');background-size:100%;display:block;position:absolute;left:10px;z-index:-99}#phonograph_credit{width:140px;height:175px;display:block;position:absolute;left:10px;border-radius:20px}#logo_container{width:100%;height:150px}#logo{display:block;position:static;width:100%;max-width:500px;height:150px;margin:10px auto;margin-top:10px;background-image:url('https://speechlogger.appspot.com/images/20150607_long_header.png');background-repeat:no-repeat;background-color:transparent;background-size:contain}#access{display:block;width:100%;line-height:220%}#access ul{list-style:none;text-align:center;font-weight:bold;font-size:110%;padding:0}#access li{display:inline-block;margin:5px 16px;background-color:rgba(151,209,253,0.4);border:1px gray;border-radius:20px;padding:7px 20px;box-shadow:0 3px 3px rgba(0,0,0,0.5)}#access li:hover{cursor:pointer;background-color:rgba(151,209,253,1)}#access li>a{color:black;text-decoration:none}h1,h2,h3,h4{text-align:center;line-height:150%}h1{vertical-align:middle;text-shadow:2px 2px #fff;color:#7d0303}h2{clear:both;opacity:.8}p{color:#655a5a}#content p{text-align:justify}.center{text-align:center}.resizeableYoutube{width:50%;min-width:336px;max-width:560px;float:right;margin-left:25px;margin-top:5px}.resizeableYoutube>div{position:relative;padding-bottom:64%;height:0}.resizeableYoutube iframe{position:absolute;top:0;left:0;width:100%;height:100%}.ad_336x280{width:336px;height:280px;float:right;margin-left:25px;margin-top:5px}#content #userReviews p{width:80%;margin:30px auto;text-align:center;font-size:120%;color:gray;font-style:italic}.ad_728x15{clear:both;width:728px;height:90px;margin:20px auto}.ad_728x90{clear:both;width:728px;height:90px;margin:20px auto}.ad_120x600{width:120px;height:600px;position:absolute;right:-150px;bottom:0}#application{position:relative;clear:both;max-width:90%;padding:20px;border-radius:10px 10px 10px 10px;margin:0 auto;background:url('wood_texture.jpg')}#buttons_row{height:100px;margin:20px auto;margin-top:0;width:100%;position:relative}#speak_button_container{position:absolute;top:0;left:50%}#speak_button{margin:0;margin-left:-50px;opacity:.8;width:100px;height:100px;background-color:transparent;background-image:url('start_button.png');cursor:pointer;border-radius:50px}#speak_button:hover{opacity:1}#left_half_container{display:inline-block;margin:0;padding:0;width:50%}#left_buttons{margin-right:60px;height:100px;text-align:center;line-height:100px;overflow-y:hidden;padding-right:5px}#reset_button{vertical-align:middle;display:inline-block;opacity:.8;width:50px;height:50px;margin:0 auto;background-color:transparent;background-image:url('restart.png');cursor:pointer;border-radius:10px;box-shadow:3px 3px black;background-repeat:no-repeat;background-size:contain;border:1px black solid}#reset_button:hover{opacity:1;margin-bottom:5px}#clear_button{vertical-align:middle;display:inline-block;opacity:.8;width:50px;height:50px;margin:0 auto;background-color:transparent;background-image:url('new3.png');cursor:pointer;border-radius:10px;box-shadow:3px 3px black;background-repeat:no-repeat;background-size:contain;border:1px black solid}#clear_button:hover{opacity:1;margin-bottom:5px}#right_half_container{position:absolute;top:40px;right:0;width:50%}#right_buttons{margin-left:40px;text-align:center}#text_box,#text_box_mirror{display:block;height:300px;width:90%;margin:auto;background-color:white;padding:20px;overflow-y:scroll;font-family:"Droid Sans Mono",monospace;font-size:16px}#text_box::selection{background-color:yellow}.zero_height_container{margin:0;height:0;width:100%;overflow-y:hidden}#placeholder{color:gray;font-weight:bold}#text_box::-webkit-scrollbar{width:16px}#text_box::-webkit-scrollbar-track{-webkit-box-shadow:inset 0 0 6px rgba(0,0,0,0.3);-webkit-border-radius:10px;border-radius:10px}#text_box::-webkit-scrollbar-thumb{-webkit-border-radius:10px;border-radius:10px;background:rgba(0,0,0,0.3);-webkit-box-shadow:inset 0 0 6px rgba(0,0,0,0.5)}#text_box::-webkit-scrollbar-thumb:hover{-webkit-border-radius:10px;border-radius:10px;background:rgba(0,0,0,0.6);-webkit-box-shadow:inset 0 0 6px rgba(0,0,0,0.5)}#footer{width:100%;background-color:#7d0303;padding-bottom:10px}#footer_menu{text-align:center;width:100%;border-top:solid 1px gray}#footer_menu a{display:inline-block;padding:10px 20px;margin:0 20px;border-radius:20px;font-weight:bold;color:#ffecc7}#footer_menu a:hover,a:visited,a:link,a:active{text-decoration:none}#languageLinks a{display:inline-block;padding:10px 10px;margin:0 2px;border-radius:20px;font-weight:normal;color:green}#footer_menu a:hover{background-color:#ffecc7;color:black}#footer p{margin-bottom:0}
+
+		html,body {
+			width: 100vw;
+			padding: 0;
+			margin: 0;
+			overflow-x: hidden;
+		}
+
+
+		h1 {
+			position: relative;
+			top: 70px;
+		}
+
+		#header {
+			position: relative;
+		}
+
+		#donateButtonTop {
+			width: 100px;
+			height: 30px;
+			position: absolute;
+			top: 65px;
+			right: 10px;
+			z-index: 999;
+		}
+
+		#donateButtonCenter {
+			width: 100px;
+			height: 30px;
+			margin: 10px auto;
+			z-index: 999;
+		}
+
+		.link_box a,a:hover,a:visited { color:inherit; text-decoration:none; }
+		.link_box {max-width: 90%;margin: 0 auto;padding: 10px;}
+
+		#store_img_container{
+			display: block;
+			position: absolute;
+			height: 100%;
+			width: 210px;
+			bottom: 50%;
+		}
+
+		#store_logo {
+			width: 210px;
+			height: 80px;
+		}
+
+		#logo-img {
+			display: block;
+			position: absolute;
+			width: 210px;
+			height: 80px;
+			bottom: -40px;
+		}
+
+		.ad_120x600{width:120px;height:600px;position:absolute;left:-150px;bottom:0}
+		.ad_160x600{width:160px;height:600px;position:absolute;right:-190px;bottom:0}
+
+		#top_pane {
+			height: 34px;
+			position: fixed;
+			max-width: 100vw;
+			top: 0;
+			right: 0;
+			left: 0;
+			background-color: #7d0303;
+			line-height: 34px;
+			z-index: 999;
+			padding: 0;
+			overflow: hidden;
+			color: white;
+		}
+
+		#top_menu {
+			margin: 0 20px;
+			font-size: 14px;
+			font-weight: normal;
+			text-align: left;
+			display: inline-block;
+			text-space: 80%;
+			font-family: Arial;
+		}
+
+		#top_menu a {
+			display: inline-block;
+			margin: 0 5px;
+			padding: 0 5px;
+			color: white;
+		}
+
+		#top_menu a:hover, a:visited, a:link, a:active {
+			text-decoration: none;
+		}
+
+		#top_menu a:hover {
+			background-color: #8d1010;
+		}
+
+		#shareButtons {
+			display: block;
+			position: absolute;
+			right: 160px;
+			top: 3px;
+		}
+
+		#donateButton {
+			display: block;
+			overflow-y: hidden;
+			position: absolute;
+			right: 20px;
+			width: 100px;
+			top: 4px;
+			text-align: center;
+		}
+
+		#phonograph_img, #phonograph_credit {
+			bottom: -20px;
+		}
+
+		.parent-ad-container {
+			height: 600px;
+			margin-top: 30px;
+		}
+
+		.ad-container {
+			width:90%;
+			margin-bottom: 20px;
+			min-width: 120px;
+			padding: 0;
+			max-width: 400px;
+			overflow: hidden;
+		}
+
+		.ad-left{
+			margin-left:10%;margin-right:0;
+		}
+
+		.ad-right{
+			margin-right:10%;margin-left:0;
+		}
+
+		@media (max-width: 991px) {
+			.title h2 {
+				font-size: 16px;
+			}
+
+			.parent-ad-container {
+				height: auto;
+				margin-top: 10px;
+			}
+
+			.ad-container {
+				width:90%;
+				max-width: 90%;
+				padding: 0;
+				overflow: hidden;
+			}
+
+			.ad-left,.ad-right {
+				margin: 10px auto;
+			}
+
+			.ad-left {
+				max-height: 100px;
+			}
+		}
+
+	</style>
+
+	<!-- fb metas -->
+	<meta property="og:image" content="https://ttsreader.com/images/tile_1400x560.jpg"/>
+	<meta property="og:site_name" content="TTSReader"/>
+	<meta property="og:locale:alternate" content="en_US" />  <!-- En -->
+	<meta property="og:locale:alternate" content="fr_FR" />  <!-- French -->
+	<meta property="og:locale:alternate" content="it_IT" />  <!-- Italian -->
+	<meta property="og:locale:alternate" content="es_ES" />  <!-- Spanish -->
+	<meta property="og:locale:alternate" content="de_DE" />  <!-- German -->
+	<meta property="og:locale:alternate" content="ja_JP" />  <!-- Japanese -->
+	<meta property="og:locale:alternate" content="zh_CN" />  <!-- Chinese -->
+	<!-- end of fb metas -->
+
+	<link rel="alternate" hreflang="x-default" href="https://ttsreader.com/" />
+	<link rel="alternate" hreflang="en" href="https://ttsreader.com/" />
+	<link rel="alternate" hreflang="de" href="https://ttsreader.com/de/" />
+	<link rel="alternate" hreflang="es" href="https://ttsreader.com/es/" />
+	<link rel="alternate" hreflang="fr" href="https://ttsreader.com/fr/" />
+	<link rel="alternate" hreflang="it" href="https://ttsreader.com/it/" />
+	<link rel="alternate" hreflang="ja" href="https://ttsreader.com/ja/" />
+	<link rel="alternate" hreflang="zh" href="https://ttsreader.com/zh/" />
+	<link rel="alternate" hreflang="ar" href="https://ttsreader.com/ar/" />
+	<link rel="alternate" hreflang="he" href="https://ttsreader.com/he/" />
+	<link rel="alternate" hreflang="ko" href="https://ttsreader.com/ko/" />
+	<link rel="alternate" hreflang="pt" href="https://ttsreader.com/pt/" />
+	<link rel="alternate" hreflang="ru" href="https://ttsreader.com/ru/" />
+	<link rel="alternate" hreflang="ro" href="https://ttsreader.com/ro/" />
+	<link rel="alternate" hreflang="hi" href="https://ttsreader.com/hi/" />
+	<link rel="alternate" hreflang="nl" href="https://ttsreader.com/nl/" />
+
+	<script>
+		localStorage.setItem("interfaceLang", "ko");
+	</script>
+
 </head>
+
 <body>
-<iframe src="../embeds/player/ko.html"></iframe>
+
+<div id="top_pane">
+	<div id="top_menu">
+		<a href="/ko/studio/" target="_self" style="font-weight:bold">신규 출시: VoiceArt Studio</a>
+		<a href="#about" target="_self">소개</a>
+		<a href="https://speechnotes.co/" target="_blank" title="음성 텍스트 변환">음성 텍스트 변환 & 받아쓰기</a>
+		<a href="https://speechlogger.com/" target="_blank" title="실시간 번역">실시간 번역기</a>
+	</div>
+</div>
+
+<div class="hero" style="width: 100vw; height: 100vh;background-color: #7d0303; display: flex; flex-direction: column;">
+	<div style="height: 34px;"></div>
+	<iframe src="../embeds/player/ko.html" style="width: 100%; flex: 1; border: none;"></iframe>
+</div>
+
+<a id="about"></a>
+<br/>
+
+<div id="content">
+	<div id="header">
+		<a id="phonograph_img" href="https://commons.wikimedia.org/wiki/File:VictorVPhonograph.jpg#/media/File:VictorVPhonograph.jpg" title="Victor 축음기 사진, Norman Bruderhofer 촬영 - John Lampert-Hopkins 소장. CC BY-SA 2.5 라이선스, Wikimedia Commons 제공"></a><a id="phonograph_credit" href="https://commons.wikimedia.org/wiki/File:VictorVPhonograph.jpg#/media/File:VictorVPhonograph.jpg" title="Victor 축음기 사진, Norman Bruderhofer 촬영 - John Lampert-Hopkins 소장. CC BY-SA 2.5 라이선스, Wikimedia Commons 제공"></a><h1>텍스트 음성 변환 리더<br>온라인으로. 정확하게. 무료로.</h1>
+	</div>
+
+	<!-- The new Studio, announced (Ronen, 2026-12-13). The sample is fetched only on Play. -->
+	<div class="studio-news">
+		<style>
+			#header{height:auto;min-height:175px} #header h1{top:0;margin-top:0;padding-top:70px} /* the title's 70 px drop as padding: a long title on a phone grows the header instead of spilling over what follows */
+			.studio-news{max-width:760px;margin:30px auto 70px;padding:18px 24px 22px;border:2px solid #7d0303;border-radius:20px;background:#fff8ea;box-shadow:0 3px 3px rgba(0,0,0,.25)}
+			.studio-news h2{margin:0 0 6px;color:#7d0303;opacity:1}
+			#content .studio-news p{text-align:center;margin:0 0 14px}
+			#content .studio-news p.studio-news-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:0}
+			.studio-news-listen,.studio-news-go{display:inline-block;font:inherit;font-weight:bold;padding:7px 20px;border-radius:20px;box-shadow:0 3px 3px rgba(0,0,0,.5);cursor:pointer}
+			.studio-news-listen{border:1px solid gray;background:rgba(151,209,253,.4);color:black}
+			.studio-news-listen:hover{background:rgba(151,209,253,1)}
+			#content .studio-news a.studio-news-go{border:1px solid #7d0303;background:#7d0303;color:#ffecc7;text-decoration:none}
+			#content .studio-news a.studio-news-go:hover{background:#ffecc7;color:black}
+		</style>
+		<h2>신규 출시: VoiceArt Studio</h2>
+		<p>이제 새로운 VoiceArt Studio에서 자연스러운 목소리의 스튜디오 품질 내레이션을 만들고, MP3로 내보내 게시할 수 있습니다.</p>
+		<p class="studio-news-actions">
+			<button type="button" id="studio-news-play" data-listen="&#9654;&#xFE0E; 데모 듣기" data-stop="&#9632; 정지" class="studio-news-listen">&#9654;&#xFE0E; 데모 듣기</button>
+			<a href="/ko/studio/" class="studio-news-go">지금 나만의 보이스오버 만들기</a>
+		</p>
+	</div>
+	<script>
+	(function () {
+		var b = document.getElementById('studio-news-play'), a = null;
+		var show = function (on) { b.innerHTML = b.getAttribute(on ? 'data-stop' : 'data-listen'); b.setAttribute('aria-pressed', on ? 'true' : 'false'); };
+		b.addEventListener('click', function () {
+			if (a && !a.paused) { a.pause(); show(false); return; }
+			if (!a) { a = new Audio('/studio/demo/ad/ko.mp3'); a.onended = a.onerror = function () { show(false); }; }
+			show(true);
+			a.play().catch(function () { show(false); });
+		});
+	})();
+	</script>
+
+	<h2>어떤 텍스트든 자연스러운 목소리로 바로 소리 내어 읽어 드립니다</h2>
+
+	<div class="text-content" style="width: 960px; max-width: 95%;margin: 20px auto">
+		<div class="center">
+			<p>Chrome과 Safari 모두에서 잘 작동하는 웹 앱입니다. 다운로드나 설치도, 번거로운 가입 절차도 필요 없습니다. 텍스트를 붙여 넣고 &quot;재생&quot;을 누르기만 하면 됩니다.</p>
+			<p>모바일 Chrome에서도 사용할 수 있습니다. 운전할 때, 이동할 때, 운동하거나 일할 때 등 언제든 기사를 듣기에 안성맞춤입니다.</p>
+		</div><br>
+
+		<h2>글을 팟캐스트로 만들어 보세요.</h2>
+		<h3>일하거나 운전하는 동안 흥미로운 책과 기사를 들어 보세요.</h3>
+
+		<p>TTSReader는 다른 일을 하면서 글로 된 콘텐츠를 듣고 싶은 분들께 정말 유용합니다.
+			<br>예를 들어 Wikipedia 문서 전체를 들을 수 있고(여기에 복사해 붙여 넣기만 하면 됩니다), 업무나 자기 계발을 위해 공부해야 하는 다른 자료도 들을 수 있습니다.
+			<br>이 YouTube 영상에서 TTSReader가 닥터 수스의 &quot;모자 쓴 고양이&quot; 동화를 읽어 주는 모습을 확인해 보세요. 깜짝 놀라실 겁니다.
+		</p><br><h4>모바일 데이터와 비용을 크게 아껴 줍니다.</h4>
+		<p>대부분의 팟캐스트 앱은 데이터를 많이 사용합니다. 오디오 파일이 길수록 파일 크기도 커지기 때문입니다. 반면 TTSReader는 휴대기기에 내장된 텍스트 음성 변환 엔진을 사용합니다. 그래서 데이터를 거의 쓰지 않고도 몇 시간 분량의 텍스트 팟캐스트를 들을 수 있습니다. 운전하는 분은 물론, 이동 중에 흥미로운 콘텐츠를 듣고 싶은 모든 분께 꼭 맞는 소프트웨어입니다.</p><br><h3>아이들을 위한 교육과 놀이</h3>
+		<p>아이들은 좋은 이야기 듣는 것을 정말 좋아하고, 이는 아이들의 성장에도 큰 도움이 됩니다. 잠들기 전 엄마 아빠가 읽어 주는 동화를 대신할 수는 없지만, 이제 TTSReader로 엄마 아빠가 읽어 주는 이야기 말고도 더 많은 이야기를 들려줄 수 있습니다. 한번 사용해 보세요. 아이들이 아주 좋아한다는 후기가 많습니다!
+		</p><br><h3>읽기가 어려운 분들을 돕습니다</h3>
+		<p>평소에 또는 일시적으로 읽기가 어렵지만 자기 계발을 포기하고 싶지 않은 분들이 TTSReader를 든든한 도우미로 활용하고 있습니다.
+		</p><br><h3>영화, 프레젠테이션 등의 내레이션과 더빙</h3>
+		<p>원하는 언어로 내레이션할 텍스트를 입력하고(먼저 Google 번역으로 번역해도 됩니다), 재생 버튼을 누른 뒤 나오는 음성을 녹음하기만 하면 됩니다.
+			<br>이렇게 하면 어떤 언어로든 들을 수 있는, 전문가 수준의 나만의 오디오 파일이 완성됩니다.
+		</p><br><br><h2>사용자 평가와 후기 (별점 4.5점!)</h2>
+		<p>저희는 사용자분들을 위해 이 소프트웨어를 만들었습니다. 그래서 여러분의 의견을 들을 때마다 정말 기쁩니다. 사용자분들이 Chrome 웹 스토어에서 TTSReader에 별점 4.5점 이상을 주셨습니다! 다른 온라인 서비스들보다 훨씬 높은 점수입니다. 다음은 사용자분들이 <a href="https://chromewebstore.google.com/detail/ttsreader-text-to-speech/kimpjeeihakmgdlnkjaapkdikpjccabi?pli=1" rel="nofollow" target="_blank" title="스토어의 TTSReader 리뷰">스토어</a>에 남겨 주신 리뷰 중 일부입니다.</p>
+		<div id="userReviews">
+			<p>&quot;완벽하게 작동하고, 무제한으로 쓸 수 있는 최고의 무료 리더예요. 우리 아이들이 무척 좋아해요. 정말 고맙습니다&quot;
+			</p>
+			<p>&quot;정말 잘돼요. 다른 &quot;텍스트 음성 변환&quot; 앱과 확장 프로그램도 써 봤는데, 제대로 작동하는 건 이것뿐이에요. 그것도 아주 잘요!!&quot;
+			</p>
+			<p>&quot;환상적이에요! 문장이 또렷하게 들리고 속도도 완벽해요! &quot;
+			</p>
+		</div>
+		<p>... 이 밖에도 리뷰가 훨씬 많습니다. 전체 리뷰 보기: <a href="https://chromewebstore.google.com/detail/ttsreader-text-to-speech/kimpjeeihakmgdlnkjaapkdikpjccabi?pli=1" rel="nofollow" target="_blank" title="스토어의 TTSReader 리뷰">Chrome 웹 스토어</a></p>
+		<p>여러분, 정말 감사합니다! 보내 주신 의견은 더 좋은 서비스를 계속 만들어 가는 큰 원동력이 됩니다.</p><br> <h2>사용 방법 및 기타 안내</h2>
+		<h4>사용 방법</h4>
+		<P>듣고 싶은 텍스트를 앱의 텍스트 상자에 붙여 넣으세요.
+			<br>그다음 &quot;재생&quot;을 누르세요. 그게 전부입니다. 나머지는 TTSReader가 알아서 처리하니 편안하게 들으시면 됩니다.
+			<br>
+			<br><b>일시정지 및 재생 - </b>가운데 버튼 &quot;재생 / 일시정지&quot;를 누르면 읽기를 멈추거나, 멈췄던 곳부터 다시 이어서 읽습니다.
+			<br><b>처음부터 다시 - </b>언제든 &quot;되감기&quot; 버튼을 누르면 처음부터 다시 읽습니다.
+			<br><b>언어와 읽기 속도 조절 - </b>언어와 읽기 속도를 모두 원하는 대로 조절할 수 있습니다. 지원 언어: 영국 영어, 미국 영어, 스페인어, 프랑스어, 이탈리아어, 독일어, 일본어, 한국어, 중국어.
+		</p><br><h4>호환성</h4>
+		<p>TTSReader는 여러 플랫폼에서 사용할 수 있으며, Chrome이나 Safari에서 실행하기만 하면 작동합니다. 데스크톱, 노트북, Mac, Chromebook은 물론 모바일에서도 잘 작동합니다.
+		</p><br><h4>개인정보 보호
+	</h4>
+		<p><a style="color: blue" href="https://ttsreader.com/docs/guides/privacy/" target="_blank">개인정보처리방침을 자세히 확인해 보세요</a>.</p>
+		<br>
+
+	<h4>면책 조항</h4>
+		<p>최선을 다하고 있지만, 읽어 주는 내용이 정확하지 않을 수 있습니다. 또한 TTSReader.com은 있는 그대로(AS IS) 제공되는 서비스이며, 앞으로도 계속 제공된다고 보장할 수 없습니다(오래오래 남을 수 있도록 친구들과 공유해 주세요 :))
+		</p><br><h4>여러분의 평가와 응원에 감사드립니다
+	</h4>
+		<p>의견이나 아이디어, 요청 사항이 있으시면 언제든 <a target="_blank" href="mailto:contact@ttsreader.com">문의해 주세요</a>. 여러분의 이야기를 기다리겠습니다.
+			<br>TTSReader가 마음에 드셨다면 Chrome 웹 스토어에서 <a rel="nofollow" href="https://chromewebstore.google.com/detail/ttsreader-text-to-speech/kimpjeeihakmgdlnkjaapkdikpjccabi?pli=1" target="_blank" title="별점 5개를 남겨 주시면 정말 큰 힘이 됩니다 :)">별점을 남겨</a> 주시거나, 친구들과 공유하거나, 게시물과 블로그에서 소개해 주세요. 친구와 팔로워분들도 분명 고마워하실 겁니다. 소액 후원으로 응원해 주실 수도 있습니다(이른바 &quot;커피 한 잔 사 주기&quot;).
+		</p><br><h3>멋진 자매 앱들을 만나 보세요 - 다른 음성 텍스트 변환 웹 앱</h3>
+		<ul>
+			<li>
+				<a href="http://speechninja.co" target="_blank" title="빠른 음성 입력으로 즐겁게 말해 보세요"><b>SpeechNinja AAC</b> - </a>보완대체의사소통(AAC) 솔루션(짧은 문장을 빠르게 말해 주는 텍스트 음성 변환 소프트웨어)을 찾고 계신다면, 저희의 새로운 <a href="http://speechninja.co" target="_blank">SpeechNinja</a> 앱이 바로 찾으시던 해답입니다.
+			</li>
+			<li>
+				<a href="https://speechnotes.co/" target="_blank" title="음성 인식 온라인 메모장을 사용해 보세요."><b>Speechnotes</b> - </a>Chrome에서 쓰는 전문가용 음성 텍스트 변환(받아쓰기) 메모장.
+			</li>
+			<li>
+				<a href="https://speechlogger.com/" target="_blank" title="무료 온라인 실시간 자막 생성 및 번역 도구."><b>Speechlogger</b> - </a>
+				무료 온라인 실시간 자막 생성 및 번역 도구.
+			</li>
+		</ul>
+
+	</div>
+
+</div>
+
+<div id="footer">
+	<div id="footer_menu">
+		<a id="contact_us" href="mailto:contact@ttsreader.com" target="_blank">문의하기</a>
+		<a href="http://speechninja.co" target="_blank" title="빠른 음성 입력으로 즐겁게 말해 보세요">SpeechNinja AAC</a>
+		<a href="https://speechnotes.co/" target="_blank" title="음성 인식 온라인 메모장을 사용해 보세요.">음성 텍스트 변환 (음성 입력)</a>
+		<a href="https://speechlogger.com/" target="_blank" title="무료 온라인 실시간 자막 생성 및 번역 도구.">음성 번역</a>
+		<a href="https://chromewebstore.google.com/detail/ttsreader-text-to-speech/kimpjeeihakmgdlnkjaapkdikpjccabi?pli=1" target="_blank" title="별점 5개를 남겨 주시면 정말 큰 힘이 됩니다 :)">평가하기</a>
+		<br>
+		<div id="languageLinks">
+			<a href="https://ttsreader.com/">English</a>
+			<a href="https://ttsreader.com/de/">Deutsch</a>
+			<a href="https://ttsreader.com/es/">español</a>
+			<a href="https://ttsreader.com/fr/">Français</a>
+			<a href="https://ttsreader.com/it/">italiano</a>
+			<a href="https://ttsreader.com/ja/">日本語</a>
+			<a href="https://ttsreader.com/zh/">中國</a>
+			<a href="https://ttsreader.com/ar/">العربية</a>
+			<a href="https://ttsreader.com/he/">עברית</a>
+			<a href="https://ttsreader.com/ko/">한국어</a>
+			<a href="https://ttsreader.com/pt/">Português</a>
+			<a href="https://ttsreader.com/ru/">Русский</a>
+			<a href="https://ttsreader.com/ro/">Română</a>
+			<a href="https://ttsreader.com/hi/">हिन्दी</a>
+			<a href="https://ttsreader.com/nl/">Nederlands</a>
+		</div>
+	</div>
+	<p style="text-align:center;color:#FFECC7;">All rights reserved worldwide to owner. No permission to copy or use code, style, names, and any content without explicit written permission from owner (contact@ttsreader.com). You may freely demonstrate usage of TTSReader.com, reviews, etc, as long as you link back to https://ttsreader.com. Thank you.
+	</p>
+</div>
+</div>
+
 </body>
 </html>
