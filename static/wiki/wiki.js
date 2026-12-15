@@ -135,7 +135,8 @@
     }));
   }
 
-  // The hand-picked articles on the landing page are the only article views offered to search engines.
+  // Article views offered to search engines: landing-page links marked data-indexed. None are marked (Dec 15:
+  // indexing paused until article pages are rendered on the server), so every article view is noindex.
   const indexed = new Set([...document.querySelectorAll("#collections a[data-indexed]")].map((a) => a.dataset.article.toLowerCase()));
 
   // ---------------------------------------------------------------- engagement gate (keeps one-second bot visits cheap)
@@ -305,13 +306,15 @@
   /** Every link to a Wikipedia article opens here (narrated or not: not-narrated articles show Wikipedia's text).
    *  Links to image pages go to Wikipedia; other external links open in a new tab. Narrated links get a mark, added
    *  before the text is shown (a mark added later would widen lines and move the text); if the title list takes
-   *  longer than a second, the marks are skipped for this view. */
+   *  longer than a second, the marks are skipped for this view. Article links are rel="nofollow": article views are
+   *  not indexed, so search engines shouldn't crawl them through these links. */
   async function prepareLinks(container) {
     container.querySelectorAll("a[href]").forEach((a) => {
       const raw = a.getAttribute("href");
       const title = linkTitle(a);
       if (title) {
         a.href = articleUrl(title);
+        a.rel = "nofollow";
         a.dataset.article = toKey(title);
         a.removeAttribute("title");
       } else if (/^\.\/File:/.test(raw)) {
@@ -989,7 +992,7 @@
   const PREVIEW_HIDE_MS = 250; // grace period to move the pointer from the link into the card
   const card = Object.assign(document.createElement("div"), { className: "link-preview", hidden: true });
   card.setAttribute("aria-hidden", "true"); // a mouse convenience: the link itself is the accessible way in
-  card.innerHTML = '<a class="lp-open" href="/wiki/" tabindex="-1"><img class="lp-img" alt=""><span class="lp-title"></span></a>'
+  card.innerHTML = '<a class="lp-open" href="/wiki/" rel="nofollow" tabindex="-1"><img class="lp-img" alt=""><span class="lp-title"></span></a>'
     + '<div class="lp-text"><p class="lp-extract"></p><div class="lp-actions">'
     + '<div class="lp-player"><span class="lp-player-label">Summary read aloud</span>'
     + '<audio class="lp-audio" controls preload="none" tabindex="-1"></audio></div>'

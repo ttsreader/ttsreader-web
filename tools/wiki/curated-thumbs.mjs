@@ -33,7 +33,7 @@ const start = html.indexOf('id="collections"');
 const end = html.indexOf("      </div>\n    </section>", start);
 if (start < 0 || end < 0) throw new Error("#collections not found");
 
-const linkRe = /<a href="([^"]+)"((?: data-indexed)?) data-article="([^"]+)">(?:<img class="thumb"[^>]*>|<span class="thumb thumb-letter"[^>]*>.<\/span>)?([^<]*)<\/a>/g;
+const linkRe = /<a href="([^"]+)"((?: data-indexed)?(?: rel="nofollow")?) data-article="([^"]+)">(?:<img class="thumb"[^>]*>|<span class="thumb thumb-letter"[^>]*>.<\/span>)?([^<]*)<\/a>/g;
 const section = html.slice(start, end);
 const titles = [...section.matchAll(linkRe)].map((m) => m[3]);
 
