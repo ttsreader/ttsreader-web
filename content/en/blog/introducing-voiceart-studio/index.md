@@ -4,7 +4,7 @@ description: "A first look at TTSReader VoiceArt Studio: cast AI voices, write o
 excerpt: "Today we open TTSReader VoiceArt Studio: voiceovers with a cast of AI voices, in 89 languages, made by hand, by our built-in AI, or by your own AI agent through MCP. Here's a first look."
 date: 2026-12-14T01:00:00+02:00
 lastmod: 2026-12-14T01:00:00+02:00
-draft: true
+draft: false
 weight: 50
 images: ["01-studio.jpg"]
 categories: ["News", "Features"]

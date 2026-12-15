@@ -4,7 +4,7 @@ description: "Step by step, from zero: cast AI voices, write a script, make the 
 excerpt: "Make a voiceover for a reel, an ad or a lesson with several AI voices, and download it as an MP3 with subtitles. A guide from zero, including how your AI agent and the Studio work on the same project."
 date: 2026-12-14T01:00:00+02:00
 lastmod: 2026-12-14T01:00:00+02:00
-draft: true
+draft: false
 weight: 50
 images: ["04-mp3-ready.jpg"]
 categories: ["How-To", "Features"]
