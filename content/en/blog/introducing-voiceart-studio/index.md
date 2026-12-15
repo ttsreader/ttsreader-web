@@ -3,7 +3,7 @@ title: "Introducing TTSReader VoiceArt Studio: AI Voiceovers, an API and MCP"
 description: "A first look at TTSReader VoiceArt Studio: cast AI voices, write or generate the script, and make the MP3 with subtitles, by hand, through the API, or with your own AI agent through MCP."
 excerpt: "Today we open TTSReader VoiceArt Studio: voiceovers with a cast of AI voices, in 89 languages, made by hand, by our built-in AI, or by your own AI agent through MCP. Here's a first look."
 date: 2026-12-14T01:00:00+02:00
-lastmod: 2026-12-14T01:00:00+02:00
+lastmod: 2026-12-16T01:00:00+02:00
 draft: false
 weight: 50
 images: ["01-studio.jpg"]
@@ -13,6 +13,15 @@ contributors: ["Ronen"]
 pinned: false
 homepage: false
 ---
+
+> **Update: 2026-12-16:** The Studio's Gemini voices are made with **Gemini 3.8 Flash TTS**. At its launch in September
+> 2026, Google [reported it #1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/)
+> on Hume AI's Overall Quality Index and its Voice Design Benchmark. You can give each line its own style and
+> instructions, and place laughs, sighs and pauses in the text. At $9 for 100,000 characters (about 115 minutes of
+> audio) with no monthly subscription, getting flagship Gemini 3.8 Flash TTS inside a structured multi-voice studio is
+> probably the best value proposition on the market. Packs last a whole year, and can be extended for even more with
+> any new pack. More about the voices and how to direct them:
+> [How to Direct Expressive AI Voiceovers with Gemini 3.8 Flash TTS](/blog/how-to-direct-expressive-ai-voiceovers-with-gemini-3.8-flash-tts/).
 
 Today we open **TTSReader VoiceArt Studio**: a studio for voiceovers with a whole cast of AI voices. Reels, ads, courses,
 narrations, language lessons. You cast the voices, write the script (or let AI write it), and get the MP3 with its
@@ -134,7 +143,7 @@ project you have open, the Studio tells you, and one click brings its work in.
 ### Pay for what you create
 
 3,000 free characters to start, to try every voice. Then packs: 100,000 characters for $9, or 500,000 for $19. No
-subscription. Every voice costs the same. The audio is yours, with full copyright for commercial use and publishing,
+subscription, and packs last a whole year, extended for even more with any new pack. Every voice costs the same. The audio is yours, with full copyright for commercial use and publishing,
 and we never train AI on your scripts.
 
 ![The pricing: 3,000 free characters, then 100,000 characters for $9 or 500,000 for $19.](17-pricing.jpg)

@@ -3,7 +3,7 @@ title: "How to Make an AI Voiceover with Multiple Voices and Download the MP3"
 description: "Step by step, from zero: cast AI voices, write a script, make the MP3 with subtitles in TTSReader VoiceArt Studio, and let your own AI agent (through MCP) work on the same project."
 excerpt: "Make a voiceover for a reel, an ad or a lesson with several AI voices, and download it as an MP3 with subtitles. A guide from zero, including how your AI agent and the Studio work on the same project."
 date: 2026-12-14T01:00:00+02:00
-lastmod: 2026-12-14T01:00:00+02:00
+lastmod: 2026-12-16T01:00:00+02:00
 draft: false
 weight: 50
 images: ["04-mp3-ready.jpg"]
@@ -13,6 +13,15 @@ contributors: ["Ronen"]
 pinned: false
 homepage: false
 ---
+
+> **Update: 2026-12-16:** The Studio's Gemini voices are made with **Gemini 3.8 Flash TTS**. At its launch in September
+> 2026, Google [reported it #1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/)
+> on Hume AI's Overall Quality Index and its Voice Design Benchmark. You can give each line its own style and
+> instructions, and place laughs, sighs and pauses in the text. At $9 for 100,000 characters (about 115 minutes of
+> audio) with no monthly subscription, getting flagship Gemini 3.8 Flash TTS inside a structured multi-voice studio is
+> probably the best value proposition on the market. Packs last a whole year, and can be extended for even more with
+> any new pack. More about the voices and how to direct them:
+> [How to Direct Expressive AI Voiceovers with Gemini 3.8 Flash TTS](/blog/how-to-direct-expressive-ai-voiceovers-with-gemini-3.8-flash-tts/).
 
 You can make a voiceover for a reel, an ad, a course or a short story, with one AI voice or several, and download it as
 an MP3 file with subtitles. This guide uses TTSReader VoiceArt Studio, a web app that runs in your browser and that you
@@ -158,6 +167,8 @@ Recordings made by your agent use the same characters as recordings you make in 
 
 - **Free to start:** every new account gets 3,000 free characters, enough to try every voice.
 - **Then packs, with no subscription:** 100,000 characters for $9, or 500,000 characters for $19.
+- **Packs last a whole year,** and can be extended for even more with any new pack. With the $9 pack, a minute of
+  speech costs about $0.08; with the $19 pack, about $0.03.
 - **Every voice costs the same.** A character is any letter, space or punctuation mark a voice speaks.
 - **You pay for recording lines.** **Generate MP3** uses characters only for lines that aren't recorded yet; joining the
   takes into the MP3, playing and downloading use none.
