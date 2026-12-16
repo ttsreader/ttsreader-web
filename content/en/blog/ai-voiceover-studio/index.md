@@ -3,8 +3,8 @@ title: "How to Make an AI Voiceover with Multiple Voices and Download the MP3"
 description: "Step by step, from zero: cast AI voices, write a script, make the MP3 with subtitles in TTSReader VoiceArt Studio, and let your own AI agent (through MCP) work on the same project."
 excerpt: "Make a voiceover for a reel, an ad or a lesson with several AI voices, and download it as an MP3 with subtitles. A guide from zero, including how your AI agent and the Studio work on the same project."
 date: 2026-12-14T01:00:00+02:00
-lastmod: 2026-12-14T01:00:00+02:00
-draft: true
+lastmod: 2026-12-16T01:00:00+02:00
+draft: false
 weight: 50
 images: ["04-mp3-ready.jpg"]
 categories: ["How-To", "Features"]
@@ -13,6 +13,15 @@ contributors: ["Ronen"]
 pinned: false
 homepage: false
 ---
+
+> **Update: 2026-12-16:** The Studio's Gemini voices are made with **Gemini 3.8 Flash TTS**. At its launch in September
+> 2026, Google [reported it #1](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/)
+> on Hume AI's Overall Quality Index and its Voice Design Benchmark. You can give each line its own style and
+> instructions, and place laughs, sighs and pauses in the text. At $9 for 100,000 characters (about 115 minutes of
+> audio) with no monthly subscription, getting flagship Gemini 3.8 Flash TTS inside a structured multi-voice studio is
+> probably the best value proposition on the market. Packs last a whole year, and can be extended for even more with
+> any new pack. More about the voices and how to direct them:
+> [How to Direct Expressive AI Voiceovers with Gemini 3.8 Flash TTS](/blog/how-to-direct-expressive-ai-voiceovers-with-gemini-3.8-flash-tts/).
 
 You can make a voiceover for a reel, an ad, a course or a short story, with one AI voice or several, and download it as
 an MP3 file with subtitles. This guide uses TTSReader VoiceArt Studio, a web app that runs in your browser and that you
@@ -107,7 +116,8 @@ meanwhile, the MP3 is still made, and it's there when you come back.
 
 ![The Render Audio column with Your MP3 is ready, and the Download MP3 button circled.](04-mp3-ready.jpg)
 
-Click **Download MP3**. Next to it you'll also find:
+Click **Download MP3**. Downloading comes with any pack: if you're still on the free characters, the checkout opens
+first, and the download starts by itself once you've paid. Next to it you'll also find:
 
 - **Subtitles .srt**, for your video editor.
 - **Block timings**, a file with the start and end of each line.
@@ -156,8 +166,11 @@ Recordings made by your agent use the same characters as recordings you make in 
 
 ## How much it costs
 
-- **Free to start:** every new account gets 3,000 free characters, enough to try every voice.
+- **Free to start:** every new account gets 3,000 free characters, enough to try every voice and to make and play an
+  MP3. Downloading, and the right to publish it, come with any pack.
 - **Then packs, with no subscription:** 100,000 characters for $9, or 500,000 characters for $19.
+- **Packs last a whole year,** and can be extended for even more with any new pack. With the $9 pack, a minute of
+  speech costs about $0.08; with the $19 pack, about $0.03.
 - **Every voice costs the same.** A character is any letter, space or punctuation mark a voice speaks.
 - **You pay for recording lines.** **Generate MP3** uses characters only for lines that aren't recorded yet; joining the
   takes into the MP3, playing and downloading use none.
@@ -183,7 +196,8 @@ work. You can also open them from the Studio's home page: **Open the classic Stu
 ## Common questions
 
 **Who owns the audio I make?**
-You do. You get full copyright in the audio you make, for commercial use and publishing.
+You do, once you have any pack: full copyright in the audio you make, for commercial use and publishing. Audio made
+with the free characters is for personal use.
 
 **Are my scripts private?**
 Your scripts and audio are private to your account and are used only to make your audio. To make it, the text of each
@@ -196,7 +210,7 @@ No. You start with 3,000 free characters, then buy a pack when you need more.
 
 **Which files do I get?**
 An MP3 of the whole script, SRT subtitles and a block timings file. You can also download any single line as its own
-MP3.
+MP3. Downloads come with any pack.
 
 **How long are my MP3s kept?**
 Each version is kept for 30 days. Your projects and their recorded lines stay. Download the versions you want to keep.

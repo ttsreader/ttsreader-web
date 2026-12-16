@@ -1,0 +1,1 @@
+const i=new Set(["ar","he","iw","fa","ur","yi","ps","sd","ug","dv","ckb"]);function s(n){const t=String(n??"").split(/[-_]/)[0].toLowerCase();return i.has(t)?"rtl":"ltr"}function o(n,t){var r,a;if(n.kind==="text")return((r=n.custom)==null?void 0:r.lang)??((a=t.find(e=>e.id===n.speaker)??t[0])==null?void 0:a.lang)}const d=(n,t)=>s(o(n,t));export{d as a,s as d,o as l};

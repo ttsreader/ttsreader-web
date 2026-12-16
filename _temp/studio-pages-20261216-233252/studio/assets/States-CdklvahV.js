@@ -1,0 +1,1 @@
+import{j as n}from"./react-B5AREU8U.js";import"./index-CgaGI6Yp.js";function a({className:e="h-4 w-32"}){return n.jsx("span",{className:`block animate-pulse rounded bg-line ${e}`,"aria-hidden":"true"})}export{a as S};

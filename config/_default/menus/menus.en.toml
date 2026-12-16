@@ -4,8 +4,8 @@
   weight = 10
 
 [[main]]
-  name = "Extension"
-  url = "/x/"
+  name = "Studio"
+  url = "/studio"
   weight = 12
 
 [[main]]

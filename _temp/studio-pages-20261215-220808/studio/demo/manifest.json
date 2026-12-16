@@ -1,0 +1,58 @@
+{
+  "ad-0.mp3": {
+    "text": "<soft>This spring, give your skin a little light.</soft>",
+    "voice": "xai.ara",
+    "style": "soft",
+    "sha256": "59107407c10e77a47b1da0836f53e402e55b30820112bb61e14fd2ba11fe152b",
+    "bytes": 62208
+  },
+  "ad-1.mp3": {
+    "text": "Lumière Glow. Rose water, vitamin C, and nothing you can’t pronounce.",
+    "voice": "xai.rex",
+    "sha256": "b09958193ea4b87692afe3fe1816989d049c6e3004228dd8cf796c8e08e4304b",
+    "bytes": 123264
+  },
+  "ad-2.mp3": {
+    "text": "Out now, in every shade of you.",
+    "voice": "xai.ara",
+    "sha256": "57064fc2915a26bf70ca2cba3dcb7eb3e59ca9216cc9f4c54d97dab443022096",
+    "bytes": 54144
+  },
+  "lesson-0.mp3": {
+    "text": "In this lesson, you’ll set up your first project. It takes about a minute.",
+    "voice": "xai.ara",
+    "sha256": "594017701c87096432d62746ed3f1617ceef9012cc5de4ce2f2e41d36c6f678d",
+    "bytes": 100224
+  },
+  "lesson-1.mp3": {
+    "text": "Open the menu, and choose <emphasis>New project</emphasis>.",
+    "voice": "xai.rex",
+    "style": "emphasis",
+    "sha256": "6cbad475c668416fccb3ecf683b23a7115080f486a5991678d68aaa13b68402e",
+    "bytes": 69696
+  },
+  "lesson-2.mp3": {
+    "text": "Give it a name, and press Create. That’s it, you’re ready.",
+    "voice": "xai.ara",
+    "sha256": "16a2c906b16af3c51ea6ad68ebf3fd29da21e3ce7a1b85b817e24038dec1c9da",
+    "bytes": 85248
+  },
+  "reel-0.mp3": {
+    "text": "Three small things that changed my morning coffee.",
+    "voice": "xai.rex",
+    "sha256": "653e919ad1baafa09ddc6954b6e2dc5d182e97c929e96b8d353dd895629eb61d",
+    "bytes": 69696
+  },
+  "reel-1.mp3": {
+    "text": "Grind your beans right before you brew, and use water just off the boil.",
+    "voice": "xai.rex",
+    "sha256": "0bdebe53bf353d1f7591a34314b89cc7308aced0c3a36684c2755e3649f091d7",
+    "bytes": 100224
+  },
+  "reel-2.mp3": {
+    "text": "And weigh your beans. Yes, every single morning. [giggle] It’s worth it.",
+    "voice": "xai.ara",
+    "sha256": "a1b95538284d83afc7d4e366bbe73e504722e6a35d49ed5d57778fbdb330d262",
+    "bytes": 115776
+  }
+}

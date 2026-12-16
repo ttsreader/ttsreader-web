@@ -153,8 +153,8 @@
  },
  "fr": {
   "locale": "fr-FR",
-  "durationMs": 19691,
-  "version": 1,
+  "durationMs": 18733,
+  "version": 2,
   "speed": 1.1,
   "lines": [
    {
@@ -185,7 +185,7 @@
     "who": "host",
     "text": "Corner Crumb. Entrez pour le parfum, restez pour le goût.",
     "startMs": 15464,
-    "endMs": 19691
+    "endMs": 18733
    }
   ]
  },
@@ -267,8 +267,8 @@
  },
  "it": {
   "locale": "it-IT",
-  "durationMs": 20359,
-  "version": 1,
+  "durationMs": 20115,
+  "version": 2,
   "speed": 1.1,
   "lines": [
    {
@@ -299,7 +299,7 @@
     "who": "host",
     "text": "Corner Crumb. Entra per il profumo, resta per il gusto.",
     "startMs": 16574,
-    "endMs": 20359
+    "endMs": 20115
    }
   ]
  },

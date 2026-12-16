@@ -12,8 +12,8 @@
       "browserRequirements": "Requires JavaScript",
       "url": "https://ttsreader.com/player/",
       "datePublished": "2023-05-01T00:00:00+00:00",
-      "dateModified": "2026-11-26T21:48:03.185Z",
-      "version": "3.16.1",
+      "dateModified": "2026-12-15T18:58:21.770Z",
+      "version": "3.16.2",
       "publisher": {
         "@type": "Organization",
         "name": "TTSReader - Text To Speech by WellSource Ltd.",
@@ -25,8 +25,8 @@
     // Which build this page is (2026-11-13): the package version and the build time. Support reports carry both
     // (src/account/ContactForm.js sent "app: ? (?)" until now, because nothing set them), and the Discover files'
     // cache keys read APP_VERSION. Set before anything else runs; empty strings when the build has no version.
-    window.APP_VERSION = "3.16.1";
-    window.APP_BUILD = "2026-11-26T21:48:03.185Z";
+    window.APP_VERSION = "3.16.2";
+    window.APP_BUILD = "2026-12-15T18:58:21.770Z";
   </script>
   <!-- Include Quill stylesheet -->
   <link href="https://cdn.jsdelivr.net/npm/quill@2.0.3/dist/quill.snow.css" rel="stylesheet" />
@@ -874,7 +874,10 @@
     customElements.define("sign-in-buttons", SignInButtons);
   </script>
 
-<script defer src="./static/js/main.a048c3fc.js"></script><link href="./static/css/main.850f433c.css" rel="stylesheet"></head>
+  
+  <script>window.__TTSR_APP_OFFER__ = {"offer":"sheet"};</script>
+  
+<script defer src="./static/js/main.17d2d124.js"></script><link href="./static/css/main.850f433c.css" rel="stylesheet"></head>
 <body>
 
 <!-- ===== TTSR-BOOT-SPLASH: a loader over the app while it puts itself together ==========
@@ -1168,6 +1171,148 @@
     </label>
   </div>
 </div>
+<!-- TTSR-APP-SHEET-START: the app offer as a bottom sheet (Ronen, 2026-11-30: "facebook style ... its an overlay - like we
+     had - just not full screen and no auto redirect"). With src/data/app_offer.json's offer "sheet", each countdown block
+     (TTSR-IOS-GATE / TTSR-ANDROID-GATE, below) still decides who is offered and draws its screen #iosAppInterstitial, with
+     its buttons, its events and "Don't ask again"; then, instead of starting the countdown, it hands the screen to
+     window.__ttsrAppSheet, which turns it into a sheet rising over the dimmed page. Nothing here runs by itself. If this
+     file is missing or its script fails, the countdown runs as before. Pinned by src/appSheet.test.js. -->
+<style>
+  /* Anchored to the bottom by the pitch's auto top margin, not by flex-end: when the sheet is taller than the screen
+     (a phone in landscape, large text) it scrolls from its top instead of losing it above the screen. */
+  #iosAppInterstitial.ios-gate-on.ios-gate-sheet {
+    justify-content: flex-start;
+    overflow-y: auto;
+    padding: 0;
+    background: rgba(0, 0, 0, 0.5);
+    color: var(--ws-text, #1a1b1e);
+    animation: ttsr-sheet-dim 0.2s ease-out;
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-wash,
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-bloom { display: none; }
+  /* The sheet is the screen's two parts stacked as one card: the pitch and the way out. */
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-body,
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-foot {
+    flex: 0 0 auto;
+    width: 100%;
+    max-width: 560px;
+    box-sizing: border-box;
+    background: var(--ws-bg, #fff);
+    animation: ttsr-sheet-rise 0.28s ease-out;
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-body {
+    margin-top: auto;
+    position: relative;
+    gap: 10px;
+    padding: 34px 24px 6px;
+    border-radius: 22px 22px 0 0;
+  }
+  /* The grab handle, as on the system's own sheets. */
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-body::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    width: 40px;
+    height: 5px;
+    margin-left: -20px;
+    border-radius: 3px;
+    background: var(--ws-border-strong, #d9d9de);
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-foot {
+    gap: 12px;
+    padding: 10px 24px calc(18px + env(safe-area-inset-bottom, 0px));
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-icon {
+    width: 72px;
+    height: 72px;
+    border-radius: 16px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.18);
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-title {
+    color: var(--ws-text, #1a1b1e);
+    text-shadow: none;
+    font-size: 1.3rem;
+    line-height: 1.3;
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-title strong { display: block; font-weight: 700; }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-title span {
+    display: block;
+    margin-top: 6px;
+    font-size: 0.98rem;
+    font-weight: 400;
+    color: var(--ws-text-2, #5a5e66);
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-open,
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-stay {
+    width: 100%;
+    max-width: 420px;
+    margin-top: 0;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.02rem;
+    font-weight: 600;
+    box-shadow: none;
+  }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-open { margin-top: 10px; background: var(--ws-brand, #a41d14); color: #fff; }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-stay { background: var(--ws-surface-2, #f0f0f3); color: var(--ws-text, #1a1b1e); }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-again { color: var(--ws-text-2, #5a5e66); }
+  #iosAppInterstitial.ios-gate-sheet .ios-gate-again input { accent-color: var(--ws-brand, #a41d14); }
+  @keyframes ttsr-sheet-dim { from { background: rgba(0, 0, 0, 0); } to { background: rgba(0, 0, 0, 0.5); } }
+  /* One distance for both halves (a percentage is of each half's own height, and they came apart while rising). */
+  @keyframes ttsr-sheet-rise { from { transform: translateY(100vh); } to { transform: translateY(0); } }
+  @media (prefers-reduced-motion: reduce) {
+    #iosAppInterstitial.ios-gate-on.ios-gate-sheet,
+    #iosAppInterstitial.ios-gate-sheet .ios-gate-body,
+    #iosAppInterstitial.ios-gate-sheet .ios-gate-foot { animation: none; }
+  }
+</style>
+<script>
+  /* TTSR-APP-SHEET-SCRIPT-START. Its own script: if it throws or does not parse, it ends only itself, and the countdown
+     blocks, finding no __ttsrAppSheet, run the countdown as before. Defines one function; does nothing at load. */
+  (function () {
+    try {
+      var WORDS = {
+        title: "이동 중에도 듣기",
+        ios: "CarPlay를 지원하는 TTSReader 앱",
+        android: "Android Auto를 지원하는 TTSReader 앱",
+        tablet: "태블릿용 TTSReader 앱"
+      };
+      // An iPad (the mobile site says "iPad"; the desktop site is a "Macintosh" with touch points, the countdown block's
+      // own rule) or an Android tablet ("Android" without "Mobile"): no CarPlay or Android Auto line.
+      var isTablet = function (platform) {
+        var ua = (window.navigator && window.navigator.userAgent) || "";
+        if (platform === "ios") return /iPad/.test(ua) || (/Macintosh/.test(ua) && window.navigator.maxTouchPoints > 1);
+        return /Android/.test(ua) && !/Mobile/.test(ua);
+      };
+      // Called by a countdown block after it has drawn its screen, in place of its countdown. Everything that can fail
+      // happens before the look changes, so a throw leaves the screen as it was and the block's countdown runs.
+      window.__ttsrAppSheet = function (el, titleEl, platform) {
+        var line = isTablet(platform) ? WORDS.tablet : WORDS[platform];
+        if (!WORDS.title || !line) throw new Error("app sheet: no words for " + platform);
+        var stayEl = document.getElementById("iosAppInterstitialStay");
+        if (!el || !titleEl || !stayEl) throw new Error("app sheet: the screen is not there");
+        var strong = document.createElement("strong");
+        strong.textContent = WORDS.title;
+        var span = document.createElement("span");
+        span.textContent = line;
+        // A tap on the dimmed page is "Stay on web version", with its event and its "Don't ask again".
+        el.addEventListener("click", function (evt) {
+          if (evt.target === el && el.classList.contains("ios-gate-sheet")) stayEl.click();
+        });
+        titleEl.textContent = "";
+        titleEl.appendChild(strong);
+        titleEl.appendChild(span);
+        el.classList.add("ios-gate-sheet"); // last
+      };
+    } catch (e) {
+      // no sheet: the countdown, as before
+    }
+  })();
+</script>
+<!-- TTSR-APP-SHEET-END -->
+
 <script>
   /* TTSR-STORE-WINDOW-START — the window an "open our app" redirect sends to the store (the iPhone and Android blocks
      below; 2026-10-21). Every language page (ttsreader.com/he/…) runs the player in a same-site frame (measured): there
@@ -1359,6 +1504,12 @@
     openEl.addEventListener("click", function () { note("ios_interstitial_opened"); goToStore(); });
     stayEl.addEventListener("click", stay);
 
+    // TTSR-APP-SHEET (2026-11-30): with the page's offer "sheet", the screen becomes a bottom sheet and no countdown starts
+    // (public/partials/appSheet.html). A plain check; if the sheet cannot be drawn, the countdown as before.
+    if (window.__TTSR_APP_OFFER__ && window.__TTSR_APP_OFFER__.offer === "sheet") {
+      try { window.__ttsrAppSheet(el, titleEl, "ios"); return; } catch (e) {}
+    }
+
     timer = setInterval(function () {
       left--;
       if (left > 0) { paint(); return; }
@@ -1517,6 +1668,12 @@
       stayEl.addEventListener("click", stay);
       el.classList.add("ios-gate-on");
       note("android_interstitial_shown");
+
+      // TTSR-APP-SHEET (2026-11-30): with the page's offer "sheet", the screen becomes a bottom sheet and no countdown
+      // starts (public/partials/appSheet.html). A plain check; if the sheet cannot be drawn, the countdown as before.
+      if (window.__TTSR_APP_OFFER__ && window.__TTSR_APP_OFFER__.offer === "sheet") {
+        try { window.__ttsrAppSheet(el, titleEl, "android"); return; } catch (e) {}
+      }
 
       timer = setInterval(function () {
         left--;
@@ -2753,7 +2910,7 @@
               <img class="sp-about-logo" src="/favicon2.svg" width="34" height="34" alt=""/>
               <span class="sp-about-text">
                 <span class="sp-about-name"><span class="sp-about-tts">TTS</span>Reader</span>
-                <span class="sp-about-version">V3.16.1</span>
+                <span class="sp-about-version">V3.16.2</span>
               </span>
               <span class="sp-about-link">정보
                 <svg class="sp-chevron" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6l-6 6"/></svg>
@@ -3261,7 +3418,7 @@
 
   <div class="drawer-version-wrap">
     <a class="Menu-list-element" href="/versions/" target="_blank" style="display: block; text-decoration: none">
-      <b>V3.16.1</b> Build 2026-11-26T21:48:03.185Z
+      <b>V3.16.2</b> Build 2026-12-15T18:58:21.770Z
       &nbsp;&nbsp;<span style="">모든 버전 <svg style="vertical-align: bottom;" xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-external-link"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 6h-6a2 2 0 0 0 -2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2 -2v-6" /><path d="M11 13l9 -9" /><path d="M15 4h5v5" /></svg></span></a>
     <!-- The player this one replaced, one click away. A daily tool changed shape;
          anyone who preferred the old shape should not have to go hunting. -->

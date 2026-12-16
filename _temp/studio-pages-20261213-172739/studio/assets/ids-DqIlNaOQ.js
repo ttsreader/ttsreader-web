@@ -1,0 +1,1 @@
+const r="0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";function s(o=20){const t=new Uint8Array(o);crypto.getRandomValues(t);let n="";for(const e of t)n+=r[e%62];return n}export{s as n};
