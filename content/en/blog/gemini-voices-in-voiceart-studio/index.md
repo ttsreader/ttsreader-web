@@ -2,9 +2,9 @@
 title: "How to Direct Expressive AI Voiceovers with Gemini 3.8 Flash TTS"
 description: "Make an AI voiceover that sounds acted, not read: use Gemini 3.8 Flash TTS voices in TTSReader VoiceArt Studio, give each line its own style and instructions, and add laughs, sighs and pauses. No code needed."
 excerpt: "A step-by-step guide to expressive AI voiceovers with Gemini 3.8 Flash TTS in TTSReader VoiceArt Studio: the model behind the voices, how to direct each line, and what it costs per minute."
-date: 2026-12-16T01:00:00+02:00
-lastmod: 2026-12-16T01:00:00+02:00
-draft: true
+date: 2026-12-16T12:30:00+02:00
+lastmod: 2026-12-16T12:30:00+02:00
+draft: false
 weight: 50
 images: ["02-delivery.jpg"]
 categories: ["How-To", "Features"]
