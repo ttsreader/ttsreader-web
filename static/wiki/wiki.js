@@ -8,7 +8,7 @@
  *   /wiki/data/meta.json       article count and Bloom parameters
  *
  * Cost rules: no audio bytes until the visitor presses play (preload="none"); the Azure text files of the first
- * article load only once the visitor interacts or the page has been visible for ENGAGE_MS; downloads need sign-in.
+ * article load only once the visitor interacts or the page has been visible for ENGAGE_MS; downloads are free, without sign-in.
  */
 (() => {
   "use strict";
@@ -58,7 +58,9 @@
   const encFull = (s) => encodeURIComponent(s).replace(/[!'()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
   function folderCandidates(title) {
     const k = toKey(title), once = encodeURIComponent(k);
-    return [...new Set([once, encodeURIComponent(once), encFull(encFull(k)), encodeURIComponent(once.replace(/%2C/g, ",")), encFull(k)])];
+    return [...new Set([once, encodeURIComponent(once), encFull(encFull(k)), encodeURIComponent(once.replace(/%2C/g, ",")), encFull(k),
+      encodeURIComponent(once.replace(/'/g, "%27")),
+    encodeURIComponent(once.replace(/'/g, "%27").replace(/%2C/g, ","))])]; // apostrophe encoded twice, brackets left as they are (e.g. Cuckoo%2527s_Nest_(film))
   }
   const blobBase = (folder, id) => `${AZURE}${folder}/${id}/`;
   const fmtTime = (sec) => {
@@ -336,10 +338,14 @@
 
   // ---------------------------------------------------------------- sentence alignment
   /** Concatenates the text of all paragraphs and headings and remembers which text node each character came from. */
+  // Text blocks the narration reads: paragraphs, headings, and Wikipedia's excerpt boxes (text quoted from another
+  // article, written straight into a div). A block inside another block is read with it, not twice.
+  const TEXT_BLOCKS = "p, h1, h2, h3, h4, h5, h6, div.excerpt";
+  const textBlocks = (root) => [...root.querySelectorAll(TEXT_BLOCKS)].filter((el) => !el.parentElement?.closest(TEXT_BLOCKS));
   function buildTextIndex(container) {
     const nodes = [];
     let fullText = "";
-    container.querySelectorAll("p, h1, h2, h3, h4, h5, h6").forEach((block) => {
+    textBlocks(container).forEach((block) => {
       const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT);
       while (walker.nextNode()) {
         const node = walker.currentNode;
@@ -351,16 +357,44 @@
     return { fullText, nodes };
   }
   /** Finds each narrated sentence in the text, in order. Returns [{ index, start, end }] (character offsets). */
+  // The timing files store the spoken text HTML-escaped ("Procter &amp; Gamble"); the page text is plain.
+  const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: "\u00a0" };
+  const decodeEntities = (s) => s.replace(/&(?:#(\d+)|#x([0-9a-f]+)|([a-z]+));/gi, (m, d, h, n) =>
+    d ? String.fromCodePoint(Number(d)) : h ? String.fromCodePoint(parseInt(h, 16)) : ENTITIES[n.toLowerCase()] ?? m);
+  // Tolerant comparison: letters and digits only, lower case, accents dropped, everything else one space. Used when a
+  // sentence isn't found as spoken (quote styles, dashes, spacing, symbols). map[i] = position in the original text.
+  const looseChar = (c) => c.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  function loosen(text, withMap) {
+    let out = "", map = withMap ? [] : null, space = true;
+    for (let i = 0; i < text.length; i++) {
+      for (const ch of looseChar(text[i])) {
+        if (/[\p{L}\p{N}]/u.test(ch)) { out += ch; map?.push(i); space = false; }
+        else if (!space) { out += " "; map?.push(i); space = true; }
+      }
+    }
+    return { text: out, map };
+  }
+  // Finds each narrated sentence in the text, in order: as spoken first, then loosely. Returns [{ index, start, end }].
   function locateSentences(fullText, timings) {
     const found = [];
-    let cursor = 0;
+    let cursor = 0, loose = null;
     timings.forEach((t, index) => {
-      const text = String(t.Text || "").trim();
+      const text = decodeEntities(String(t.Text || "").trim());
       if (!text) return;
-      const at = fullText.indexOf(text, cursor);
-      if (at === -1) return;
-      found.push({ index, start: at, end: at + text.length });
-      cursor = at + text.length;
+      let at = fullText.indexOf(text, cursor), end = at + text.length;
+      if (at === -1) {
+        loose ||= loosen(fullText, true);
+        const want = loosen(text, false).text.trim();
+        if (want.length < 12) return; // too short to place safely without its punctuation
+        let from = loose.map.findIndex((p) => p >= cursor);
+        if (from === -1) return;
+        const k = loose.text.indexOf(want, from);
+        if (k === -1) return;
+        at = loose.map[k];
+        end = loose.map[k + want.length - 1] + 1;
+      }
+      found.push({ index, start: at, end });
+      cursor = end;
     });
     return found;
   }
@@ -795,6 +829,19 @@
 
   // ---------------------------------------------------------------- player tools
   $("voices").addEventListener("change", (e) => { if (e.target.name === "voice") switchVoice(e.target.value); });
+  // ---------------------------------------------------------------- Play button in the "Read aloud" card (same audio as the player)
+  const playBtn = $("play-btn");
+  function syncPlayButton() {
+    const playing = !audio.paused && !audio.ended;
+    playBtn.classList.toggle("is-playing", playing);
+    $("play-label").textContent = playing ? "Pause" : audio.currentTime > 1 && !audio.ended ? "Resume" : "Play";
+  }
+  playBtn.addEventListener("click", () => {
+    if (audio.paused || audio.ended) { engaged = true; audio.play().catch(() => setStatus(listenStatus, "The audio couldn't start. Please try the player below.")); }
+    else audio.pause();
+  });
+  ["play", "pause", "ended", "emptied"].forEach((e) => audio.addEventListener(e, syncPlayButton));
+
   $("back15").addEventListener("click", () => { audio.currentTime = Math.max(0, audio.currentTime - 15); });
   $("fwd15").addEventListener("click", () => {
     audio.currentTime = Number.isFinite(audio.duration) ? Math.min(audio.duration, audio.currentTime + 15) : audio.currentTime + 15;
@@ -823,85 +870,32 @@
     } catch (e) { /* optional */ }
   }
 
-  // ---------------------------------------------------------------- download (signed-in members only)
-  const FIREBASE_SDK = ["https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js", "https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"];
-  const FIREBASE_CONFIG = {
-    apiKey: "AIzaSyDqtWayB72nqpH81RMSEgUzFDN1ES0hrcY",
-    authDomain: "ttsreader.firebaseapp.com",
-    databaseURL: "https://ttsreader.firebaseio.com",
-    projectId: "ttsreader",
-    messagingSenderId: "656667743185",
-  };
-  let authPromise = null;
-  function loadScript(src) {
-    return new Promise((resolve, reject) => {
-      const s = Object.assign(document.createElement("script"), { src, async: false });
-      s.onload = resolve;
-      s.onerror = () => reject(new Error(`Couldn't load ${src}`));
-      document.head.appendChild(s);
-    });
-  }
-  /** Loads Firebase Auth only when someone wants to download. Resolves with the auth object once the session is known. */
-  function loadAuth() {
-    return (authPromise ||= (async () => {
-      for (const src of FIREBASE_SDK) await loadScript(src);
-      const fb = window.firebase;
-      if (!fb.apps.length) fb.initializeApp(FIREBASE_CONFIG);
-      const auth = fb.auth();
-      await new Promise((resolve) => { const off = auth.onAuthStateChanged(() => { off(); resolve(); }); });
-      return auth;
-    })());
-  }
-  let pendingSignIn = null;
-  async function ensureSignedIn(opener) {
-    const auth = await loadAuth();
-    if (auth.currentUser) return auth.currentUser;
-    const dialog = $("signin-dialog");
-    setStatus($("signin-status"), "");
-    openDialog(dialog, opener);
-    return new Promise((resolve, reject) => {
-      pendingSignIn = { resolve, reject };
-      dialog.addEventListener("close", () => {
-        if (pendingSignIn) { pendingSignIn.reject(new Error("cancelled")); pendingSignIn = null; }
-      }, { once: true });
-    });
-  }
-  $("signin-dialog").addEventListener("click", async (e) => {
-    const btn = e.target.closest("[data-provider]");
-    if (!btn) return;
-    const fb = window.firebase;
-    const provider = btn.dataset.provider === "apple" ? new fb.auth.OAuthProvider("apple.com") : new fb.auth.GoogleAuthProvider();
-    setStatus($("signin-status"), "Opening sign-in…");
-    try {
-      const result = await fb.auth().signInWithPopup(provider);
-      const pending = pendingSignIn;
-      pendingSignIn = null;
-      $("signin-dialog").close();
-      pending?.resolve(result.user);
-    } catch (err) {
-      setStatus($("signin-status"), err && err.code === "auth/popup-closed-by-user" ? "Sign-in was cancelled." : "Sign-in didn't work. Please try again.");
-    }
-  });
+  // ---------------------------------------------------------------- download (free, no sign-in)
+  // The MP3 is on Azure, another origin, where the download attribute is ignored. So it is fetched and saved as a file
+  // with a clear name; if that fails (network, CORS), the MP3 opens in a new tab, where it can be saved from the player.
   $("download-btn").addEventListener("click", async () => {
     if (!current.title || !current.voices?.[current.voice]) return;
     const btn = $("download-btn");
     btn.disabled = true;
+    const name = `${toKey(current.title)}_${(VOICES[current.voice] || { label: current.voice }).label}_TTSReader.mp3`;
+    let url = audioUrl(current.voice);
     try {
-      setStatus(listenStatus, "Checking sign-in…");
-      await ensureSignedIn(btn);
-      try { await resolveVoice(current.voice); } catch (e) { /* use the best guess */ }
-      const a = Object.assign(document.createElement("a"), {
-        href: audioUrl(current.voice),
-        download: `${toKey(current.title)}_${(VOICES[current.voice] || { label: current.voice }).label}_TTSReader.mp3`,
-        rel: "nofollow noopener",
-      });
+      try { await resolveVoice(current.voice); url = audioUrl(current.voice); } catch (e) { /* use the best guess */ }
+      setStatus(listenStatus, "Preparing your download…");
+      const res = await fetch(url);
+      if (!res.ok) throw new Error(String(res.status));
+      const href = URL.createObjectURL(await res.blob());
+      const a = Object.assign(document.createElement("a"), { href, download: name });
       document.body.appendChild(a);
       a.click();
       a.remove();
+      setTimeout(() => URL.revokeObjectURL(href), 60_000);
       setStatus(listenStatus, "Your download has started.");
       track("wiki_download", { article: current.title, voice: current.voice });
     } catch (e) {
-      setStatus(listenStatus, e && e.message === "cancelled" ? "" : "Couldn't start the download. Please try again.");
+      window.open(url, "_blank", "noopener");
+      setStatus(listenStatus, "The MP3 opened in a new tab. Use its menu to save it.");
+      track("wiki_download", { article: current.title, voice: current.voice, fallback: true });
     } finally {
       btn.disabled = false;
     }
@@ -996,6 +990,7 @@
     + '<div class="lp-text"><p class="lp-extract"></p><div class="lp-actions">'
     + '<div class="lp-player"><span class="lp-player-label">Summary read aloud</span>'
     + '<audio class="lp-audio" controls preload="none" tabindex="-1"></audio></div>'
+    + '<label class="speak-switch lp-speak"><input type="checkbox" class="speak-toggle" tabindex="-1"> Play link summaries automatically</label>'
     + '<span class="lp-badge"></span></div></div>';
   document.body.append(card);
   const lpImg = card.querySelector(".lp-img");
@@ -1014,6 +1009,33 @@
     if (card.parentElement !== home) home.append(card);
     card.classList.toggle("is-docked", isDocked);
     if (isDocked) card.style.top = card.style.left = "";
+  }
+  // The left column (.side) is sticky and scrolls on its own from 761 px (wiki.css). Its height is capped at the visible
+  // space (it starts lower while the page header is on screen), so its end, where previews dock, is never below the
+  // screen or behind the player bar. When a preview opens out of view, the column (not the page) scrolls to it.
+  const sideCol = dock?.closest(".side");
+  const barHeight = () => (root.classList.contains("has-audio") ? $("player-bar").offsetHeight : 0); // --bar-h is in rem
+  let fitQueued = false;
+  function fitSide() {
+    fitQueued = false;
+    if (!sideCol || !wide.matches || getComputedStyle(sideCol).position !== "sticky") { if (sideCol) sideCol.style.maxHeight = ""; return; }
+    const top = Math.max(sideCol.getBoundingClientRect().top, 16);
+    sideCol.style.maxHeight = `${Math.max(200, innerHeight - barHeight() - top - 16)}px`;
+  }
+  const queueFit = () => { if (!fitQueued) { fitQueued = true; requestAnimationFrame(fitSide); } };
+  if (sideCol) {
+    addEventListener("scroll", queueFit, { passive: true });
+    addEventListener("resize", queueFit);
+    new MutationObserver(queueFit).observe(root, { attributes: true, attributeFilter: ["class", "style"] }); // player bar appears
+    queueFit();
+  }
+  function revealDock() {
+    fitSide();
+    if (!sideCol || sideCol.scrollHeight <= sideCol.clientHeight) return;
+    const s = sideCol.getBoundingClientRect(), d = dock.getBoundingClientRect();
+    const visibleBottom = Math.min(s.bottom, innerHeight - barHeight());
+    if (d.top >= s.top && d.top + Math.min(d.height, 200) <= visibleBottom) return; // already in view
+    sideCol.scrollTo({ top: sideCol.scrollTop + d.top - s.top, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   }
 
   function previewTitle(a) {
@@ -1076,7 +1098,7 @@
     lpBadge.textContent = hit ? "" : a.target === "_blank" ? "Opens Wikipedia in a new tab" : "Not narrated yet";
     placeCard(isDocked);
     card.hidden = false;
-    if (!isDocked) positionCard(a);
+    if (isDocked) revealDock(); else positionCard(a);
     if (hit && speakOn() && audio.paused) previewAudio.play().catch(() => { /* sound blocked until a click */ });
   }
   function positionCard(a) {
