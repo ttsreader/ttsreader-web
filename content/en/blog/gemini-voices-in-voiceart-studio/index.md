@@ -130,6 +130,9 @@ it you'll find **Subtitles .srt** for your video editor and **Block timings**, t
 MP3 is kept for 30 days, so download the ones you want to keep. If you choose a different take later, click
 **Generate MP3** again to make a new version.
 
+Downloading comes with any pack. On the free characters you can make and play everything; there, **Download MP3**
+opens the checkout first, and the download starts by itself once you've paid.
+
 ## Why use Gemini 3.8 Flash TTS inside a studio
 
 You can reach Gemini's speech model directly through Google's API, with code and a Google Cloud billing account. In the
@@ -144,7 +147,8 @@ Studio, you use it without either, and you get the work around the voice:
 
 ## What it costs
 
-- **Free to start:** 3,000 free characters.
+- **Free to start:** 3,000 free characters, to make and play everything. Downloading, and the right to publish what
+  you make, come with any pack.
 - **Then packs, with no subscription:** 100,000 characters for $9, or 500,000 characters for $19. A character is any
   letter, space or punctuation mark a voice speaks, and every voice costs the same.
 - **Per minute:** at about 850 characters a minute of speech, the $9 pack is about 115 minutes, or about $0.08 a minute,
@@ -169,7 +173,8 @@ No. Only the Gemini voices read instructions. Azure HD voices take a style; xAI 
 text.
 
 **Can I use the audio commercially?**
-Yes. You get full copyright in the audio you make, for commercial use and publishing.
+Yes, once you have any pack: you get full copyright in the audio you make, for commercial use and publishing. Audio
+made with the free characters is for personal use.
 
 **Are my scripts used to train AI?**
 No. Your scripts and audio are used only to make your audio.

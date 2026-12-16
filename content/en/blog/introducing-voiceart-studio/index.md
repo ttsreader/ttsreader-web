@@ -143,8 +143,8 @@ project you have open, the Studio tells you, and one click brings its work in.
 ### Pay for what you create
 
 3,000 free characters to start, to try every voice. Then packs: 100,000 characters for $9, or 500,000 for $19. No
-subscription, and packs last a whole year, extended for even more with any new pack. Every voice costs the same. The audio is yours, with full copyright for commercial use and publishing,
-and we never train AI on your scripts.
+subscription, and packs last a whole year, extended for even more with any new pack. Every voice costs the same. With any pack, the audio is yours to download and publish, with full copyright for
+commercial use; audio made with the free characters is for personal use. We never train AI on your scripts.
 
 ![The pricing: 3,000 free characters, then 100,000 characters for $9 or 500,000 for $19.](17-pricing.jpg)
 

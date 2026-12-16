@@ -116,7 +116,8 @@ meanwhile, the MP3 is still made, and it's there when you come back.
 
 ![The Render Audio column with Your MP3 is ready, and the Download MP3 button circled.](04-mp3-ready.jpg)
 
-Click **Download MP3**. Next to it you'll also find:
+Click **Download MP3**. Downloading comes with any pack: if you're still on the free characters, the checkout opens
+first, and the download starts by itself once you've paid. Next to it you'll also find:
 
 - **Subtitles .srt**, for your video editor.
 - **Block timings**, a file with the start and end of each line.
@@ -165,7 +166,8 @@ Recordings made by your agent use the same characters as recordings you make in 
 
 ## How much it costs
 
-- **Free to start:** every new account gets 3,000 free characters, enough to try every voice.
+- **Free to start:** every new account gets 3,000 free characters, enough to try every voice and to make and play an
+  MP3. Downloading, and the right to publish it, come with any pack.
 - **Then packs, with no subscription:** 100,000 characters for $9, or 500,000 characters for $19.
 - **Packs last a whole year,** and can be extended for even more with any new pack. With the $9 pack, a minute of
   speech costs about $0.08; with the $19 pack, about $0.03.
@@ -194,7 +196,8 @@ work. You can also open them from the Studio's home page: **Open the classic Stu
 ## Common questions
 
 **Who owns the audio I make?**
-You do. You get full copyright in the audio you make, for commercial use and publishing.
+You do, once you have any pack: full copyright in the audio you make, for commercial use and publishing. Audio made
+with the free characters is for personal use.
 
 **Are my scripts private?**
 Your scripts and audio are private to your account and are used only to make your audio. To make it, the text of each
@@ -207,7 +210,7 @@ No. You start with 3,000 free characters, then buy a pack when you need more.
 
 **Which files do I get?**
 An MP3 of the whole script, SRT subtitles and a block timings file. You can also download any single line as its own
-MP3.
+MP3. Downloads come with any pack.
 
 **How long are my MP3s kept?**
 Each version is kept for 30 days. Your projects and their recorded lines stay. Download the versions you want to keep.
