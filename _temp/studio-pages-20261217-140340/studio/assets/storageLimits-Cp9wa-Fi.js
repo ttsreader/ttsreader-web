@@ -1,0 +1,1 @@
+const e=52428800,r=30;const B=t=>t+2592e6;function o(t){return t>=1024*1048576?`${Number((t/(1024*1048576)).toFixed(t>=10*1024*1048576?0:1))} GB`:t>=1048576?`${Number((t/1048576).toFixed(t>=10*1048576?0:1))} MB`:`${Math.max(1,Math.round(t/1024))} KB`}export{r as K,e as U,o as f,B as r};

@@ -1,0 +1,107 @@
+{
+ "en": {
+  "samples": {
+   "reel": "Coffee tips · Reel",
+   "ad": "Lumière Glow · Ad",
+   "lesson": "Getting started · Lesson 1"
+  }
+ },
+ "ar": {
+  "samples": {
+   "reel": "نصائح القهوة · ريل",
+   "ad": "Lumière Glow · إعلان",
+   "lesson": "البداية · الدرس 1"
+  }
+ },
+ "de": {
+  "samples": {
+   "reel": "Kaffeetipps · Reel",
+   "ad": "Lumière Glow · Werbespot",
+   "lesson": "Erste Schritte · Lektion 1"
+  }
+ },
+ "es": {
+  "samples": {
+   "reel": "Consejos de café · Reel",
+   "ad": "Lumière Glow · Anuncio",
+   "lesson": "Primeros pasos · Lección 1"
+  }
+ },
+ "fr": {
+  "samples": {
+   "reel": "Astuces café · Reel",
+   "ad": "Lumière Glow · Pub",
+   "lesson": "Premiers pas · Leçon 1"
+  }
+ },
+ "he": {
+  "samples": {
+   "reel": "טיפים לקפה · רילס",
+   "ad": "Lumière Glow · פרסומת",
+   "lesson": "צעדים ראשונים · שיעור 1"
+  }
+ },
+ "hi": {
+  "samples": {
+   "reel": "कॉफ़ी टिप्स · रील",
+   "ad": "Lumière Glow · विज्ञापन",
+   "lesson": "शुरुआत · पाठ 1"
+  }
+ },
+ "it": {
+  "samples": {
+   "reel": "Consigli sul caffè · Reel",
+   "ad": "Lumière Glow · Spot",
+   "lesson": "Primi passi · Lezione 1"
+  }
+ },
+ "ja": {
+  "samples": {
+   "reel": "コーヒーのコツ · リール",
+   "ad": "Lumière Glow · 広告",
+   "lesson": "はじめに · レッスン 1"
+  }
+ },
+ "ko": {
+  "samples": {
+   "reel": "커피 팁 · 릴스",
+   "ad": "Lumière Glow · 광고",
+   "lesson": "시작하기 · 1강"
+  }
+ },
+ "nl": {
+  "samples": {
+   "reel": "Koffietips · Reel",
+   "ad": "Lumière Glow · Advertentie",
+   "lesson": "Aan de slag · Les 1"
+  }
+ },
+ "pt": {
+  "samples": {
+   "reel": "Dicas de café · Reel",
+   "ad": "Lumière Glow · Anúncio",
+   "lesson": "Primeiros passos · Aula 1"
+  }
+ },
+ "ro": {
+  "samples": {
+   "reel": "Sfaturi despre cafea · Reel",
+   "ad": "Lumière Glow · Reclamă",
+   "lesson": "Primii pași · Lecția 1"
+  }
+ },
+ "ru": {
+  "samples": {
+   "reel": "Советы о кофе · Рилс",
+   "ad": "Lumière Glow · Реклама",
+   "lesson": "Начало работы · Урок 1"
+  }
+ },
+ "zh": {
+  "samples": {
+   "reel": "咖啡小贴士 · 短视频",
+   "ad": "Lumière Glow · 广告",
+   "lesson": "入门 · 第 1 课"
+  }
+ }
+}
