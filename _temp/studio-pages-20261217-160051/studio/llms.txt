@@ -1,0 +1,40 @@
+# TTSReader VoiceArt Studio
+
+> AI voiceovers for reels, ads, instructional videos, narrations and language learning. Cast AI voices (Gemini, xAI and Azure HD, 70 voices in 89 languages), write the script or let AI write it, direct every line, and download the MP3 with SRT subtitles and word and block timings. With any pack, the audio is yours: full copyright for commercial use and publishing, and the files to download. Audio made with the free characters is for personal use. Scripts and audio are never used to train AI. No subscription: 3,000 free characters to start, then packs.
+
+Made by TTSReader (https://ttsreader.com). The Studio: https://ttsreader.com/studio/
+
+## What it does
+- A project is a cast (voice actors, each with a voice, language, style and speed) and a script of blocks: speech, your own MP3s, and pauses.
+- AI casts the voices and writes the script, or your own agent does it (ChatGPT, Claude and others) through the Studio's MCP server.
+- Sounds and styles in the text, as each voice performs them: laugh, giggle, sigh, breath, whisper, soft, singing and more.
+
+## The voices
+- The Gemini voices are made with Gemini 3.8 Flash TTS (model gemini-3.8-flash-tts). At its launch in September 2026, Google reported it #1 on Hume AI's Overall Quality Index and #1 overall on Hume AI's Voice Design Benchmark (71.4): https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/
+- With the Gemini voices, each line takes its own style and instructions (for example "warm, smiling" or "tense, quiet"), and laughs, sighs and pauses are placed in the text.
+- The Studio is not tied to one model: Gemini, Azure HD (Dragon HD) and xAI voices today, side by side in one cast. More models are added when creators ask for them or when they make the Studio better.
+- Takes for every line; only a changed line is recorded again.
+- Translate a whole project into a new one in another language, with the same cast.
+- Generate MP3 makes the full file, with SRT subtitles, word timings and block timings (JSON). Versions are kept 30 days.
+- Upload your own MP3s (up to 50 MB each, 1 GB per account) and use them in any project.
+
+## Pricing
+- Free: 3,000 characters to try every voice.
+- 100,000 characters (about 115 minutes of speech): $9.
+- 500,000 characters (about 585 minutes of speech): $19.
+- One-time payments. No subscription. About 850 characters make a minute of speech.
+- Packs last a whole year, and can be extended for even more with any new pack.
+- About $0.08 a minute of speech with the $9 pack, and about $0.03 a minute with the $19 pack.
+
+## For agents and developers
+- REST API with your TTSReader API key: Authorization: Bearer UAPI-<key>. Everything a person does in the Studio, an agent can do for them: projects, voice actors, blocks, takes (choose, regenerate, bring back), translations, pronunciations, the balance, uploads, deleting projects and versions, and MP3s; a script to an MP3 in one call (makeMp3V2).
+- Files: ask for a download link (getFileUrlV2: versions, takes, uploads; a plain GET, valid 15 minutes). MP3 versions are removed after 30 days, so download the ones to keep. Upload an MP3 from a public https link (uploadFromUrlV2) or with an upload link (createUploadV2).
+- MCP server: one server for Claude, Cursor and any MCP client that takes an API key.
+- An agent skill (SKILL.md) describing every route.
+- Your key, the API's address and the full reference are in the Studio, under API & agents.
+- Rights, for agents: a free account's audio is for personal use only; publishing it or using it commercially needs at least one pack. GET /v2/me/credits (get_credits_v2) says which (license: personal or publish), for every file of the account however it is fetched, and gives buyUrl, a link that opens the Studio's checkout for that account; the MP3 answers also carry personalUse on a free account, as a reminder. Tell the person before they publish.
+- Two steps are the person's own, signed in: deleting all their Studio data (https://ttsreader.com/studio/w/account?do=delete-data) and making a new API key, which replaces the old one (https://ttsreader.com/studio/w/agents?do=new-key). Agents hand them these links.
+
+## Links
+- Studio: https://ttsreader.com/studio/
+- TTSReader: https://ttsreader.com/
