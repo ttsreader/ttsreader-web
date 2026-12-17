@@ -1,0 +1,1 @@
+import{r as e}from"./react-B5AREU8U.js";function o(){const[r,n]=e.useState(()=>document.documentElement.dataset.theme==="dark");return e.useEffect(()=>{const t=new MutationObserver(()=>n(document.documentElement.dataset.theme==="dark"));return t.observe(document.documentElement,{attributes:!0,attributeFilter:["data-theme"]}),()=>t.disconnect()},[]),r}export{o as u};

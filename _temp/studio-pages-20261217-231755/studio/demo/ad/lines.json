@@ -1,0 +1,572 @@
+{
+ "ar": {
+  "locale": "ar-SA",
+  "durationMs": 19913,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "الصباح ريحته أحلى في كورنر كرامب، مخبز حارتكم.",
+    "startMs": 200,
+    "endMs": 4251
+   },
+   {
+    "who": "customer",
+    "text": "يا سلام، الكرواسون لسه دافي! ولفائف القرفة؟ خيال!",
+    "startMs": 4451,
+    "endMs": 9184
+   },
+   {
+    "who": "host",
+    "text": "خبز طازج، معجنات وكيك، نخبزها كل صباح بحب.",
+    "startMs": 9384,
+    "endMs": 14461
+   },
+   {
+    "who": "customer",
+    "text": "برجع لكم بكرة!",
+    "startMs": 14661,
+    "endMs": 15650
+   },
+   {
+    "who": "host",
+    "text": "كورنر كرامب. تعال عشان الريحة، وخليك عشان الطعم.",
+    "startMs": 15850,
+    "endMs": 19913
+   }
+  ]
+ },
+ "zh": {
+  "locale": "cmn-CN",
+  "durationMs": 21576,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "在 Corner Crumb，您家附近的烘焙坊，早晨的空气都格外香甜。",
+    "startMs": 200,
+    "endMs": 5245
+   },
+   {
+    "who": "customer",
+    "text": "天哪，这些可颂还是热乎的！还有肉桂卷？简直太绝了！",
+    "startMs": 5445,
+    "endMs": 10815
+   },
+   {
+    "who": "host",
+    "text": "新鲜出炉的面包、糕点和蛋糕，每天清晨用心烘焙。",
+    "startMs": 11015,
+    "endMs": 15979
+   },
+   {
+    "who": "customer",
+    "text": "我明天还要来！",
+    "startMs": 16179,
+    "endMs": 17771
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb。寻香而来，为美味停留。",
+    "startMs": 17971,
+    "endMs": 21576
+   }
+  ]
+ },
+ "de": {
+  "locale": "de-DE",
+  "durationMs": 21079,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "Morgens duftet es einfach besser bei Corner Crumb, deiner Bäckerei um die Ecke.",
+    "startMs": 200,
+    "endMs": 5441
+   },
+   {
+    "who": "customer",
+    "text": "Oh mein Gott, diese Croissants sind ja noch warm! Und die Zimtschnecken? Unglaublich!",
+    "startMs": 5641,
+    "endMs": 10905
+   },
+   {
+    "who": "host",
+    "text": "Frisches Brot, Gebäck und Kuchen, jeden Morgen mit Liebe gebacken.",
+    "startMs": 11105,
+    "endMs": 15201
+   },
+   {
+    "who": "customer",
+    "text": "Ich komme morgen gleich wieder!",
+    "startMs": 15401,
+    "endMs": 16784
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Komm rein wegen des Dufts, bleib für den Geschmack.",
+    "startMs": 16984,
+    "endMs": 21079
+   }
+  ]
+ },
+ "es": {
+  "locale": "es-ES",
+  "durationMs": 20760,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "Las mañanas huelen mejor en Corner Crumb, la panadería de tu barrio.",
+    "startMs": 200,
+    "endMs": 4305
+   },
+   {
+    "who": "customer",
+    "text": "¡Madre mía, estos cruasanes todavía están calientes! ¿Y los rollitos de canela? ¡Increíbles!",
+    "startMs": 4505,
+    "endMs": 10318
+   },
+   {
+    "who": "host",
+    "text": "Pan recién hecho, bollería y tartas, horneados cada mañana con amor.",
+    "startMs": 10518,
+    "endMs": 15623
+   },
+   {
+    "who": "customer",
+    "text": "¡Mañana vuelvo!",
+    "startMs": 15823,
+    "endMs": 17185
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Entra por el olor, quédate por el sabor.",
+    "startMs": 17385,
+    "endMs": 20760
+   }
+  ]
+ },
+ "fr": {
+  "locale": "fr-FR",
+  "durationMs": 18733,
+  "version": 2,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "Les matins sentent meilleur chez Corner Crumb, votre boulangerie de quartier.",
+    "startMs": 200,
+    "endMs": 4079
+   },
+   {
+    "who": "customer",
+    "text": "Oh là là, ces croissants sont encore chauds ! Et les roulés à la cannelle ? Incroyables !",
+    "startMs": 4279,
+    "endMs": 9415
+   },
+   {
+    "who": "host",
+    "text": "Du pain frais, des viennoiseries et des gâteaux, cuits chaque matin avec amour.",
+    "startMs": 9615,
+    "endMs": 14180
+   },
+   {
+    "who": "customer",
+    "text": "Je reviens demain !",
+    "startMs": 14380,
+    "endMs": 15264
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Entrez pour le parfum, restez pour le goût.",
+    "startMs": 15464,
+    "endMs": 18733
+   }
+  ]
+ },
+ "he": {
+  "locale": "he-IL",
+  "durationMs": 19334,
+  "version": 3,
+  "speed": 1.17,
+  "lines": [
+   {
+    "who": "host",
+    "text": "הבקרים מריחים טוב יותר בקורנר קראמב, המאפייה השכונתית שלכם.",
+    "startMs": 200,
+    "endMs": 4571
+   },
+   {
+    "who": "customer",
+    "text": "וואו, הקרואסונים האלה עדיין חמים! ושבלולי הקינמון? אין דברים כאלה!",
+    "startMs": 4771,
+    "endMs": 9531
+   },
+   {
+    "who": "host",
+    "text": "לחם טרי, מאפים ועוגות, שנאפים כל בוקר באהבה.",
+    "startMs": 9731,
+    "endMs": 14113
+   },
+   {
+    "who": "customer",
+    "text": "אני חוזר מחר!",
+    "startMs": 14313,
+    "endMs": 15372
+   },
+   {
+    "who": "host",
+    "text": "קורנר קראמב. בואו בשביל הריח, תישארו בשביל הטעם.",
+    "startMs": 15572,
+    "endMs": 19334
+   }
+  ]
+ },
+ "hi": {
+  "locale": "hi-IN",
+  "durationMs": 20907,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "कॉर्नर क्रम्ब, आपकी पड़ोस की बेकरी में सुबह की महक कुछ खास ही होती है।",
+    "startMs": 200,
+    "endMs": 4477
+   },
+   {
+    "who": "customer",
+    "text": "अरे वाह, ये क्रोसॉन्ट तो अभी भी गरम हैं! और सिनेमन रोल्स? एकदम लाजवाब!",
+    "startMs": 4677,
+    "endMs": 10119
+   },
+   {
+    "who": "host",
+    "text": "ताज़ी ब्रेड, पेस्ट्रीज़ और केक्स, जो हर सुबह प्यार से बेक किए जाते हैं।",
+    "startMs": 10319,
+    "endMs": 15260
+   },
+   {
+    "who": "customer",
+    "text": "मैं तो कल फिर आ रहा हूँ!",
+    "startMs": 15460,
+    "endMs": 16861
+   },
+   {
+    "who": "host",
+    "text": "कॉर्नर क्रम्ब। महक के लिए आइए, और स्वाद के लिए रुक जाइए।",
+    "startMs": 17061,
+    "endMs": 20907
+   }
+  ]
+ },
+ "it": {
+  "locale": "it-IT",
+  "durationMs": 20115,
+  "version": 2,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "Le mattine hanno un profumo migliore da Corner Crumb, la tua panetteria di quartiere.",
+    "startMs": 200,
+    "endMs": 4730
+   },
+   {
+    "who": "customer",
+    "text": "Mamma mia, questi croissant sono ancora caldi! E le girelle alla cannella? Incredibili!",
+    "startMs": 4930,
+    "endMs": 10235
+   },
+   {
+    "who": "host",
+    "text": "Pane fresco, dolci e torte, sfornati ogni mattina con amore.",
+    "startMs": 10435,
+    "endMs": 15150
+   },
+   {
+    "who": "customer",
+    "text": "Ci torno domani!",
+    "startMs": 15350,
+    "endMs": 16374
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Entra per il profumo, resta per il gusto.",
+    "startMs": 16574,
+    "endMs": 20115
+   }
+  ]
+ },
+ "ja": {
+  "locale": "ja-JP",
+  "durationMs": 27869,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "あなたの街のパン屋さん、コーナークラム。ここの朝は、最高にいい香りがするんです。",
+    "startMs": 200,
+    "endMs": 7055
+   },
+   {
+    "who": "customer",
+    "text": "うわあ、このクロワッサン、まだホカホカ！それにシナモンロール？信じられない美味しさ！",
+    "startMs": 7255,
+    "endMs": 13124
+   },
+   {
+    "who": "host",
+    "text": "焼きたてのパンやペストリー、そしてケーキ。毎朝愛情をたっぷりと込めて焼き上げています。",
+    "startMs": 13324,
+    "endMs": 20616
+   },
+   {
+    "who": "customer",
+    "text": "明日も絶対来なくちゃ！",
+    "startMs": 20816,
+    "endMs": 22531
+   },
+   {
+    "who": "host",
+    "text": "コーナークラム。香りに誘われて立ち寄り、その味の虜に。",
+    "startMs": 22731,
+    "endMs": 27869
+   }
+  ]
+ },
+ "ko": {
+  "locale": "ko-KR",
+  "durationMs": 22821,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "우리 동네 베이커리 코너 크럼브에서는 아침 향기가 더 특별합니다.",
+    "startMs": 200,
+    "endMs": 4815
+   },
+   {
+    "who": "customer",
+    "text": "어머, 이 크루아상 아직 따뜻해요! 시나몬 롤은 또 어떻고요? 정말 환상적이에요!",
+    "startMs": 5015,
+    "endMs": 10735
+   },
+   {
+    "who": "host",
+    "text": "매일 아침 사랑을 담아 구워내는 신선한 빵과 페이스트리, 그리고 케이크.",
+    "startMs": 10935,
+    "endMs": 16613
+   },
+   {
+    "who": "customer",
+    "text": "내일 또 올 거예요!",
+    "startMs": 16813,
+    "endMs": 18542
+   },
+   {
+    "who": "host",
+    "text": "코너 크럼브. 향기에 이끌려 들어와 맛에 반해 머무는 곳.",
+    "startMs": 18742,
+    "endMs": 22821
+   }
+  ]
+ },
+ "nl": {
+  "locale": "nl-NL",
+  "durationMs": 19377,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "De ochtenden ruiken beter bij Corner Crumb, jouw buurtbakker.",
+    "startMs": 200,
+    "endMs": 3989
+   },
+   {
+    "who": "customer",
+    "text": "Jeetje, deze croissants zijn gewoon nog warm! En de kaneelbroodjes? Ongelooflijk!",
+    "startMs": 4189,
+    "endMs": 9380
+   },
+   {
+    "who": "host",
+    "text": "Vers brood, gebakjes en taarten, elke ochtend met liefde gebakken.",
+    "startMs": 9580,
+    "endMs": 14248
+   },
+   {
+    "who": "customer",
+    "text": "Ik kom morgen weer terug!",
+    "startMs": 14448,
+    "endMs": 15524
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Kom binnen voor de geur, blijf voor de smaak.",
+    "startMs": 15724,
+    "endMs": 19377
+   }
+  ]
+ },
+ "pt": {
+  "locale": "pt-BR",
+  "durationMs": 20669,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "As manhãs têm um cheirinho melhor na Corner Crumb, a padaria do seu bairro.",
+    "startMs": 200,
+    "endMs": 4665
+   },
+   {
+    "who": "customer",
+    "text": "Nossa, esses croissants ainda estão quentinhos! E os rolinhos de canela? Inacreditáveis!",
+    "startMs": 4865,
+    "endMs": 10432
+   },
+   {
+    "who": "host",
+    "text": "Pães fresquinhos, doces e bolos, assados toda manhã com amor.",
+    "startMs": 10632,
+    "endMs": 15369
+   },
+   {
+    "who": "customer",
+    "text": "Eu volto amanhã!",
+    "startMs": 15569,
+    "endMs": 16735
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Venha pelo cheirinho, fique pelo sabor.",
+    "startMs": 16935,
+    "endMs": 20669
+   }
+  ]
+ },
+ "ro": {
+  "locale": "ro-RO",
+  "durationMs": 23110,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "Diminețile miros mai bine la Corner Crumb, brutăria din cartierul tău.",
+    "startMs": 200,
+    "endMs": 4798
+   },
+   {
+    "who": "customer",
+    "text": "Vai, croissantele astea sunt încă calde! Iar rulourile cu scorțișoară? Incredibile!",
+    "startMs": 4998,
+    "endMs": 11942
+   },
+   {
+    "who": "host",
+    "text": "Pâine proaspătă, produse de patiserie și prăjituri, coapte în fiecare dimineață cu drag.",
+    "startMs": 12142,
+    "endMs": 17802
+   },
+   {
+    "who": "customer",
+    "text": "Mă întorc mâine!",
+    "startMs": 18002,
+    "endMs": 19250
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Vino pentru miros, rămâi pentru gust.",
+    "startMs": 19450,
+    "endMs": 23110
+   }
+  ]
+ },
+ "ru": {
+  "locale": "ru-RU",
+  "durationMs": 21527,
+  "version": 1,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "Утро пахнет вкуснее в Corner Crumb, вашей пекарне по соседству.",
+    "startMs": 200,
+    "endMs": 4993
+   },
+   {
+    "who": "customer",
+    "text": "Боже мой, эти круассаны еще теплые! А булочки с корицей? Просто невероятно!",
+    "startMs": 5193,
+    "endMs": 10859
+   },
+   {
+    "who": "host",
+    "text": "Свежий хлеб, выпечка и торты, которые мы с любовью печем каждое утро.",
+    "startMs": 11059,
+    "endMs": 15768
+   },
+   {
+    "who": "customer",
+    "text": "Завтра приду снова!",
+    "startMs": 15968,
+    "endMs": 17199
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Заходите на аромат, оставайтесь ради вкуса.",
+    "startMs": 17399,
+    "endMs": 21527
+   }
+  ]
+ },
+ "en": {
+  "locale": "en-US",
+  "durationMs": 19753,
+  "version": 2,
+  "speed": 1.1,
+  "lines": [
+   {
+    "who": "host",
+    "text": "Mornings smell better at Corner Crumb, your neighborhood bakery.",
+    "startMs": 200,
+    "endMs": 3816
+   },
+   {
+    "who": "customer",
+    "text": "Oh my gosh, these croissants are still warm! And the cinnamon rolls? Unbelievable!",
+    "startMs": 4016,
+    "endMs": 9351
+   },
+   {
+    "who": "host",
+    "text": "Fresh bread, pastries and cakes, baked every morning with love.",
+    "startMs": 9551,
+    "endMs": 13974
+   },
+   {
+    "who": "customer",
+    "text": "I'm coming back tomorrow!",
+    "startMs": 14174,
+    "endMs": 15905
+   },
+   {
+    "who": "host",
+    "text": "Corner Crumb. Come in for the smell, stay for the taste.",
+    "startMs": 16105,
+    "endMs": 19753
+   }
+  ]
+ }
+}

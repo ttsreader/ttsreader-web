@@ -34,6 +34,7 @@
           "region": "us-central1"
         }
       },
+{ "source": "/studio/api/**", "function": { "functionId": "studioApi", "region": "us-central1" } },
 { "source": "/studio/**", "destination": "/studio/index.html" },
 { "source": "/ar/studio/**", "destination": "/ar/studio/index.html" },
 { "source": "/de/studio/**", "destination": "/de/studio/index.html" },
